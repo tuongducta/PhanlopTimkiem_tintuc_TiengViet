@@ -1,0 +1,46 @@
+# Hai engine đối chứng cho E-DB7, E-DB8. Tách khỏi compose chính vì hệ thống không dùng chúng;
+# đo xong xóa được bằng:  docker compose -f src/system/bench/compare/docker-compose.yml down -v
+name: t2v-compare
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: t2v-cmp-postgres
+    environment:
+      POSTGRES_USER: t2v
+      POSTGRES_PASSWORD: ${CMP_POSTGRES_PASSWORD:-t2v_pass}
+      POSTGRES_DB: trans2vec
+    # shared_buffers bằng innodb-buffer-pool-size của MariaDB để so trên cùng bộ đệm.
+    command: ["postgres", "-c", "shared_buffers=1GB", "-c", "effective_cache_size=2GB"]
+    shm_size: 1500m
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U t2v -d trans2vec"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.5
+    container_name: t2v-cmp-elastic
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - xpack.ml.enabled=false
+      - ES_JAVA_OPTS=-Xms2g -Xmx2g
+    ports:
+      - "127.0.0.1:59201:9200"
+    volumes:
+      - elastic_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+volumes:
+  postgres_data:
+  elastic_data:

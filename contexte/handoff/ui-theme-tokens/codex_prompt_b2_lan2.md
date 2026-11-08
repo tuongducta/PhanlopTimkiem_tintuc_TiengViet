@@ -1,0 +1,4 @@
+# B2 lần 2: sửa 1 lỗi trong src/system/app/theme.py (chỉ file này)
+
+Lỗi: bảng "Tối cam" khóa `bg-glow` (khoảng dòng 122) tham chiếu `var(--t2v-a2-700-rgb)` nhưng biến này không được khai báo (a2-700 không nằm trong RGB_KEYS) nên lớp glow thứ 3 hỏng. Sửa: viết `bg-glow` của Tối cam đúng bảng 3.4 spec bằng 3 lớp radial-gradient với màu cố định `rgba(249,115,22,.12)`, `rgba(225,29,72,.09)`, `rgba(194,65,12,.08)` (cùng cấu trúc vị trí `at 0% 0%`/`at 100% 0%`/`at 50% 100%`, `0, transparent 50%/40%/60%` như Tối cyan). Rà tương tự bảng Tối xanh lục và Sáng: không biến ghép nào được dùng var() tới biến không khai báo. KHÔNG đổi gì khác, KHÔNG sửa file khác, không commit.
+Tự kiểm: `.venv-exp/bin/python -m py_compile src/system/app/theme.py` và `.venv-exp/bin/python contexte/handoff/ui-theme-tokens/logs/b2_check.py` (phải in OK).

@@ -1,0 +1,4 @@
+14:02:37 test-checkpoint arm64 thiết_bị=mps torch=2.15.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8430.47it/s]
+14:23:49 {'acc': 0.9132273241617533, 'precision': 0.8989270925770982, 'recall': 0.8806795839434152, 'macro_f1': 0.8861071722587524, 'seed': 1, 'best_epoch': 2, 'stopped_in_epoch': 3, 'completed': False, 'planned_epochs': 3, 'history': [{'epoch': 1, 'val_macro_f1': 0.917981762780391, 'elapsed_s': 4156.0881152153015}, {'epoch': 2, 'val_macro_f1': 0.9327720987192427, 'elapsed_s': 9514.518482208252}], 'test_infer_s': 1266.6228001117706, 'device': 'mps', 'max_len': 512, 'train_batch': 8, 'eval_batch': 16, 'lr': 2e-05}

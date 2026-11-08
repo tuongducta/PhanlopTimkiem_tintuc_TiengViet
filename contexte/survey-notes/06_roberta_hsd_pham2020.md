@@ -7,7 +7,7 @@
 |---|---|
 | **IEEE** | Q. H. Pham, V. A. Nguyen, L. B. Doan, N. N. Tran, and T. M. Thanh, "From universal language model to downstream task: Improving RoBERTa-based Vietnamese hate speech detection," in *Proc. 12th Int. Conf. Knowledge and Systems Engineering (KSE)*, Can Tho, Vietnam, 2020, pp. 37–42. |
 | Đơn vị | R&D Lab, Sun\* Inc.; HV Kỹ thuật Quân sự (Ta Minh Thanh là tác giả liên hệ của bài này và là đồng tác giả của [3]) |
-| File | `[6] RoBERTa-VN-HateSpeech-pham2020.pdf` (**bản scan, không có lớp text**; đọc bằng cách render ảnh) |
+| File | `sources/papers/06_2020_RoBERTa-VN-HateSpeech.pdf` (**bản scan, không có lớp text**; đọc bằng cách render ảnh) |
 
 ## 2. Bài toán
 - Phát hiện hate speech tiếng Việt, VLSP 2019 HSD: 3 lớp HATE / OFFENSIVE / CLEAN.

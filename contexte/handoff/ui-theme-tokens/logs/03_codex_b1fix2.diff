@@ -1,0 +1,132 @@
+--- contexte/handoff/ui-theme-tokens/logs/theme.before_b1fix2.py	2026-10-26 10:36:04
++++ src/system/app/theme.py	2026-10-26 10:39:22
+@@ -1,8 +1,7 @@
+ import re
+ 
+ # Bảng màu được tách khỏi khung CSS để một nguồn duy nhất quyết định màu giao diện.
+-PALETTES = {
+-    "Tối cyan": {
++DARK_CYAN = {
+         'bg': '#07090E',
+         'surface-rgb': '12 15 23',
+         'surface-2': '#111622',
+@@ -32,6 +31,10 @@
+         'ok-text': '#6EE7B7',
+         'ok-500-rgb': '16 185 129',
+         'ok-deep-rgb': '2 44 34',
++        'warn': '#FBBF24',
++        'warn-text': '#FCD34D',
++        'warn-500-rgb': '245 158 11',
++        'warn-deep-rgb': '69 26 3',
+         'bad': '#FB7185',
+         'bad-text': '#FDA4AF',
+         'bad-500-rgb': '244 63 94',
+@@ -82,12 +85,12 @@
+         'heat-stroke': '#07090E',
+         'heat-text-hi': '#07090E',
+         'heat-text-lo': '#CBD5E1',
+-        'bg-glow': 'radial-gradient(at 0% 0%, rgb(var(--t2v-a2-rgb) / .12) 0, transparent 50%), radial-gradient(at 100% 0%, rgb(var(--t2v-neon-rgb) / .08) 0, transparent 40%), radial-gradient(at 50% 100%, rgba(139,92,246,.06) 0, transparent 60%)',
++        'bg-glow': 'radial-gradient(at 0% 0%, rgba(99,102,241,.12) 0, transparent 50%), radial-gradient(at 100% 0%, rgba(0,242,254,.08) 0, transparent 40%), radial-gradient(at 50% 100%, rgba(139,92,246,.06) 0, transparent 60%)',
+         'nav-active-bg': 'linear-gradient(90deg, rgb(var(--t2v-a2-600-rgb) / .30), rgb(var(--t2v-a2-rgb) / .20) 55%, transparent)',
+         'logo-bg': 'linear-gradient(45deg, var(--t2v-a2-600), var(--t2v-a2), var(--t2v-a1))',
+         'emo-bg': 'linear-gradient(45deg, var(--t2v-a2-600), var(--t2v-a2), var(--t2v-a1-500))',
+         'bar-fill': 'linear-gradient(90deg, var(--t2v-a2), var(--t2v-a1))',
+-        'btn-primary-bg': 'linear-gradient(90deg, #0E7490, var(--t2v-a2-600) 60%, var(--t2v-a2-700))',
++        'btn-primary-bg': 'linear-gradient(90deg, #0E7490, #4F46E5 60%, #4338CA)',
+         'btn-primary-fg': '#FFFFFF',
+         'btn-primary-bd': 'rgba(255,255,255,.2)',
+         'btn-primary-bd-hover': 'rgba(255,255,255,.35)',
+@@ -98,11 +101,15 @@
+         'shadow-md': '0 20px 25px -5px rgba(0,0,0,.5)',
+         'shadow-sm': '0 10px 15px -3px rgba(0,0,0,.4)',
+         'shadow-inset': 'inset 0 2px 4px rgba(0,0,0,.3)',
+-    },
+ }
++PALETTES = {"Tối cyan": DARK_CYAN}
+ DEFAULT = "Tối cyan"
++FONTS_IMPORT = (
++    "\n@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');\n"
++)
+ 
+-# Các kênh RGB riêng cho phép giữ alpha CSS mà không làm tròn màu pha.
++RGB_KEYS = {"bg", "surface-2", "a1", "a1-500", "neon", "a2", "a2-600", "a2-text", "ok"}
++
+ # Khung giữ nguyên cấu trúc bộ chọn; dùng token để đổi bảng màu mà không sửa từng quy tắc.
+ SKELETON = """
+ 
+@@ -415,33 +422,42 @@
+ """
+ 
+ def _root(palette):
+-    """Sinh biến CSS; heat và light chỉ dùng trong Python nên không xuất hiện ở :root."""
++    """Sinh biến CSS; giữ alpha qua kênh RGB riêng và bỏ heat/light chỉ dùng ở Python."""
+     entries = []
+     for key, value in palette.items():
+         if key.startswith("heat") or key == "light":
+             continue
+         entries.append("--t2v-" + key + ":" + str(value) + ";")
+-        if isinstance(value, str) and re.fullmatch(r"#[0-9A-F]{6}", value):
++        if key in RGB_KEYS:
++            if not isinstance(value, str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", value):
++                raise ValueError("RGB token '%s' phải có giá trị hex 6 ký tự" % key)
+             rgb = " ".join(str(int(value[i:i+2], 16)) for i in (1, 3, 5))
+             entries.append("--t2v-" + key + "-rgb:" + rgb + ";")
+     return ":root{" + "".join(entries) + "}"
+ 
+-FONTS_IMPORT = "\n@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');\n"
+-
+ def css(name):
+     """Ghép CSS bằng nối chuỗi để dấu ngoặc CSS được giữ nguyên và font nạp trước quy tắc."""
+-    return "<style>" + FONTS_IMPORT + _root(PALETTES.get(name, PALETTES[DEFAULT])) + SKELETON + "</style>"
++    return "<style>" + FONTS_IMPORT + _root(_palette(name)) + SKELETON + "</style>"
+ 
++
++def _palette(name):
++    return PALETTES.get(name, PALETTES[DEFAULT])
++
+ def chart(c, name):
+     """Áp cấu hình Altair đồng bộ với chữ và lưới của bảng màu."""
+-    palette = PALETTES[name]
++    palette = _palette(name)
+     return (c.configure(background="transparent", font="Plus Jakarta Sans")
+-            .configure_axis(labelColor=palette["text-2"], titleColor=palette["text-2"], domainColor=palette["grid"], tickColor=palette["grid"], gridColor=palette["grid"], labelFont="JetBrains Mono", titleFont="JetBrains Mono")
++            .configure_axis(
++                labelColor=palette["text-2"], titleColor=palette["text-2"],
++                domainColor=palette["grid"], tickColor=palette["grid"],
++                gridColor=palette["grid"], labelFont="JetBrains Mono",
++                titleFont="JetBrains Mono",
++            )
+             .configure_legend(labelColor=palette["text-2"], titleColor=palette["text-2"], labelFont="JetBrains Mono")
+             .configure_view(stroke=None))
+ 
++
+ def heat(name):
+     """Trả màu heatmap từ palette để dải và chữ theo bảng màu; các giá trị chỉ dùng trong Python."""
+-    palette = PALETTES[name]
++    palette = _palette(name)
+     return {"range": palette["heat"], "stroke": palette["heat-stroke"], "text_hi": palette["heat-text-hi"], "text_lo": palette["heat-text-lo"]}
+-
+--- contexte/handoff/ui-theme-tokens/logs/b1_equiv_check.before_b1fix2.py	2026-10-26 10:36:04
++++ contexte/handoff/ui-theme-tokens/logs/b1_equiv_check.py	2026-10-26 10:39:38
+@@ -33,9 +33,10 @@
+             palette_css_refs.update(re.findall(r"var\((--t2v-[\w-]+)", value))
+ used_variables = skeleton_vars | app_vars | palette_css_refs | {"--t2v-grid", "--t2v-text-2"}
+ palette_keys = set(theme.PALETTES[theme.DEFAULT])
++RESERVED_B2 = {"warn", "warn-text", "warn-500-rgb", "warn-deep-rgb"}
+ # Mọi khóa màu hex tạo một biến gốc và biến -rgb; khóa -rgb tạo biến nguyên dạng.
+ generated_variables = set()
+-rgb_companions = {"bg", "surface-2", "a1", "a1-500", "neon", "a2", "a2-600", "a2-text", "ok"}
++rgb_companions = theme.RGB_KEYS
+ for key, value in theme.PALETTES[theme.DEFAULT].items():
+     if key.startswith("heat") or key == "light":
+         continue
+@@ -45,6 +46,9 @@
+ unused_palette_keys = sorted(
+     key for key in palette_keys
+     if not key.startswith("heat") and key != "light"
++    and key not in RESERVED_B2
++    # a2-700 được nhúng nguyên giá trị vào btn-primary-bg theo mục 3.4.
++    and key != "a2-700"
+     and "--t2v-" + key not in used_variables
+     and not (key in rgb_companions and "--t2v-" + key + "-rgb" in used_variables)
+ )

@@ -1,0 +1,147 @@
+biến dùng mà chưa khai báo: []
+khóa shade-*: 0 | tổng biến: 95
+độ dài 24587 24631 | GIỐNG HỆT: False
+cũ : :HCBD5E1;}[data-baseweb="textarea"],[data-baseweb="input"],[data-baseweb="select"]>div{background:C(7914/0.8)!important;border-color:C(255255255/0.12)!important;border-radius:12px!important;}[data-bas
+mới: :HCBD5E1;}[data-baseweb="textarea"],[data-baseweb="input"],[data-baseweb="select"]>div{background:C(99102241/0.8)!important;border-color:C(255255255/0.12)!important;border-radius:12px!important;}[data
+số quy tắc 253 253
+--- quy tắc #41
+ cũ     : [data-baseweb="textarea"], [data-baseweb="input"], [data-baseweb="select"] > div {
+  background: rgba(7,9,14,.8) !important; border-color: rgba(255,255,255,.12) !important; border-radius: 12px !important;}
+ mới    : [data-baseweb="textarea"], [data-baseweb="input"], [data-baseweb="select"] > div {
+  background: rgb(99 102 241 / .8) !important; border-color: rgb(255 255 255 / .12) !important; border-radius: 12px !important;}
+ nguồn mới: [data-baseweb="textarea"], [data-baseweb="input"], [data-baseweb="select"] > div { background: rgb(var(--t2v-a2-rgb) / .8) !important; border-color: rgb(var(--t2v-ink-rgb) / .12) !important; border-radius: 12px !important;}
+--- quy tắc #42
+ cũ     : [data-baseweb="textarea"]:focus-within, [data-baseweb="input"]:focus-within { border-color: rgba(34,211,238,.8) !important;
+  box-shadow: 0 0 0 4px rgba(6,182,212,.15);}
+ mới    : [data-baseweb="textarea"]:focus-within, [data-baseweb="input"]:focus-within { border-color: rgb(99 102 241 / .8) !important;
+  box-shadow: 0 0 0 4px rgb(99 102 241 / .15);}
+ nguồn mới: [data-baseweb="textarea"]:focus-within, [data-baseweb="input"]:focus-within { border-color: rgb(var(--t2v-a2-rgb) / .8) !important; box-shadow: 0 0 0 4px rgb(var(--t2v-a2-rgb) / .15);}
+--- quy tắc #45
+ cũ     : [data-testid="stBaseButton-primary"] { background: linear-gradient(90deg, #0E7490, #4F46E5 60%, #4338CA); color: #fff;
+  border: 1px solid rgba(255,255,255,.2); border-radius: 12px; font-weight: 700; box-shadow: 0 10px 15px -3px r
+ mới    : [data-testid="stBaseButton-primary"] { background: linear-gradient(90deg, #67E8F9, #4F46E5 60%, #4338CA); color: #FFFFFF;
+  border: 1px solid rgb(255 255 255 / .2); border-radius: 12px; font-weight: 700; box-shadow: 0 10px 15px -3
+ nguồn mới: [data-testid="stBaseButton-primary"] { background: linear-gradient(90deg, var(--t2v-a1-text), var(--t2v-a2-600) 60%, var(--t2v-a2-700)); color: var(--t2v-text-strong); border: 1px solid rgb(var(--t2v-ink-rgb) / .2); border-radius:
+--- quy tắc #46
+ cũ     : [data-testid="stBaseButton-primary"]:hover { color: #fff; border-color: rgba(255,255,255,.35); filter: brightness(1.1);
+  box-shadow: 0 10px 20px -3px rgba(6,182,212,.4);}
+ mới    : [data-testid="stBaseButton-primary"]:hover { color: #FFFFFF; border-color: rgb(255 255 255 / .35); filter: brightness(1.1);
+  box-shadow: 0 10px 20px -3px rgb(99 102 241 / .4);}
+ nguồn mới: [data-testid="stBaseButton-primary"]:hover { color: var(--t2v-text-strong); border-color: rgb(var(--t2v-ink-rgb) / .35); filter: brightness(1.1); box-shadow: 0 10px 20px -3px rgb(var(--t2v-a2-rgb) / .4);}
+--- quy tắc #49
+ cũ     : [data-testid="stBaseButton-secondary"]:hover { background: rgba(6,182,212,.08); color: #67E8F9; border-color: rgba(34,211,238,.5);
+  box-shadow: 0 0 12px rgba(0,242,254,.2);}
+ mới    : [data-testid="stBaseButton-secondary"]:hover { background: rgb(99 102 241 / .08); color: #67E8F9; border-color: rgb(99 102 241 / .5);
+  box-shadow: 0 0 12px rgb(0 242 254 / .2);}
+ nguồn mới: [data-testid="stBaseButton-secondary"]:hover { background: rgb(var(--t2v-a2-rgb) / .08); color: var(--t2v-cat-cyan-fg); border-color: rgb(var(--t2v-a2-rgb) / .5); box-shadow: 0 0 12px rgb(var(--t2v-neon-rgb) / .2);}
+--- quy tắc #52
+ cũ     : [data-testid="stBaseButton-pillsActive"], [data-testid="stBaseButton-segmented_controlActive"] {
+  background: linear-gradient(90deg, rgba(79,70,229,.4), rgba(6,182,212,.3)); color: #67E8F9; font-weight: 600;
+  border: 1px solid r
+ mới    : [data-testid="stBaseButton-pillsActive"], [data-testid="stBaseButton-segmented_controlActive"] {
+  background: linear-gradient(90deg, rgb(0 242 254 / .4), rgb(0 242 254 / .3)); color: #67E8F9; font-weight: 600;
+  border: 1px solid
+ nguồn mới: [data-testid="stBaseButton-pillsActive"], [data-testid="stBaseButton-segmented_controlActive"] { background: linear-gradient(90deg, rgb(var(--t2v-neon-rgb) / .4), rgb(var(--t2v-neon-rgb) / .3)); color: var(--t2v-cat-cyan-fg); font
+--- quy tắc #56
+ cũ     : /* ---------- thẻ: container có key bắt đầu bằng card_ hoặc news_ */
+.stVerticalBlock[class*="st-key-card"] { background-color: rgba(12,15,23,.72) !important; border: 1px solid rgba(255,255,255,.1) !important;
+  border-radius: 16p
+ mới    : /* ---------- thẻ: container có key bắt đầu bằng card_ hoặc news_ */
+.stVerticalBlock[class*="st-key-card"] { background-color: rgb(12 15 23 / .72) !important; border: 1px solid rgb(255 255 255 / .1) !important;
+  border-radius: 1
+ nguồn mới: /* ---------- thẻ: container có key bắt đầu bằng card_ hoặc news_ */ .stVerticalBlock[class*="st-key-card"] { background-color: rgb(var(--t2v-surface-rgb) / .72) !important; border: 1px solid rgb(var(--t2v-ink-rgb) / .1) !importan
+--- quy tắc #57
+ cũ     : .stVerticalBlock[class*="st-key-news_"] { background-color: rgba(7,9,14,.6) !important; border: 1px solid rgba(255,255,255,.05) !important;
+  border-radius: 12px !important; padding: 14px 16px !important; transition: border-color 
+ mới    : .stVerticalBlock[class*="st-key-news_"] { background-color: rgb(0 242 254 / .6) !important; border: 1px solid rgb(255 255 255 / .05) !important;
+  border-radius: 12px !important; padding: 14px 16px !important; transition: border-c
+ nguồn mới: .stVerticalBlock[class*="st-key-news_"] { background-color: rgb(var(--t2v-neon-rgb) / .6) !important; border: 1px solid rgb(var(--t2v-ink-rgb) / .05) !important; border-radius: 12px !important; padding: 14px 16px !important; trans
+--- quy tắc #58
+ cũ     : .stVerticalBlock[class*="st-key-news_"]:hover { border-color: rgba(6,182,212,.3) !important; background-color: rgba(7,9,14,.9) !important;}
+ mới    : .stVerticalBlock[class*="st-key-news_"]:hover { border-color: rgb(0 242 254 / .3) !important; background-color: rgb(99 102 241 / .9) !important;}
+ nguồn mới: .stVerticalBlock[class*="st-key-news_"]:hover { border-color: rgb(var(--t2v-neon-rgb) / .3) !important; background-color: rgb(var(--t2v-a2-rgb) / .9) !important;}
+--- quy tắc #87
+ cũ     : .t2v-card { position: relative; overflow: hidden; background: rgba(12,15,23,.72); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px; padding: 22px 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.8);
+  background-image:
+ mới    : .t2v-card { position: relative; overflow: hidden; background: rgb(12 15 23 / .72); border: 1px solid rgb(255 255 255 / .1);
+  border-radius: 16px; padding: 22px 24px; box-shadow: 0 25px 50px -12px rgb(0 242 254 / .8);
+  background
+ nguồn mới: .t2v-card { position: relative; overflow: hidden; background: rgb(var(--t2v-surface-rgb) / .72); border: 1px solid rgb(var(--t2v-ink-rgb) / .1); border-radius: 16px; padding: 22px 24px; box-shadow: 0 25px 50px -12px rgb(var(--t2v-
+--- quy tắc #121
+ cũ     : .t2v-bar i.mid { background: rgba(6,182,212,.8); box-shadow: none;}
+ mới    : .t2v-bar i.mid { background: rgb(0 242 254 / .8); box-shadow: none;}
+ nguồn mới: .t2v-bar i.mid { background: rgb(var(--t2v-neon-rgb) / .8); box-shadow: none;}
+--- quy tắc #123
+ cũ     : .t2v-emo { width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 26px; background: linear-gradient(45deg, #4F46E5, #6366F1, #06B6D4); border: 1px 
+ mới    : .t2v-emo { width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 26px; background: linear-gradient(45deg, #4F46E5, #6366F1, #06B6D4); border: 1px 
+ nguồn mới: .t2v-emo { width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; background: var(--t2v-emo-bg); border: 1px solid rgb(var(--t2v-ink-rgb) / .2)
+--- quy tắc #132
+ cũ     : .t2v-chip.hi { color: #67E8F9; background: rgba(8,51,68,.4); border-color: rgba(6,182,212,.3); box-shadow: 0 0 8px rgba(0,242,254,.1);}
+ mới    : .t2v-chip.hi { color: #67E8F9; background: rgb(8 51 68 / .4); border-color: rgb(0 242 254 / .3); box-shadow: 0 0 8px rgb(0 242 254 / .1);}
+ nguồn mới: .t2v-chip.hi { color: var(--t2v-cat-cyan-fg); background: rgb(var(--t2v-a1-deep-rgb) / .4); border-color: rgb(var(--t2v-neon-rgb) / .3); box-shadow: 0 0 8px rgb(var(--t2v-neon-rgb) / .1);}
+--- quy tắc #133
+ cũ     : .t2v-chip.fi { font-size: 11px; color: #67E8F9; background: rgba(17,22,34,.9); border-color: rgba(6,182,212,.3);}
+ mới    : .t2v-chip.fi { font-size: 11px; color: #67E8F9; background: rgb(0 242 254 / .9); border-color: rgb(0 242 254 / .3);}
+ nguồn mới: .t2v-chip.fi { font-size: 11px; color: var(--t2v-cat-cyan-fg); background: rgb(var(--t2v-neon-rgb) / .9); border-color: rgb(var(--t2v-neon-rgb) / .3);}
+--- quy tắc #134
+ cũ     : .t2v-mrow { padding: 11px 12px; border-radius: 12px; background: rgba(7,9,14,.6); border: 1px solid rgba(255,255,255,.05); margin-bottom: 10px;}
+ mới    : .t2v-mrow { padding: 11px 12px; border-radius: 12px; background: rgb(0 242 254 / .6); border: 1px solid rgb(255 255 255 / .05); margin-bottom: 10px;}
+ nguồn mới: .t2v-mrow { padding: 11px 12px; border-radius: 12px; background: rgb(var(--t2v-neon-rgb) / .6); border: 1px solid rgb(var(--t2v-ink-rgb) / .05); margin-bottom: 10px;}
+--- quy tắc #143
+ cũ     : .t2v-mrow.hl .ds { color: rgba(165,180,252,.85);}
+ mới    : .t2v-mrow.hl .ds { color: rgb(0 242 254 / .85);}
+ nguồn mới: .t2v-mrow.hl .ds { color: rgb(var(--t2v-neon-rgb) / .85);}
+--- quy tắc #151
+ cũ     : .t2v-text { max-height: 280px; overflow: auto; line-height: 1.75; font-size: 13px; color: #CBD5E1; padding: 14px;
+  border-radius: 12px; background: rgba(7,9,14,.8); border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 2px 
+ mới    : .t2v-text { max-height: 280px; overflow: auto; line-height: 1.75; font-size: 13px; color: #CBD5E1; padding: 14px;
+  border-radius: 12px; background: rgb(99 102 241 / .8); border: 1px solid rgb(255 255 255 / .1); box-shadow: inset 
+ nguồn mới: .t2v-text { max-height: 280px; overflow: auto; line-height: 1.75; font-size: 13px; color: var(--t2v-text); padding: 14px; border-radius: 12px; background: rgb(var(--t2v-a2-rgb) / .8); border: 1px solid rgb(var(--t2v-ink-rgb) / .1)
+--- quy tắc #155
+ cũ     : .t2v-cat.cyan { color: #67E8F9; background: rgba(8,51,68,.5); border-color: rgba(6,182,212,.3);}
+ mới    : .t2v-cat.cyan { color: #67E8F9; background: rgb(8 51 68 / .5); border-color: rgb(0 242 254 / .3);}
+ nguồn mới: .t2v-cat.cyan { color: var(--t2v-cat-cyan-fg); background: rgb(var(--t2v-a1-deep-rgb) / .5); border-color: rgb(var(--t2v-neon-rgb) / .3);}
+--- quy tắc #156
+ cũ     : .t2v-cat.sky { color: #7DD3FC; background: rgba(12,74,110,.4); border-color: rgba(14,165,233,.3);}
+ mới    : .t2v-cat.sky { color: #7DD3FC; background: rgb(139 92 246 / .4); border-color: rgb(139 92 246 / .3);}
+ nguồn mới: .t2v-cat.sky { color: var(--t2v-cat-sky-fg); background: rgb(var(--t2v-glow-violet-rgb) / .4); border-color: rgb(var(--t2v-glow-violet-rgb) / .3);}
+--- quy tắc #157
+ cũ     : .t2v-cat.violet { color: #C4B5FD; background: rgba(46,16,101,.45); border-color: rgba(139,92,246,.3);}
+ mới    : .t2v-cat.violet { color: #C4B5FD; background: rgb(139 92 246 / .45); border-color: rgb(139 92 246 / .3);}
+ nguồn mới: .t2v-cat.violet { color: var(--t2v-cat-violet-fg); background: rgb(var(--t2v-glow-violet-rgb) / .45); border-color: rgb(var(--t2v-glow-violet-rgb) / .3);}
+--- quy tắc #164
+ cũ     : .t2v-cat.blue { color: #93C5FD; background: rgba(23,37,84,.5); border-color: rgba(59,130,246,.3);}
+ mới    : .t2v-cat.blue { color: #93C5FD; background: rgb(23 37 84 / .5); border-color: rgb(23 37 84 / .3);}
+ nguồn mới: .t2v-cat.blue { color: var(--t2v-cat-blue-fg); background: rgb(var(--t2v-cat-indigo-bg-rgb) / .5); border-color: rgb(var(--t2v-cat-blue-bg-rgb) / .3);}
+--- quy tắc #169
+ cũ     : .t2v-stat .ib.cyan { color: #22D3EE; background: rgba(8,51,68,.4); border-color: rgba(6,182,212,.3); box-shadow: 0 0 12px rgba(0,242,254,.15);}
+ mới    : .t2v-stat .ib.cyan { color: #22D3EE; background: rgb(8 51 68 / .4); border-color: rgb(0 242 254 / .3); box-shadow: 0 0 12px rgb(0 242 254 / .15);}
+ nguồn mới: .t2v-stat .ib.cyan { color: var(--t2v-a1); background: rgb(var(--t2v-a1-deep-rgb) / .4); border-color: rgb(var(--t2v-neon-rgb) / .3); box-shadow: 0 0 12px rgb(var(--t2v-neon-rgb) / .15);}
+--- quy tắc #194
+ cũ     : .t2v-tw { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.05); background: rgba(7,9,14,.6);}
+ mới    : .t2v-tw { overflow-x: auto; border-radius: 12px; border: 1px solid rgb(255 255 255 / .05); background: rgb(0 242 254 / .6);}
+ nguồn mới: .t2v-tw { overflow-x: auto; border-radius: 12px; border: 1px solid rgb(var(--t2v-ink-rgb) / .05); background: rgb(var(--t2v-neon-rgb) / .6);}
+--- quy tắc #205
+ cũ     : .t2v-table tr.hl td { color: #67E8F9; font-weight: 600; border-top: 2px solid rgba(6,182,212,.4);}
+ mới    : .t2v-table tr.hl td { color: #67E8F9; font-weight: 600; border-top: 2px solid rgb(99 102 241 / .4);}
+ nguồn mới: .t2v-table tr.hl td { color: var(--t2v-cat-cyan-fg); font-weight: 600; border-top: 2px solid rgb(var(--t2v-a2-rgb) / .4);}
+--- quy tắc #217
+ cũ     : .t2v-tfoot { display: flex; justify-content: space-between; padding: 11px 18px; font: 500 11px 'JetBrains Mono', monospace;
+  color: #94A3B8; background: rgba(7,9,14,.8); border-top: 1px solid rgba(255,255,255,.1);}
+ mới    : .t2v-tfoot { display: flex; justify-content: space-between; padding: 11px 18px; font: 500 11px 'JetBrains Mono', monospace;
+  color: #94A3B8; background: rgb(99 102 241 / .8); border-top: 1px solid rgb(255 255 255 / .1);}
+ nguồn mới: .t2v-tfoot { display: flex; justify-content: space-between; padding: 11px 18px; font: 500 11px 'JetBrains Mono', monospace; color: var(--t2v-cat-gray-fg); background: rgb(var(--t2v-a2-rgb) / .8); border-top: 1px solid rgb(var(--t2
+--- quy tắc #221
+ cũ     : .t2v-sc3 div.on { background: rgba(30,27,75,.4); border-color: rgba(34,211,238,.4); box-shadow: 0 0 12px rgba(0,242,254,.1);}
+ mới    : .t2v-sc3 div.on { background: rgb(30 27 75 / .4); border-color: rgb(0 242 254 / .4); box-shadow: 0 0 12px rgb(0 242 254 / .1);}
+ nguồn mới: .t2v-sc3 div.on { background: rgb(var(--t2v-a2-deep-rgb) / .4); border-color: rgb(var(--t2v-neon-rgb) / .4); box-shadow: 0 0 12px rgb(var(--t2v-neon-rgb) / .1);}
+--- quy tắc #233
+ cũ     : .t2v-src { padding: 18px 20px; border-radius: 16px; background: rgba(12,15,23,.8); border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,.8); background-image: radial-gradient(circle at 100% 0%, rgba(6
+ mới    : .t2v-src { padding: 18px 20px; border-radius: 16px; background: rgb(12 15 23 / .8); border: 1px solid rgb(255 255 255 / .1);
+  box-shadow: 0 25px 50px -12px rgb(0 242 254 / .8); background-image: radial-gradient(circle at 100% 0%,
+ nguồn mới: .t2v-src { padding: 18px 20px; border-radius: 16px; background: rgb(var(--t2v-surface-rgb) / .8); border: 1px solid rgb(var(--t2v-ink-rgb) / .1); box-shadow: 0 25px 50px -12px rgb(var(--t2v-neon-rgb) / .8); background-image: radia
+TỔNG LỆCH 27

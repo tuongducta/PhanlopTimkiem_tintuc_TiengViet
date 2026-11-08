@@ -1,0 +1,166 @@
+{
+ "textarea_chain": [
+  [
+   "TEXTAREA",
+   "",
+   "rgba(0, 0, 0, 0)",
+   "rgb(15, 23, 42)"
+  ],
+  [
+   "DIV",
+   "stTextAreaRootElement",
+   "rgb(17, 22, 34)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stTextArea",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stElementContainer",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stVerticalBlock",
+   "rgba(255, 255, 255, 0.72)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stLayoutWrapper",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stVerticalBlock",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stMainBlockContainer",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ]
+ ],
+ "select_chain": [
+  [
+   "INPUT",
+   "combobox",
+   "rgba(0, 0, 0, 0)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   "DIV",
+   "group",
+   "rgb(17, 22, 34)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stSelectbox",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stElementContainer",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stVerticalBlock",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stSidebarUserContent",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ]
+ ],
+ "pills_chain": [
+  [
+   "BUTTON",
+   "radio",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   "DIV",
+   "radiogroup",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stButtonGroup",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stElementContainer",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stVerticalBlock",
+   "rgba(255, 255, 255, 0.72)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stLayoutWrapper",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stVerticalBlock",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  [
+   "DIV",
+   "stMainBlockContainer",
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ]
+ ],
+ "exp": {
+  "summary": [
+   "rgba(0, 0, 0, 0)",
+   "rgb(51, 65, 85)"
+  ],
+  "icon": "rgb(71, 85, 105)",
+  "svg": null,
+  "details": "rgba(255, 255, 255, 0.72)",
+  "iconText": "keyboard_arrow_right"
+ },
+ "df": {
+  "bg": "rgba(0, 0, 0, 0)",
+  "has": true
+ }
+}

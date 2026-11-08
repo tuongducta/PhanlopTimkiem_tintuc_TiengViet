@@ -37,7 +37,7 @@ Danh sách từ dừng tiếng Việt thường được **xây thủ công** v�
 ### 2.4 Tầm quan trọng của tiền xử lý thay đổi theo họ biểu diễn
 
 Một quan sát xuyên suốt của khảo sát này: tiền xử lý **không có vai trò cố định**, mà phụ thuộc vào cách biểu diễn được dùng (Bảng 2.1).
-- **Với mô hình Transformer:** Luu và cộng sự cho thấy các bước tiền xử lý truyền thống (bỏ từ dừng, chuyển chữ thường, bỏ emoji, hashtag, URL) **không cải thiện, thậm chí làm giảm** hiệu năng [@luu2024]. Ngoại lệ duy nhất là tách từ bằng VnCoreNLP cho PhoBERT, giúp tăng khoảng 2 điểm Macro-F1, vì PhoBERT được tiền huấn luyện trên văn bản đã tách từ theo cách này [@luu2024; @phobert2020].
+- **Với mô hình Transformer:** Luu và cộng sự cho thấy các bước tiền xử lý truyền thống (bỏ từ dừng, chuyển chữ thường, bỏ emoji, hashtag, URL) **không cải thiện, thậm chí làm giảm** hiệu năng [@luu2024]. Ngoại lệ duy nhất là tách từ bằng VnCoreNLP cho PhoBERT, giúp tăng khoảng 2 điểm Macro-F1, vì PhoBERT được tiền huấn luyện trên văn bản đã tách từ theo cách này [@luu2024; @phobert2020]. BamiBERT, thế hệ sau của PhoBERT, bỏ hẳn bước này: bộ tách token BPE mức byte đọc thẳng văn bản thô [@bamibert2026]. Khi dùng BamiBERT trên VNTC-10, đề tài chỉ chuẩn hóa Unicode và cắt độ dài (Mục 9.5).
 - **Với biểu diễn dựa trên tập hợp và mẫu** (từ khóa, Trans2Vec): tiền xử lý quyết định *những item nào tồn tại*, và do đó những tập phổ biến nào được khai phá. Vai trò của nó vì vậy là cốt lõi.
 
 **Bảng 2.1.** Vai trò của tiền xử lý theo họ biểu diễn (tổng hợp từ các công trình khảo sát)
@@ -45,7 +45,7 @@ Một quan sát xuyên suốt của khảo sát này: tiền xử lý **không c
 | Bước | Âm tiết / n-gram | TF-IDF + chọn đặc trưng | Từ khóa | Embedding tĩnh | **Trans2Vec** | PhoBERT / BERT |
 |---|---|---|---|---|---|---|
 | Chuẩn hóa mã, dấu | Cần | Cần | Cần | Cần | **Cần** | Cần |
-| Tách từ | Không cần [@hoang2007; @nguyen2009] | Cần | Cần; lỗi lan truyền [@van2017] | Cần [@huong2022] | **Tùy chọn, cần thực nghiệm** | Cần cho PhoBERT [@luu2024] |
+| Tách từ | Không cần [@hoang2007; @nguyen2009] | Cần | Cần; lỗi lan truyền [@van2017] | Cần [@huong2022] | **Tùy chọn, cần thực nghiệm** | Cần cho PhoBERT [@luu2024]; không cần cho BamiBERT [@bamibert2026] |
 | Bỏ từ dừng | Có ích | Có ích | Rất quan trọng | Có ích | **Rất quan trọng** | Vô ích hoặc có hại [@luu2024] |
 | Lọc từ vựng / top-k | — | Giúp kNN [@nguyen2009] | Bản chất phương pháp | — | **Bắt buộc** (Mục 5.6) | — |
 

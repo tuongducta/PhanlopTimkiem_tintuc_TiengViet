@@ -17,6 +17,7 @@ import threading
 import time
 import unicodedata
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -85,6 +86,19 @@ class Searcher:
         with open(MODELS / f"run{self.fim_run}_fim.pkl", "rb") as f:
             self.fis = pickle.load(f)["fis"]
 
+    @contextmanager
+    def cursor(self, which="db"):
+        """Cursor trên kết nối dùng chung ("db" = MariaDB, "mc" = Manticore), giữ khóa trong suốt khối with.
+
+        Kết nối có thể đã bị đóng (wait_timeout khi app rỗi lâu, CSDL khởi động lại, mạng chập chờn), nên ping
+        ở mỗi lần lấy cursor: CSDL chạy cục bộ nên chỉ tốn dưới 1 ms, đổi lại kết nối luôn tự hồi phục.
+        """
+        con = self.mc if which == "mc" else self.db
+        with self.lock:
+            con.ping(reconnect=True)
+            with con.cursor() as c:
+                yield c
+
     # ------------------------------------------------------------ xử lý truy vấn
     segment = staticmethod(segment)
 
@@ -121,7 +135,7 @@ class Searcher:
             expr = f"@({fields}) ({' | '.join(terms)})"
         sql = (f"SELECT id, WEIGHT() FROM {self.table} WHERE MATCH({self.mc.escape(expr)})"
                f"{self._where(category_id, split)} LIMIT {int(k)} " + BM25.format(n=max(1000, k)))
-        with self.lock, self.mc.cursor() as m:
+        with self.cursor("mc") as m:
             m.execute(sql)
             return [(i, float(w)) for i, w in m.fetchall()]
 
@@ -135,7 +149,7 @@ class Searcher:
         expr = f"@(title_fold,body_fold) ({' | '.join(parts)})"
         sql = (f"SELECT id, WEIGHT() FROM {self.table} WHERE MATCH({self.mc.escape(expr)})"
                f"{self._where(category_id, split)} LIMIT {int(k)} " + BM25.format(n=max(1000, k)))
-        with self.lock, self.mc.cursor() as m:
+        with self.cursor("mc") as m:
             m.execute(sql)
             return [(i, float(w)) for i, w in m.fetchall()]
 
@@ -148,14 +162,14 @@ class Searcher:
         kk = k if category_id is None and split is None else max(k, 4 * k)
         sql = (f"SELECT id, knn_dist() FROM {self.table} WHERE knn(vec, {kk}, {v}, {{ef={ef}}})"
                f"{self._where(category_id, split)} LIMIT {int(k)}")
-        with self.lock, self.mc.cursor() as m:
+        with self.cursor("mc") as m:
             m.execute(sql)
             return [(i, 1.0 - float(d)) for i, d in m.fetchall()]  # cosine similarity
 
     def _dedupe(self, ids):
         if not ids:
             return set()
-        with self.lock, self.db.cursor() as c:
+        with self.cursor() as c:
             c.execute("SELECT id, body_md5 FROM article WHERE id IN (" + ",".join(map(str, map(int, ids))) + ")")
             h = dict(c.fetchall())
         seen, keep = set(), set()
@@ -199,7 +213,7 @@ class Searcher:
                  "knn": kn.get(i), "knn_rank": sem_rank.get(i)} for r, (i, s) in enumerate(fused, 1)]
         ms = (time.perf_counter() - t0) * 1000
         if log:
-            with self.lock, self.db.cursor() as c:
+            with self.cursor() as c:
                 c.execute("INSERT INTO search_log (query, mode, category_id, latency_ms, result_ids) VALUES (%s,%s,%s,%s,%s)",
                           (text[:1024], mode, category_id, ms, json.dumps([h["id"] for h in hits])))
         return {"hits": hits, "words": words, "query_fi": [f for f in fi if len(f) > 1], "ms": ms, "folded": folded}
@@ -209,7 +223,7 @@ class Searcher:
         if not ids:
             return {}
         idl = ",".join(map(str, map(int, ids)))
-        with self.lock, self.db.cursor() as c:
+        with self.cursor() as c:
             c.execute(
                 "SELECT a.id, a.title, cat.code, cat.name, LEFT(a.body, 400), a.source_file, a.split FROM article a"
                 " JOIN category cat ON cat.id = a.category_id WHERE a.id IN (" + idl + ")")

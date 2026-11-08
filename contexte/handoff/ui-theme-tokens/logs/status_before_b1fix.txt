@@ -1,0 +1,56 @@
+ M CLAUDE.md
+ M MAP.md
+ M PLAN.md
+ M contexte/results/RESULTS.md
+ M contexte/survey-notes/01_comparative_hoang2007.md
+ M contexte/survey-notes/02_syllable_nguyen2009.md
+ M contexte/survey-notes/03_kebow_van2017.md
+ M contexte/survey-notes/04_vnnews01_duong2019.md
+ M contexte/survey-notes/05_textrank_huynh2020.md
+ M contexte/survey-notes/06_roberta_hsd_pham2020.md
+ M contexte/survey-notes/07_nn_feature_vinh2021.md
+ M contexte/survey-notes/08_wordvector_huong2022.md
+ M contexte/survey-notes/09_eda_bertology_luu2024.md
+ M contexte/survey-notes/10_phobert_topic_nguyen2025.md
+ M contexte/survey-notes/13_trans2vec_nguyen2018.md
+ M contexte/survey-notes/K05_survey_li2022.md
+ M contexte/survey-notes/K06_survey_minaee2021.md
+ M contexte/survey-notes/K21_vnlp_le2013.md
+ M contexte/survey-notes/K25_closedfi_zhang2025.md
+ M contexte/survey-notes/K26_fim_heterogeneity_trasierras2024.md
+ M contexte/survey-notes/K27_dl_vntc_hien2024.md
+ M contexte/survey-notes/K29_llmembed_liu2024.md
+ M contexte/survey-notes/K30_hiergraph_onan2023.md
+ M contexte/survey-notes/README.md
+ M livrables/report_db/BaoCao_CSDL_Trans2Vec.docx
+ M livrables/report_db/BaoCao_CSDL_Trans2Vec.md
+ M livrables/report_db/BaoCao_CSDL_Trans2Vec.pdf
+ M livrables/report_db/draft/08_ung_dung.md
+ M livrables/report_db/figures/fig_ui_classify.png
+ M livrables/report_db/figures/fig_ui_search.png
+ M livrables/survey/Survey_Trans2Vec_VN_News.docx
+ M livrables/survey/Trans2Vec_TrinhBay.pptx
+ M livrables/survey/draft/docx/reference.docx
+ M src/system/app/classify.py
+ M src/system/app/search.py
+ M src/system/app/streamlit_app.py
+?? Slide_ThuyetTrinh.pptx
+?? TaiLieu_Trans2Vec_PhanLoaiTinTuc_60bai.xlsx
+?? contexte/decisions/
+?? contexte/handoff/ui-theme-tokens/
+?? contexte/plans/KE_HOACH_DOI_TEN_PAPERS.md
+?? contexte/plans/KE_HOACH_THEME.md
+?? contexte/survey-notes/papers_index.md
+?? contexte/survey-notes/trich_dan_openalex.md
+?? contexte/survey-notes/vong4_review.md
+?? docs/quy_trinh_xay_dung_mo_hinh.png
+?? livrables/report_db/CSDL_TrinhBay.pdf
+?? livrables/report_db/CSDL_TrinhBay.pptx
+?? livrables/report_db/figures/fig_ui_data.png
+?? livrables/survey/Trans2Vec_TrinhBay.pdf
+?? scripts/tai-bai-nghien-cuu.sh
+?? "sources/template_demo/Screenshot 2026-10-25 at 14.52.59.png"
+?? src/system/app/theme.py
+?? src/system/bench/error_analysis.log
+?? src/system/bench/error_analysis.py
+?? src/system/bench/results/error_analysis.json

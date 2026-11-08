@@ -7,7 +7,7 @@
 |---|---|
 | **IEEE** | H.-T. Duong and V. T. Hoang, "A survey on the multiple classifier for new benchmark dataset of Vietnamese news classification," in *Proc. 11th Int. Conf. Knowledge and Smart Technology (KST)*, Phuket, Thailand, 2019, pp. 23–28. |
 | Đơn vị | ĐH Mở TP.HCM |
-| File | `[4] VNNews01-MultipleClassifier-duong2019.pdf` |
+| File | `sources/papers/04_2019_VNNews01-MultipleClassifier.pdf` |
 
 ## 2. Bài toán
 - Định nghĩa hình thức: cho $D=\{d_1..d_N\}$ và $C=\{c_1..c_k\}$, bộ phân loại là ánh xạ $F: D\times C \to \{\text{true},\text{false}\}$. Phân biệt binary, multi-class và multi-label. Bài này tập trung vào **multi-class**.

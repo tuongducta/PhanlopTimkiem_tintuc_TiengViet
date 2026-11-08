@@ -163,7 +163,7 @@ Danh sách từ dừng tiếng Việt thường được **xây thủ công** v�
 ### 2.4 Tầm quan trọng của tiền xử lý thay đổi theo họ biểu diễn
 
 Một quan sát xuyên suốt của khảo sát này: tiền xử lý **không có vai trò cố định**, mà phụ thuộc vào cách biểu diễn được dùng (Bảng 2.1).
-- **Với mô hình Transformer:** Luu và cộng sự cho thấy các bước tiền xử lý truyền thống (bỏ từ dừng, chuyển chữ thường, bỏ emoji, hashtag, URL) **không cải thiện, thậm chí làm giảm** hiệu năng [12]. Ngoại lệ duy nhất là tách từ bằng VnCoreNLP cho PhoBERT, giúp tăng khoảng 2 điểm Macro-F1, vì PhoBERT được tiền huấn luyện trên văn bản đã tách từ theo cách này [10, 12].
+- **Với mô hình Transformer:** Luu và cộng sự cho thấy các bước tiền xử lý truyền thống (bỏ từ dừng, chuyển chữ thường, bỏ emoji, hashtag, URL) **không cải thiện, thậm chí làm giảm** hiệu năng [12]. Ngoại lệ duy nhất là tách từ bằng VnCoreNLP cho PhoBERT, giúp tăng khoảng 2 điểm Macro-F1, vì PhoBERT được tiền huấn luyện trên văn bản đã tách từ theo cách này [10, 12]. BamiBERT, thế hệ sau của PhoBERT, bỏ hẳn bước này: bộ tách token BPE mức byte đọc thẳng văn bản thô [33]. Khi dùng BamiBERT trên VNTC-10, đề tài chỉ chuẩn hóa Unicode và cắt độ dài (Mục 9.5).
 - **Với biểu diễn dựa trên tập hợp và mẫu** (từ khóa, Trans2Vec): tiền xử lý quyết định *những item nào tồn tại*, và do đó những tập phổ biến nào được khai phá. Vai trò của nó vì vậy là cốt lõi.
 
 **Bảng 2.1.** Vai trò của tiền xử lý theo họ biểu diễn (tổng hợp từ các công trình khảo sát)
@@ -171,7 +171,7 @@ Một quan sát xuyên suốt của khảo sát này: tiền xử lý **không c
 | Bước | Âm tiết / n-gram | TF-IDF + chọn đặc trưng | Từ khóa | Embedding tĩnh | **Trans2Vec** | PhoBERT / BERT |
 |---|---|---|---|---|---|---|
 | Chuẩn hóa mã, dấu | Cần | Cần | Cần | Cần | **Cần** | Cần |
-| Tách từ | Không cần [3, 4] | Cần | Cần; lỗi lan truyền [5] | Cần [9] | **Tùy chọn, cần thực nghiệm** | Cần cho PhoBERT [12] |
+| Tách từ | Không cần [3, 4] | Cần | Cần; lỗi lan truyền [5] | Cần [9] | **Tùy chọn, cần thực nghiệm** | Cần cho PhoBERT [12]; không cần cho BamiBERT [33] |
 | Bỏ từ dừng | Có ích | Có ích | Rất quan trọng | Có ích | **Rất quan trọng** | Vô ích hoặc có hại [12] |
 | Lọc từ vựng / top-k | — | Giúp kNN [4] | Bản chất phương pháp | — | **Bắt buộc** (Mục 5.6) | — |
 
@@ -188,7 +188,7 @@ Cho tập tài liệu $D=\{d_1,\dots,d_N\}$ và tập chuyên mục $C=\{c_1,\do
 
 Quy trình chuẩn gồm năm bước: tiền xử lý, biểu diễn, giảm chiều, huấn luyện bộ phân loại, đánh giá [2, 5].
 
-**Tìm kiếm ngữ nghĩa** được hiểu ở đây là một bài toán xếp hạng. Cho một truy vấn $q$, là một chuỗi từ khóa hoặc một tài liệu, ta xếp hạng các tài liệu trong $D$ theo độ tương đồng $\text{sim}(\phi(q),\phi(d))$, với $\phi$ là hàm biểu diễn. Khi $\phi$ cho ra vector dày, $\text{sim}$ thường là cosine và bài toán trở thành tìm láng giềng gần nhất. Đây là nguyên lý của dense retrieval [33, 34]. Điểm then chốt cho đề tài: **nếu cùng một $\phi$ dùng được cho cả phân loại và tìm kiếm, hệ thống chỉ cần học và lưu một biểu diễn duy nhất.**
+**Tìm kiếm ngữ nghĩa** được hiểu ở đây là một bài toán xếp hạng. Cho một truy vấn $q$, là một chuỗi từ khóa hoặc một tài liệu, ta xếp hạng các tài liệu trong $D$ theo độ tương đồng $\text{sim}(\phi(q),\phi(d))$, với $\phi$ là hàm biểu diễn. Khi $\phi$ cho ra vector dày, $\text{sim}$ thường là cosine và bài toán trở thành tìm láng giềng gần nhất. Đây là nguyên lý của dense retrieval [34, 35]. Điểm then chốt cho đề tài: **nếu cùng một $\phi$ dùng được cho cả phân loại và tìm kiếm, hệ thống chỉ cần học và lưu một biểu diễn duy nhất.**
 
 Ba thành phần kỹ thuật của tìm kiếm được dùng trong hệ thống ở Chương 9:
 - **BM25** [29] là hàm xếp hạng từ khóa chuẩn. Điểm của tài liệu $d$ với truy vấn $q$ cộng dồn trọng số IDF của từng từ trong $q$, nhân với một hàm bão hòa của tần suất từ trong $d$, có chuẩn hóa theo độ dài tài liệu (tham số $k_1$ và $b$).
@@ -201,12 +201,12 @@ Cho tập item $I=\{i_1,\dots,i_M\}$ và cơ sở dữ liệu transaction $D=\{T
 
 $$\text{sup}(X)=\frac{|\{T_i\in D : X\subseteq T_i\}|}{|D|}.$$
 
-$X$ là **tập phổ biến** (frequent itemset, FI) nếu $\text{sup}(X)\ge\delta$, với $\delta\in[0,1]$ là ngưỡng hỗ trợ tối thiểu [14, 35]. Tính chất **đóng xuống** (anti-monotone) là nền tảng của mọi thuật toán khai phá: mọi tập con của một tập phổ biến cũng phổ biến.
+$X$ là **tập phổ biến** (frequent itemset, FI) nếu $\text{sup}(X)\ge\delta$, với $\delta\in[0,1]$ là ngưỡng hỗ trợ tối thiểu [14, 36]. Tính chất **đóng xuống** (anti-monotone) là nền tảng của mọi thuật toán khai phá: mọi tập con của một tập phổ biến cũng phổ biến.
 
 Ba thuật toán chính liên quan tới đề tài:
 - **Apriori** [14]: sinh ứng viên theo từng mức độ dài và tỉa nhờ tính đóng xuống. Đơn giản nhưng phải quét dữ liệu nhiều lần.
 - **FP-Growth** [15]: nén cơ sở dữ liệu vào cấu trúc cây FP-tree và khai phá đệ quy, **không sinh ứng viên**. Thường nhanh hơn Apriori nhiều bậc trên dữ liệu dày.
-- **Tập phổ biến đóng** (closed itemsets), ví dụ thuật toán CHARM [36]: chỉ giữ các FI không có tập cha nào cùng độ hỗ trợ. Đây là biểu diễn nén *không mất thông tin* của toàn bộ tập FI.
+- **Tập phổ biến đóng** (closed itemsets), ví dụ thuật toán CHARM [37]: chỉ giữ các FI không có tập cha nào cùng độ hỗ trợ. Đây là biểu diễn nén *không mất thông tin* của toàn bộ tập FI.
 
 **Ví dụ.** Với δ = 0,6 trên năm transaction {a,b,c}, {b,c,d}, {a,d}, {b,c,d,e}, {a,c,d}, ta thu được sáu FI: {a}, {b}, {c}, {d}, {b,c}, {c,d}. Mỗi transaction có thể được viết lại thành tập các FI mà nó chứa [20].
 
@@ -224,11 +224,11 @@ Bài chỉ đo tốc độ, không đánh giá chất lượng mẫu cho tác v�
 1. **Số chiều rất lớn:** số FI có thể vượt $10^5$ khi δ < 5%.
 2. **Rất thưa.**
 
-Các giải pháp đi trước chọn **FI phân biệt** theo information gain hoặc độ chênh support giữa các lớp [18], hoặc xây **bộ phân lớp dựa trên luật kết hợp** [37]. Cả hai đều cần nhãn. Hệ quả là biểu diễn gắn với một tác vụ duy nhất và không chuyển sang phân cụm hay tìm kiếm được.
+Các giải pháp đi trước chọn **FI phân biệt** theo information gain hoặc độ chênh support giữa các lớp [18], hoặc xây **bộ phân lớp dựa trên luật kết hợp** [38]. Cả hai đều cần nhãn. Hệ quả là biểu diễn gắn với một tác vụ duy nhất và không chuyển sang phân cụm hay tìm kiếm được.
 
 ### 3.3 Học biểu diễn phân tán
 
-**Word2Vec** [38] học vector cho từ bằng cách dự đoán từ ngữ cảnh. Mô hình Skip-gram dự đoán các từ xung quanh từ trung tâm; mô hình CBOW làm ngược lại. Hàm softmax trên toàn bộ từ vựng quá tốn kém, nên được xấp xỉ bằng **negative sampling**. Với cặp (đơn vị mục tiêu $u$, ngữ cảnh $c$) và $K$ mẫu âm $u_n$ rút từ phân phối nhiễu $P$, hàm mục tiêu là:
+**Word2Vec** [39] học vector cho từ bằng cách dự đoán từ ngữ cảnh. Mô hình Skip-gram dự đoán các từ xung quanh từ trung tâm; mô hình CBOW làm ngược lại. Hàm softmax trên toàn bộ từ vựng quá tốn kém, nên được xấp xỉ bằng **negative sampling**. Với cặp (đơn vị mục tiêu $u$, ngữ cảnh $c$) và $K$ mẫu âm $u_n$ rút từ phân phối nhiễu $P$, hàm mục tiêu là:
 
 $$\mathcal{L}=-\log\sigma\big(\mathbf{v}_u\cdot\mathbf{h}_c\big)-\sum_{n=1}^{K}\mathbb{E}_{u_n\sim P}\log\sigma\big(-\mathbf{v}_{u_n}\cdot\mathbf{h}_c\big),$$
 
@@ -241,14 +241,14 @@ với $\sigma$ là hàm sigmoid.
 **PV-DBOW là lõi của Trans2Vec**, nên ba tính chất của nó cần được ghi nhận:
 1. **Mô hình coi tài liệu như một *tập* đơn vị.** Vì vậy nó áp dụng được nguyên dạng cho dữ liệu transaction, và các đơn vị không nhất thiết phải là từ.
 2. **Vector của tài liệu mới phải được *suy luận*** bằng cách giữ cố định vector đơn vị và tối ưu riêng $\mathbf{f}(d_{\text{mới}})$ vài vòng gradient. Nói cách khác, không có công thức dạng đóng (closed-form) để tính vector cho tài liệu mới.
-3. **Hiệu năng nhạy với cấu hình** (số chiều, số epoch, kích thước cửa sổ, tần suất tối thiểu) và với lượng dữ liệu. Lau và Baldwin cho thấy Doc2Vec, và đặc biệt PV-DBOW, cho kết quả vững khi được cấu hình đúng và huấn luyện trên đủ dữ liệu. Họ cũng đưa ra bộ siêu tham số khuyến nghị [39]. Tính chất này giúp giải thích một mâu thuẫn quan trọng trong tài liệu tiếng Việt (Mục 8.3).
+3. **Hiệu năng nhạy với cấu hình** (số chiều, số epoch, kích thước cửa sổ, tần suất tối thiểu) và với lượng dữ liệu. Lau và Baldwin cho thấy Doc2Vec, và đặc biệt PV-DBOW, cho kết quả vững khi được cấu hình đúng và huấn luyện trên đủ dữ liệu. Họ cũng đưa ra bộ siêu tham số khuyến nghị [40]. Tính chất này giúp giải thích một mâu thuẫn quan trọng trong tài liệu tiếng Việt (Mục 8.3).
 
-**Embedding ngữ cảnh.** BERT [40] và các biến thể như PhoBERT [10] tạo vector *phụ thuộc ngữ cảnh* bằng kiến trúc Transformer tiền huấn luyện trên corpus lớn. Để tìm kiếm, vector câu hoặc tài liệu thường được lấy bằng Sentence-BERT [34] hoặc bằng cách gộp đầu ra của các tầng cuối [11].
+**Embedding ngữ cảnh.** BERT [41] và các biến thể như PhoBERT [10] tạo vector *phụ thuộc ngữ cảnh* bằng kiến trúc Transformer tiền huấn luyện trên corpus lớn. Để tìm kiếm, vector câu hoặc tài liệu thường được lấy bằng Sentence-BERT [35] hoặc bằng cách gộp đầu ra của các tầng cuối [11].
 
 ### 3.4 Độ đo đánh giá
 
 - **Phân loại:** Accuracy; Precision, Recall, F1 theo trung bình macro hoặc micro. Với dữ liệu mất cân bằng, **Macro-F1** được khuyến nghị vì nó coi các lớp ngang nhau, trong khi accuracy thiên về lớp đa số [12]. Với bài toán đa nhãn có thêm Hamming loss [13].
-- **Tìm kiếm:** Precision@k, Mean Average Precision (MAP), nDCG@k [41], và MRR khi mỗi truy vấn chỉ có một kết quả đúng [22]. Khi so sánh các **chỉ mục vector xấp xỉ**, độ đo phù hợp là recall@k so với tìm vét cạn, vì nó đo đúng phần sai lệch do chỉ mục gây ra (Mục 9.5).
+- **Tìm kiếm:** Precision@k, Mean Average Precision (MAP), nDCG@k [42], và MRR khi mỗi truy vấn chỉ có một kết quả đúng [22]. Khi so sánh các **chỉ mục vector xấp xỉ**, độ đo phù hợp là recall@k so với tìm vét cạn, vì nó đo đúng phần sai lệch do chỉ mục gây ra (Mục 9.5).
 - **Chủ đề / phân cụm:** độ gắn kết chủ đề $C_v$ và độ đa dạng chủ đề [13]; NMI và ARI khi so cụm với nhãn.
 
 ## 4. Tiến hóa của biểu diễn văn bản cho phân loại tiếng Việt
@@ -282,7 +282,7 @@ Biểu diễn văn bản tiếng Việt cho phân loại / tìm kiếm
 ```
 *Hình 4.1. Khung phân loại bảy nhánh.*
 
-**Đối chiếu với hai bài tổng quan lớn.** Nhánh A–D, F1 và G đều có tương ứng trong khung phân loại của Li và cộng sự (mô hình truyền thống, MLP, RNN, CNN, mô hình tiền huấn luyện, mạng đồ thị) [22] và của Minaee và cộng sự [23]. **Nhánh E không có tương ứng nào.** Hai bài tổng quan này cũng không có mục nào về luật kết hợp hay mẫu phổ biến cho phân loại văn bản, dù đây là hướng kinh điển của khai phá dữ liệu [18, 37]. Nhánh F2 chưa xuất hiện vì cả hai bài dừng ở năm 2021–2022.
+**Đối chiếu với hai bài tổng quan lớn.** Nhánh A–D, F1 và G đều có tương ứng trong khung phân loại của Li và cộng sự (mô hình truyền thống, MLP, RNN, CNN, mô hình tiền huấn luyện, mạng đồ thị) [22] và của Minaee và cộng sự [23]. **Nhánh E không có tương ứng nào.** Hai bài tổng quan này cũng không có mục nào về luật kết hợp hay mẫu phổ biến cho phân loại văn bản, dù đây là hướng kinh điển của khai phá dữ liệu [18, 38]. Nhánh F2 chưa xuất hiện vì cả hai bài dừng ở năm 2021–2022.
 
 **Bảng 4.1.** Ma trận nhánh × công trình (● trọng tâm, ○ dùng làm baseline hoặc đề cập)
 
@@ -319,15 +319,15 @@ Ba ô E3, F2, G đều trống ở tiếng Việt. Trong ba ô này, chỉ E3 th
 
 **A1 – Theo âm tiết.** Nguyen, Gao và Andreae biểu diễn văn bản ở mức hình thái: túi unigram âm tiết hoặc túi bigram âm tiết [4]. Trên tập 4 chủ đề, bigram vượt unigram với mọi thuật toán (98,1–98,6% so với 97,5–98,1%). Bigram còn có lợi rõ hơn trên tác vụ khó, tức phân loại theo thể loại *Tư liệu* hay *Phân tích*: kNN tăng từ 65,5 lên 73,2 điểm. Đổi lại, bigram chậm hơn 4,5–9,6 lần. Hoang và cộng sự xây **mô hình ngôn ngữ n-gram âm tiết** cho từng lớp và phân loại theo $c^*=\arg\max_c P(c)\prod_i P_c(w_i\mid w_{i-n+1}^{i-1})$, với làm trơn Good-Turing cho kết quả tốt nhất [3]. Ưu điểm then chốt của nhánh A1 là **không cần tách từ**.
 
-**A2 – Theo từ.** Túi từ có trọng số TF-IDF, kết hợp SVM, là baseline mạnh và bền nhất trong toàn bộ tài liệu khảo sát [2, 3, 9]. Kết quả này nhất quán với các nghiên cứu kinh điển trên tiếng Anh [42]. Điểm yếu cố hữu của nó là số chiều lớn (hàng chục đến hàng trăm nghìn) và không nắm được quan hệ ngữ nghĩa giữa các từ.
+**A2 – Theo từ.** Túi từ có trọng số TF-IDF, kết hợp SVM, là baseline mạnh và bền nhất trong toàn bộ tài liệu khảo sát [2, 3, 9]. Kết quả này nhất quán với các nghiên cứu kinh điển trên tiếng Anh [43]. Điểm yếu cố hữu của nó là số chiều lớn (hàng chục đến hàng trăm nghìn) và không nắm được quan hệ ngữ nghĩa giữa các từ.
 
 ### 4.3 Nhánh B – Giảm chiều và chọn đặc trưng
 
-**B1 – Chọn đặc trưng thống kê.** Hoang và cộng sự so sánh sáu tiêu chí MI, IG, χ², GSS, OR và OCFS (Optimal Orthogonal Centroid Feature Selection) trên 2.500 term. OCFS cho kết quả tốt nhất [3]. Nguyen và cộng sự cho thấy chỉ dùng **Information Gain** đã giảm từ vựng từ 300.000 xuống khoảng 1.000 term mà độ chính xác của NB và kNN *tăng* [4]. Kết quả này phù hợp với nghiên cứu kinh điển của Yang và Pedersen [43].
+**B1 – Chọn đặc trưng thống kê.** Hoang và cộng sự so sánh sáu tiêu chí MI, IG, χ², GSS, OR và OCFS (Optimal Orthogonal Centroid Feature Selection) trên 2.500 term. OCFS cho kết quả tốt nhất [3]. Nguyen và cộng sự cho thấy chỉ dùng **Information Gain** đã giảm từ vựng từ 300.000 xuống khoảng 1.000 term mà độ chính xác của NB và kNN *tăng* [4]. Kết quả này phù hợp với nghiên cứu kinh điển của Yang và Pedersen [44].
 
 **B2 – Lọc bằng từ điển.** Chỉ giữ gram ứng với từ có thật trong một từ điển khoảng 30.000 từ. Cách này giảm từ vựng 6–10 lần (unigram: 30.000 → 5.000; bigram: 300.000 → 30.000), cải thiện kNN rõ rệt và chỉ làm giảm nhẹ hiệu năng của SVM [4].
 
-**B3 – Trích từ khóa.** Pham Van và Ta Minh chọn 10 từ khóa mỗi bài theo một điểm tần suất chuẩn hóa (KeywordScore), dựng từ điển từ khóa và biểu diễn túi từ trên đó (KEBoW). Kết hợp với mạng nơ-ron sáu lớp, họ báo cáo 99,75% [5]. Mục 8.2 sẽ thảo luận độ tin cậy của con số này. Huynh và cộng sự đi xa hơn: biểu diễn mỗi văn bản *chỉ* bằng **tập từ khóa** trích bởi TextRank [44], rồi phân loại bằng độ tương đồng **Jaccard** có trọng số với tập từ khóa đại diện của từng chủ đề [6]. Độ chính xác tăng từ 75,27% với 10 từ khóa lên khoảng 90% với 50 từ khóa, sau đó bão hòa. Dùng toàn bộ từ khóa thì đạt 95,40%. Đáng chú ý, cách nhìn "**văn bản là một tập từ khóa, đo tương đồng bằng phép toán tập hợp**" chính là góc nhìn transaction mà Trans2Vec khai thác (Chương 5).
+**B3 – Trích từ khóa.** Pham Van và Ta Minh chọn 10 từ khóa mỗi bài theo một điểm tần suất chuẩn hóa (KeywordScore), dựng từ điển từ khóa và biểu diễn túi từ trên đó (KEBoW). Kết hợp với mạng nơ-ron sáu lớp, họ báo cáo 99,75% [5]. Mục 8.2 sẽ thảo luận độ tin cậy của con số này. Huynh và cộng sự đi xa hơn: biểu diễn mỗi văn bản *chỉ* bằng **tập từ khóa** trích bởi TextRank [45], rồi phân loại bằng độ tương đồng **Jaccard** có trọng số với tập từ khóa đại diện của từng chủ đề [6]. Độ chính xác tăng từ 75,27% với 10 từ khóa lên khoảng 90% với 50 từ khóa, sau đó bão hòa. Dùng toàn bộ từ khóa thì đạt 95,40%. Đáng chú ý, cách nhìn "**văn bản là một tập từ khóa, đo tương đồng bằng phép toán tập hợp**" chính là góc nhìn transaction mà Trans2Vec khai thác (Chương 5).
 
 ### 4.4 Nhánh C – Biểu diễn dày học có giám sát
 
@@ -348,11 +348,11 @@ Hien và cộng sự là công trình mới nhất trên VNTC trong tài liệu 
 **D1–D2.** Huong và cộng sự so sánh TF-IDF, Word2Vec, GloVe và Doc2Vec trên hai tập bình luận cảm xúc. TF-IDF thắng tuyệt đối; Word2Vec và Doc2Vec chỉ đạt khoảng 50% [9]. Nguyen và cộng sự cũng ghi nhận Word2Vec kém túi từ một chút trên review Shopee (Macro-F1 tốt nhất 0,88 so với 0,91) [13]. Hai kết quả này mâu thuẫn với kết quả của PV-DBOW trên dữ liệu Snippets [20]. Mục 8.3 sẽ phân tích mâu thuẫn này.
 
 **D3 – Mô hình chủ đề.** Các mô hình chủ đề dùng được cho cả gán nhãn chủ đề lẫn tìm kiếm:
-- **LDA** [45]: mô hình xác suất.
-- **Top2Vec** [46]: embedding chung cho tài liệu và từ, tự xác định số chủ đề, có sẵn chức năng tìm kiếm ngữ nghĩa.
-- **BERTopic** [47]: embedding Transformer kết hợp c-TF-IDF.
+- **LDA** [46]: mô hình xác suất.
+- **Top2Vec** [47]: embedding chung cho tài liệu và từ, tự xác định số chủ đề, có sẵn chức năng tìm kiếm ngữ nghĩa.
+- **BERTopic** [48]: embedding Transformer kết hợp c-TF-IDF.
 
-Trên review Shopee tiếng Việt, LDA và BERTopic đạt độ gắn kết khoảng 0,48 và độ đa dạng trên 0,8, còn **Top2Vec kém hơn**. Không mô hình nào đủ tốt để dùng trực tiếp làm nhãn, nên các tác giả phải gán nhãn thủ công [13]. Trên dữ liệu tiếng Anh, Phan và cộng sự cho thấy chủ đề ẩn học từ một corpus ngoài lớn (Wikipedia) nâng độ chính xác phân loại văn bản ngắn từ 65,75% lên 82,18% [48]. Đây là bằng chứng rõ cho giá trị của **tri thức ngoài**.
+Trên review Shopee tiếng Việt, LDA và BERTopic đạt độ gắn kết khoảng 0,48 và độ đa dạng trên 0,8, còn **Top2Vec kém hơn**. Không mô hình nào đủ tốt để dùng trực tiếp làm nhãn, nên các tác giả phải gán nhãn thủ công [13]. Trên dữ liệu tiếng Anh, Phan và cộng sự cho thấy chủ đề ẩn học từ một corpus ngoài lớn (Wikipedia) nâng độ chính xác phân loại văn bản ngắn từ 65,75% lên 82,18% [49]. Đây là bằng chứng rõ cho giá trị của **tri thức ngoài**.
 
 ### 4.6 Nhánh F – Mô hình ngôn ngữ tiền huấn luyện
 
@@ -360,6 +360,8 @@ PhoBERT là mô hình RoBERTa đơn ngữ tiếng Việt. Dữ liệu tiền hu�
 - Fine-tune có chiến lược (huấn luyện thêm MLM trên dữ liệu miền, đóng băng rồi mở dần các tầng, learning rate theo khối, label smoothing) đạt Macro-F1 0,7221 trên VLSP 2019 HSD. Đặc trưng từ 4–6 khối cuối tốt nhất [11].
 - Các phương pháp tăng cường dữ liệu và hàm mất mát cho dữ liệu mất cân bằng chỉ cải thiện 1–2 điểm [12].
 - Trên review Shopee, PhoBERT kết hợp hồi quy logistic đạt Macro-F1 0,96, vượt mọi biểu diễn khác ít nhất 5 điểm. Đổi lại, nó cần GPU và khoảng 41 phút huấn luyện, so với khoảng 22 giây của TF-IDF trên CPU [13].
+
+BamiBERT (2026, bản preprint) giữ công thức RoBERTa cỡ base của PhoBERT nhưng sửa hai hạn chế của nó. Mô hình học trên 129 GB văn bản, và dùng bộ tách token BPE mức byte nên không cần tách từ trước; độ dài đầu vào tối đa tăng từ 256 lên 2.048 token. Tác giả báo cáo BamiBERT đứng đầu 11 trên 15 độ đo ở 8 bộ dữ liệu tiếng Việt [33]. Đề tài dùng BamiBERT làm trần trên cho Trans2Vec trên VNTC-10, theo cả hai cách: vector cố định với hồi quy logistic, và tinh chỉnh (Mục 9.5).
 
 **F2 – Embedding đóng băng.** Liu và cộng sự dùng mô hình ngôn ngữ lớn theo một cách khác: không sinh văn bản, không tinh chỉnh, mà lấy biểu diễn ẩn làm đặc trưng [27]. Phương pháp LLMEmbed đóng băng LLaMA2-7B, lấy trung bình vector token ở năm tầng cuối, ghép với vector câu của BERT và RoBERTa, rồi đưa vào một bộ phân loại nhẹ. Họ còn dùng **gộp đồng xuất hiện** (co-occurrence pooling), tức tích ngoài của vector với chính nó, để nắm tương tác bậc hai giữa các chiều. Accuracy trung bình trên năm benchmark tiếng Anh đạt 0,962 (AG News 0,958), ngang cách dùng prompt CARP với GPT-3 (0,952). So với CARP, phương pháp chỉ tốn khoảng 1,5% thời gian và 1,8% điện năng. Ba điểm cần lưu ý:
 - Đây là đối chứng có **cùng hình dạng đường ống** với Trans2Vec: embedding không học từ nhãn, rồi một bộ phân loại tuyến tính hoặc nhẹ. So sánh này công bằng về mô thức hơn so với PhoBERT tinh chỉnh.
@@ -417,12 +419,12 @@ $$O=-\sum_{p_j\in I(T_t)\cup F(T_t)}\log\Pr(p_j\mid T_t),$$
 
 cũng được xấp xỉ bằng negative sampling. Sau khi huấn luyện, hai transaction có vector gần nhau khi chúng chia sẻ nhiều item **và** nhiều FI.
 
-**Chọn tham số.** Số chiều $d=128$. Ngưỡng δ được chọn bằng **phương pháp elbow** trên đường cong "số FI theo δ" của tập huấn luyện, tức chọn điểm mà khi giảm δ thêm thì số FI bắt đầu tăng vọt. Cách chọn này không dùng nhãn [20, 49].
+**Chọn tham số.** Số chiều $d=128$. Ngưỡng δ được chọn bằng **phương pháp elbow** trên đường cong "số FI theo δ" của tập huấn luyện, tức chọn điểm mà khi giảm δ thêm thì số FI bắt đầu tăng vọt. Cách chọn này không dùng nhãn [20, 50].
 
 ### 5.3 Kết quả gốc
 
 Trans2Vec được đánh giá trên bốn tập dữ liệu:
-- **Snippets:** đoạn trích kết quả tìm kiếm web, 8 lĩnh vực, 12.340 mẫu, tiếng Anh [48];
+- **Snippets:** đoạn trích kết quả tìm kiếm web, 8 lĩnh vực, 12.340 mẫu, tiếng Anh [49];
 - **Cancer** (bệnh án), **Retail** (bán lẻ), **Food** (giỏ thực phẩm).
 
 Vector được đưa vào SVM tuyến tính với C = 1 cố định, chạy lặp 10 lần trên cùng tập huấn luyện và tập kiểm tra (Bảng 5.1).
@@ -457,11 +459,11 @@ Trans2Vec không đứng riêng lẻ. Tác giả chính Dang Nguyen và các c�
 | Phương pháp | Kiểu dữ liệu | Loại mẫu | Ý nghĩa với văn bản |
 |---|---|---|---|
 | Trans2Vec [20] | Tập hợp (transaction) | Frequent itemset | Bài báo = tập từ |
-| Sqn2Vec [50] | Chuỗi | Mẫu tuần tự có ràng buộc khoảng cách (gap) | Bài báo = **chuỗi** từ, **giữ được thứ tự** |
-| Graph embedding qua đồ thị con phổ biến [51] | Đồ thị | Đồ thị con phổ biến | Kết hợp được với graph-of-words [49] |
-| Con2Vec [52] | Transaction có biến mục tiêu | Contrast set | Phiên bản có định hướng nhãn |
+| Sqn2Vec [51] | Chuỗi | Mẫu tuần tự có ràng buộc khoảng cách (gap) | Bài báo = **chuỗi** từ, **giữ được thứ tự** |
+| Graph embedding qua đồ thị con phổ biến [52] | Đồ thị | Đồ thị con phổ biến | Kết hợp được với graph-of-words [50] |
+| Con2Vec [53] | Transaction có biến mục tiêu | Contrast set | Phiên bản có định hướng nhãn |
 
-Cũng theo hướng dùng mẫu cho văn bản, Rousseau và cộng sự biểu diễn văn bản bằng đồ thị từ (graph-of-words) và khai phá **đồ thị con phổ biến** làm đặc trưng, tức "n-gram khoảng cách xa" [49]. Wang và cộng sự giới hạn việc khai phá trên **thực thể có tên** để xử lý văn bản dài nhiều nhiễu [53]. Các công trình sớm hơn dùng tập từ phổ biến để **phân cụm văn bản** [16] và xây **cây chủ đề phân cấp** có nhãn diễn giải được [17].
+Cũng theo hướng dùng mẫu cho văn bản, Rousseau và cộng sự biểu diễn văn bản bằng đồ thị từ (graph-of-words) và khai phá **đồ thị con phổ biến** làm đặc trưng, tức "n-gram khoảng cách xa" [50]. Wang và cộng sự giới hạn việc khai phá trên **thực thể có tên** để xử lý văn bản dài nhiều nhiễu [54]. Các công trình sớm hơn dùng tập từ phổ biến để **phân cụm văn bản** [16] và xây **cây chủ đề phân cấp** có nhãn diễn giải được [17].
 
 Như vậy, dùng tập phổ biến cho văn bản không phải ý tưởng mới. Điểm mới của nhánh E2 là **dùng mẫu làm đơn vị học embedding**. Nhờ đó biểu diễn vừa dày, vừa không giám sát, vừa chuyển giao được giữa các tác vụ phân loại, phân cụm và tìm kiếm.
 
@@ -492,18 +494,18 @@ Trans2Vec là cách duy nhất trong ba cách cho ra tương tác **đọc đư�
 
 | # | Hạn chế | Hệ quả với tin tức tiếng Việt | Hướng giải quyết |
 |---|---|---|---|
-| **H1** | Transaction là *tập*, nên mất tần suất và thứ tự từ | Tin tức dài; tần suất từ mang thông tin chuyên mục | Sqn2Vec [50]; nối thêm TF-IDF; khai phá FI trên cửa sổ câu |
-| **H2** | Transaction trong thực nghiệm gốc rất ngắn (trung bình 6–27 item) | Bài báo có hàng trăm từ, nên số FI **bùng nổ tổ hợp** khi δ nhỏ | Giữ top-k từ mỗi bài theo TF-IDF hoặc TextRank (k ≈ 50 [6]); dùng tập phổ biến đóng [24, 36]; item là thực thể có tên [32, 53]; giới hạn độ dài itemset ≤ 3. Bùng nổ tổ hợp vẫn là bài toán mở của khai phá FI, nên hậu xử lý kiểu top-k là cần thiết [25] |
-| **H3** | Baseline yếu: không có LDA, PV-DM hay BERT; SVM không tinh chỉnh; không báo độ lệch chuẩn | Không biết Trans2Vec đứng ở đâu so với các phương pháp hiện đại | So sánh thêm với [7], LDA [45], Top2Vec [46], PhoBERT [10] |
+| **H1** | Transaction là *tập*, nên mất tần suất và thứ tự từ | Tin tức dài; tần suất từ mang thông tin chuyên mục | Sqn2Vec [51]; nối thêm TF-IDF; khai phá FI trên cửa sổ câu |
+| **H2** | Transaction trong thực nghiệm gốc rất ngắn (trung bình 6–27 item) | Bài báo có hàng trăm từ, nên số FI **bùng nổ tổ hợp** khi δ nhỏ | Giữ top-k từ mỗi bài theo TF-IDF hoặc TextRank (k ≈ 50 [6]); dùng tập phổ biến đóng [24, 37]; item là thực thể có tên [32, 54]; giới hạn độ dài itemset ≤ 3. Bùng nổ tổ hợp vẫn là bài toán mở của khai phá FI, nên hậu xử lý kiểu top-k là cần thiết [25] |
+| **H3** | Baseline yếu: không có LDA, PV-DM hay BERT; SVM không tinh chỉnh; không báo độ lệch chuẩn | Không biết Trans2Vec đứng ở đâu so với các phương pháp hiện đại | So sánh thêm với [7], LDA [46], Top2Vec [47], PhoBERT [10]; đề tài đã đối chiếu với BamiBERT [33] (Mục 9.5) |
 | **H4** | Hiệu quả phụ thuộc dữ liệu (Cancer: mọi phương pháp ≈ 50%) | Cần đánh giá trên cả corpus dễ và corpus khó | VNTC-10 và VNTC-27 / corpus ≥ 25 chuyên mục [2, 3]; mô tả corpus bằng hồ sơ dữ liệu giao dịch [25] |
-| **H5** | Không mô tả cách suy luận vector cho transaction mới | Chức năng tìm kiếm cần vector cho **truy vấn**. Truy vấn ngắn có thể không chứa FI nào | Suy luận PV-DBOW [21, 39]; dự phòng chỉ dùng phần item; mở rộng truy vấn |
-| **H6** | Chỉ đánh giá phân loại | Phần tìm kiếm và phân cụm chưa được kiểm chứng | Đo Precision@k, nDCG [41], NMI/ARI; dùng FI làm nhãn chủ đề diễn giải được [17] |
+| **H5** | Không mô tả cách suy luận vector cho transaction mới | Chức năng tìm kiếm cần vector cho **truy vấn**. Truy vấn ngắn có thể không chứa FI nào | Suy luận PV-DBOW [21, 40]; dự phòng chỉ dùng phần item; mở rộng truy vấn |
+| **H6** | Chỉ đánh giá phân loại | Phần tìm kiếm và phân cụm chưa được kiểm chứng | Đo Precision@k, nDCG [42], NMI/ARI; dùng FI làm nhãn chủ đề diễn giải được [17] |
 | **H7** | Không báo chi phí tính toán | Không đánh giá được tính khả thi khi triển khai | Đo thời gian khai phá FI theo δ và thời gian huấn luyện, theo mẫu của [2, 13] |
 | **H8** | Các FI cùng lớp tương đương (cùng tập transaction) đều được đưa vào làm token riêng | Trong PV-DBOW, các token này có ngữ cảnh trùng hoàn toàn, làm tăng từ vựng mà không thêm tín hiệu | Chỉ giữ FI đóng, đại diện duy nhất của mỗi lớp [24] |
 
 Hạn chế H8 do bài khảo sát nêu ra, dựa trên tính chất lớp tương đương của [24]. Thực nghiệm E8 (Mục 9.5) cho thấy H8 ít xảy ra với tin tức: sau khi lọc top-k, FI không đóng chỉ chiếm 0–0,17% trên VNTC và tối đa 3,4% trên Snippets.
 
-Hạn chế H3 cần được nhấn mạnh. Trên **chính tập Snippets**, Phan và cộng sự đạt **82,18%** khi bổ sung chủ đề ẩn học từ Wikipedia [48], cao hơn mức 79,05% của Trans2Vec-JOI. Bài Trans2Vec không so sánh với kết quả này. Hai con số không cùng điều kiện, vì một bên dùng dữ liệu ngoài và bộ phân loại MaxEnt. Dù vậy, so sánh này cho thấy **tri thức ngoài vẫn vượt embedding chỉ học từ dữ liệu nội tại**. Đó là lý do Chương 9 đề xuất thử nghiệm khởi tạo Trans2Vec bằng vector từ tiền huấn luyện, theo khuyến nghị của [39].
+Hạn chế H3 cần được nhấn mạnh. Trên **chính tập Snippets**, Phan và cộng sự đạt **82,18%** khi bổ sung chủ đề ẩn học từ Wikipedia [49], cao hơn mức 79,05% của Trans2Vec-JOI. Bài Trans2Vec không so sánh với kết quả này. Hai con số không cùng điều kiện, vì một bên dùng dữ liệu ngoài và bộ phân loại MaxEnt. Dù vậy, so sánh này cho thấy **tri thức ngoài vẫn vượt embedding chỉ học từ dữ liệu nội tại**. Đó là lý do Chương 9 đề xuất thử nghiệm khởi tạo Trans2Vec bằng vector từ tiền huấn luyện, theo khuyến nghị của [40].
 
 ### 5.7 Trả lời RQ3
 
@@ -569,14 +571,14 @@ Thiếu số liệu chi phí cho Trans2Vec (H7) là một khoảng trống thự
 - **Khai phá FI:** phụ thuộc mạnh vào δ và độ dài transaction (H2). Theo [25], chi phí này không phải hằng số mà là hàm của δ và hồ sơ dữ liệu.
 - **Huấn luyện PV-DBOW:** tuyến tính theo tổng số mẫu.
 
-Đề tài đã đo cả hai trên VNTC-10 (Mục 9.5). Với cấu hình chính, toàn bộ chạy trên CPU: khai phá FI 3 giây, huấn luyện 16 giây, suy luận vector cho 50.373 bài kiểm tra 42 giây. Nếu suy luận lại cả vector huấn luyện theo giao thức ở Mục 7.3, phần huấn luyện cộng suy luận mất khoảng 98 giây (Bảng 9.9). Hạ δ từ 0,535% xuống 0,2% làm số FI tăng 12 lần và thời gian huấn luyện cộng suy luận tăng gấp đôi. Trên trục chi phí, Trans2Vec nằm giữa TF-IDF và các mô hình cần GPU (PhoBERT tinh chỉnh, LLM đóng băng).
+Đề tài đã đo cả hai trên VNTC-10 (Mục 9.5). Với cấu hình chính, toàn bộ chạy trên CPU: khai phá FI 3 giây, huấn luyện 16 giây, suy luận vector cho 50.373 bài kiểm tra 42 giây. Nếu suy luận lại cả vector huấn luyện theo giao thức ở Mục 7.3, phần huấn luyện cộng suy luận mất khoảng 98 giây (Bảng 9.9). Hạ δ từ 0,535% xuống 0,2% làm số FI tăng 12 lần và thời gian huấn luyện cộng suy luận tăng gấp đôi. Trên trục chi phí, Trans2Vec nằm giữa TF-IDF và các mô hình cần GPU (PhoBERT tinh chỉnh, LLM đóng băng). Đề tài cũng đo phía GPU với BamiBERT trên cùng corpus: chỉ riêng việc trích vector cho 84.132 bài đã mất 34 phút trên GPU của MacBook M3 Pro, và tinh chỉnh hai epoch mất 2,6 giờ (Bảng 9.10).
 
 ### 6.3 Trả lời RQ4
 
 - SVM là chuẩn so sánh; LR là lựa chọn triển khai, và trên embedding còn tốt hơn SVM.
 - Biểu diễn dày giúp các bộ phân loại đơn giản và nhanh (LR, tìm kiếm cosine) đạt hiệu năng cao. Biểu diễn thưa cần bộ phân loại mạnh hơn (SVM với hàm nhân) và đắt hơn.
 - Nối nhiều embedding có lợi nhưng nhỏ: ghép thêm BERT, RoBERTa và gộp đồng xuất hiện vào LLaMA2 chỉ thêm khoảng 0,3 điểm [27]; nối ba vector Trans2Vec thêm 0,8 điểm Macro-F1 (Mục 9.5).
-- Mức chi phí của PhoBERT và của LLM đóng băng chỉ hợp lý khi xử lý theo lô hoặc khi có GPU [13, 27]. Trans2Vec là lựa chọn khi cần chạy trên CPU và cần giải thích được.
+- Mức chi phí của PhoBERT và của LLM đóng băng chỉ hợp lý khi xử lý theo lô hoặc khi có GPU [13, 27]. Trên VNTC-10, BamiBERT với cùng bộ phân loại LR chỉ hơn Trans2Vec-CAT 0,014 Macro-F1, đổi lại cần GPU (Mục 9.5). Trans2Vec là lựa chọn khi cần chạy trên CPU và cần giải thích được.
 
 ## 7. Dữ liệu và giao thức đánh giá
 
@@ -592,7 +594,7 @@ Thiếu số liệu chi phí cho Trans2Vec (H7) là một khoảng trống thự
 | Corpus của [7] | [7] | Tin tức, 5 trang | 68.363 | 30 | 48.363 / 10.000 / 10.000 | ❌ |
 | D1 / D2 | [4] | Tin tức / thể loại | ~16.000 / 1.743 | 4 / 2 | 10% huấn luyện | ❌ |
 | Corpus của [6] | [6] | Tin tức, 4 trang | 4.500 | 15 | 200 / 100 mỗi lớp | ❌ |
-| Snippets | [20, 48] | Đoạn trích tìm kiếm web (tiếng Anh) | 12.340 | 8 | 10.060 / 2.280 | ✅ |
+| Snippets | [20, 49] | Đoạn trích tìm kiếm web (tiếng Anh) | 12.340 | 8 | 10.060 / 2.280 | ✅ |
 | Shopee reviews | [13] | Review thương mại điện tử, đa nhãn | 17.049 | 5 (+Khác) | 70 / 10 / 20 | ❌ |
 
 Bốn nhận xét:
@@ -622,7 +624,7 @@ Bốn nhận xét:
 1. **Dữ liệu:** dùng VNTC (Level 1 và Level 2) với cách chia công bố, để đối chiếu được với [3]. Bổ sung một corpus khó (≥ 25 chuyên mục) để tránh hiệu ứng trần.
 2. **Không rò rỉ:** từ vựng, danh sách từ khóa, tập phổ biến, embedding và mọi tham số tiền xử lý **chỉ được fit trên tập huấn luyện**.
 3. **Độ đo:** Macro-F1 là chính, accuracy là phụ. Báo **trung bình ± độ lệch chuẩn** qua ít nhất 5 lần chạy với hạt giống ngẫu nhiên khác nhau.
-4. **Tìm kiếm:** Precision@k, MAP, nDCG@k [41]. Coi các bài cùng chuyên mục là "liên quan" (nhãn thay thế), và nêu rõ hạn chế của cách làm này. Có thể tham khảo cách tổ chức tác vụ truy xuất và phân cụm của VN-MTEB [54].
+4. **Tìm kiếm:** Precision@k, MAP, nDCG@k [42]. Coi các bài cùng chuyên mục là "liên quan" (nhãn thay thế), và nêu rõ hạn chế của cách làm này. Có thể tham khảo cách tổ chức tác vụ truy xuất và phân cụm của VN-MTEB [55].
 5. **Tái lập:** báo đầy đủ siêu tham số, phiên bản công cụ (bộ tách từ, thư viện), cấu hình phần cứng và thời gian chạy.
 6. **Nhất quán giữa vector huấn luyện và kiểm tra** (bổ sung từ thực nghiệm ở Mục 9.5): với các mô hình phải suy luận vector cho tài liệu mới (Doc2Vec, Trans2Vec), vector của tập huấn luyện cũng phải được sinh bằng cùng quy trình suy luận. Nếu lấy trực tiếp vector học được trong mô hình, kết quả có thể lệch 7–8 điểm Macro-F1, và có thể xuất hiện những "cải thiện" giả.
 7. **Khai báo chế độ học:** nêu rõ biểu diễn được học transductive hay inductive. Học transductive có thể có lợi cho chính phương pháp đó, vì mô hình đã thấy văn bản kiểm tra. Trên dữ liệu của đề tài, mức chênh không nhất quán (Snippets: từ −0,5 đến +1,9 điểm accuracy), nên càng phải khai báo.
@@ -682,7 +684,7 @@ Các kết quả được xếp vào những nhóm có cùng dữ liệu và gia
 | | [6] | Từ khóa TextRank → Jaccard (15 lớp) | 95,40% | Thấp (không baseline) |
 | **G4** Snippets (tiếng Anh) | [20] | TF-IDF → SVM | 70,26% | Cao |
 | | [20] | Trans2Vec-JOI → SVM | 79,05% | Cao |
-| | [48] | BoW + chủ đề ẩn LDA (Wikipedia) → MaxEnt | 82,18% | Cao (có dữ liệu ngoài) |
+| | [49] | BoW + chủ đề ẩn LDA (Wikipedia) → MaxEnt | 82,18% | Cao (có dữ liệu ngoài) |
 | **G5** Ngoài miền tin tức | [13] | PhoBERT → LR | Macro-F1 0,96 | Trung bình |
 | | [11] | PhoBERT fine-tune | Macro-F1 0,7221 | Trung bình |
 
@@ -694,7 +696,7 @@ Các kết quả được xếp vào những nhóm có cùng dữ liệu và gia
 | TF-IDF → embedding item (PV-DBOW) | [20] | +5,0 |
 | Embedding item → embedding FI | [20] | **+2,7** |
 | TF-IDF → Trans2Vec-JOI | [20] | +8,8 |
-| BoW → BoW + chủ đề ẩn từ corpus ngoài | [48] | +16,4 |
+| BoW → BoW + chủ đề ẩn từ corpus ngoài | [49] | +16,4 |
 | TF-IDF → PhoBERT | [13] | +7 Macro-F1 (so với BoW: +5) |
 
 Bảng 8.2 cho thấy:
@@ -724,9 +726,9 @@ Ngay cả khi không có rò rỉ, giao thức vẫn chi phối kết quả. Tr�
 |---|---|---|---|---|
 | **M1** | Embedding tĩnh hay TF-IDF? | TF-IDF thắng: Word2Vec/Doc2Vec ≈ 50% [9]; Word2Vec < BoW (Macro-F1 0,88 so với 0,91) [13] | PV-DBOW hơn TF-IDF 5 điểm [20] | Xem phân tích bên dưới |
 | **M2** | Có cần tách từ? | Không: n-gram âm tiết ≈ BoW theo từ [3]; bigram [4, 7] | Có: lỗi tách từ gây phân loại sai [5]; PhoBERT +2 F1 [12] | Phụ thuộc họ biểu diễn (Bảng 2.1); với Trans2Vec là câu hỏi mở |
-| **M3** | Top2Vec tốt hay kém? | Kém về độ gắn kết trên review ngắn [13] | Tốt hơn LDA theo tác giả [46] | Phụ thuộc độ dài văn bản và kích thước corpus |
+| **M3** | Top2Vec tốt hay kém? | Kém về độ gắn kết trên review ngắn [13] | Tốt hơn LDA theo tác giả [47] | Phụ thuộc độ dài văn bản và kích thước corpus |
 | **M4** | Kết quả ~99% hay ~0,75? | [4, 5] | [2] | Độ khó corpus, giao thức, rò rỉ (Mục 8.2) |
-| **M5** | Trans2Vec có phải tốt nhất trên Snippets? | Tốt nhất trong các baseline của bài [20] | 82,18% > 79,05% [48] | [20] chỉ so với baseline không giám sát và không dùng dữ liệu ngoài |
+| **M5** | Trans2Vec có phải tốt nhất trên Snippets? | Tốt nhất trong các baseline của bài [20] | 82,18% > 79,05% [49] | [20] chỉ so với baseline không giám sát và không dùng dữ liệu ngoài |
 | **M6** | TF-IDF + bộ phân loại tuyến tính trên VNTC đạt bao nhiêu? | 96,21% [3] | 93,60% [8]; 92,5% (Mục 9.5) | Tiền xử lý, cách tính accuracy, siêu tham số (Mục 8.2) |
 | **M7** | FI đóng góp bao nhiêu cho embedding? | +3,8 điểm (JOI − IT) trên Snippets [20] | +0,7 khi tái hiện bằng mã gốc; −0,3 đến +0,9 trên VNTC (Mục 9.5) | Xem phân tích bên dưới |
 | **M8** | Embedding kiểu Paragraph Vector có tốt cho tìm kiếm? | MAP 0,511 trên WikiQA, so với 0,813 của BERT [23] | Hơn TF-IDF khoảng 0,07 nDCG@10 trên VNTC (Mục 9.5) | Khác định nghĩa "liên quan": khớp câu trả lời (khó) so với cùng chuyên mục (dễ). Không mâu thuẫn thật |
@@ -735,7 +737,7 @@ Ngay cả khi không có rò rỉ, giao thức vẫn chi phối kết quả. Tr�
 
 **Phân tích M1.** Mâu thuẫn này đáng phân tích kỹ vì nó ảnh hưởng trực tiếp đến tính khả thi của Trans2Vec (vốn xây trên PV-DBOW).
 - **Kết quả của [9] khó chấp nhận về mặt lý thuyết.** Word2Vec và Doc2Vec chỉ đạt khoảng 50% trên tập nhị phân *cân bằng*, với **cả năm** bộ phân loại, kể cả 1-NN. Một biểu diễn mang dù chỉ một chút thông tin thì 1-NN cũng phải vượt mức đoán ngẫu nhiên. Kết quả đúng bằng 50% vì vậy gợi ý lỗi cài đặt hơn là giới hạn của phương pháp: vector suy biến sau khi gộp, lệch thứ tự giữa vector và nhãn, hoặc vector chưa được huấn luyện. Bài cũng không công bố siêu tham số nên không thể tái lập.
-- **Bằng chứng đối lập:** PV-DBOW thắng TF-IDF trên văn bản ngắn [20]; Word2Vec (CBOW) vẫn đạt Macro-F1 tới 0,88 trên review Shopee, gần bằng TF-IDF (0,89) [13]; Doc2Vec vững khi được cấu hình đúng [39].
+- **Bằng chứng đối lập:** PV-DBOW thắng TF-IDF trên văn bản ngắn [20]; Word2Vec (CBOW) vẫn đạt Macro-F1 tới 0,88 trên review Shopee, gần bằng TF-IDF (0,89) [13]; Doc2Vec vững khi được cấu hình đúng [40].
 - **Kết luận cho đề tài:** không nên coi [9] là bằng chứng rằng Doc2Vec không dùng được cho tiếng Việt. Ngược lại, cần kiểm tra cẩn thận để tránh những lỗi tương tự: chuẩn và phương sai của vector, thử kNN nhanh, báo đủ siêu tham số.
 
 **Phân tích M7.** Đây là mâu thuẫn quan trọng nhất cho RQ3. Có ba lớp giải thích, xếp theo mức đã kiểm chứng:
@@ -776,7 +778,7 @@ Tám mối đe dọa này là đóng góp phương pháp luận của bài khả
 - Biểu diễn thưa có chọn đặc trưng đã đủ cho tác vụ dễ (trên 95%).
 - Biểu diễn dày tạo khác biệt ở tác vụ khó.
 - Tri thức ngoài (PhoBERT, chủ đề từ corpus lớn) cho hiệu năng cao nhất nhưng đắt nhất.
-- Thực nghiệm của đề tài cung cấp bảng so sánh đối đầu đầu tiên trên **cùng một corpus tin tức tiếng Việt công khai** cho các nhánh A, B, C, D, E (Mục 9.5). Trên VNTC-10, thứ tự là: thưa ≥ dày có giám sát > embedding không giám sát. Ở tìm kiếm thì embedding thắng. Thứ tự này mới đúng cho một corpus dễ; corpus khó và PhoBERT vẫn còn thiếu.
+- Thực nghiệm của đề tài cung cấp bảng so sánh đối đầu đầu tiên trên **cùng một corpus tin tức tiếng Việt công khai** cho các nhánh A, B, C, D, E (Mục 9.5). Trên VNTC-10, thứ tự là: thưa ≥ dày có giám sát > embedding không giám sát. Ở tìm kiếm thì embedding thắng. Ở phân loại, một encoder tiền huấn luyện (BamiBERT, nhánh F) đứng giữa hai nhóm: hơn mọi embedding Trans2Vec nhưng vẫn kém TF-IDF (Bảng 9.10). Thứ tự này mới đúng cho một corpus dễ; corpus khó và PhoBERT vẫn còn thiếu.
 
 **RQ5.** Dữ liệu và giao thức hiện tại *chưa đủ chuẩn*:
 - dữ liệu phân mảnh, phần lớn không công khai; VNTC có bài trùng giữa các tập;
@@ -789,7 +791,7 @@ Giao thức ở Mục 7.3 là đề xuất khắc phục.
 
 Chương này chuyển các kết luận của khảo sát thành một kiến trúc cụ thể và một thiết kế thực nghiệm kiểm chứng được. Mỗi quyết định thiết kế được gắn với hạn chế (H1–H8, Bảng 5.4) hoặc bằng chứng mà nó dựa vào.
 
-**Vì sao không chọn mô hình tiền huấn luyện làm lõi.** Minaee và cộng sự đưa ra công thức năm bước để chọn mô hình phân loại văn bản: chọn mô hình tiền huấn luyện, thích nghi miền, thiết kế lớp đầu ra, tinh chỉnh, rồi nén mô hình vì mô hình tiền huấn luyện tốn kém khi phục vụ [23]. Với tiếng Việt, bước 1 và 4 dẫn tới PhoBERT tinh chỉnh, một trần trên cần GPU. Bước 5 cho thấy chi phí phục vụ là vấn đề thật ngay cả với các nhóm có nhiều tài nguyên. Hệ thống đề xuất vì vậy đi theo hướng khác: một biểu diễn rẻ, chạy trên CPU, diễn giải được, dùng chung cho cả hai tác vụ. PhoBERT và embedding đóng băng (nhánh F2) được giữ làm trần trên trong thiết kế thực nghiệm.
+**Vì sao không chọn mô hình tiền huấn luyện làm lõi.** Minaee và cộng sự đưa ra công thức năm bước để chọn mô hình phân loại văn bản: chọn mô hình tiền huấn luyện, thích nghi miền, thiết kế lớp đầu ra, tinh chỉnh, rồi nén mô hình vì mô hình tiền huấn luyện tốn kém khi phục vụ [23]. Với tiếng Việt, bước 1 và 4 dẫn tới PhoBERT tinh chỉnh, một trần trên cần GPU. Bước 5 cho thấy chi phí phục vụ là vấn đề thật ngay cả với các nhóm có nhiều tài nguyên. Hệ thống đề xuất vì vậy đi theo hướng khác: một biểu diễn rẻ, chạy trên CPU, diễn giải được, dùng chung cho cả hai tác vụ. PhoBERT và embedding đóng băng (nhánh F2) được giữ làm trần trên trong thiết kế thực nghiệm. Thực nghiệm E10 đo một trần trên như vậy bằng BamiBERT (Mục 9.5).
 
 ### 9.1 Kiến trúc tổng thể
 
@@ -833,25 +835,25 @@ Mục này mô tả thiết kế. Bản hiện thực (Mục 9.5) khác thiết 
 
 **M2 – Lọc item** (giải H2). Mỗi bài báo chỉ giữ **k item đại diện**. Ba phương án sẽ được so sánh:
 - (a) top-k theo TF-IDF, với IDF tính trên tập huấn luyện;
-- (b) top-k theo TextRank [6, 44];
-- (c) chỉ giữ thực thể có tên và danh từ riêng [53].
+- (b) top-k theo TextRank [6, 45];
+- (c) chỉ giữ thực thể có tên và danh từ riêng [54].
 
 Giá trị khởi điểm k = 50 dựa trên điểm bão hòa quan sát được trong [6].
 
 **M3 – Khai phá FI.**
 - Dùng **FP-Growth** [15] hoặc **LCM**, hai họ thuật toán thường nhanh nhất theo [25], trên tập huấn luyện. Mã gốc của [20] dùng một công cụ chỉ chạy trên Windows, nên không dùng lại được.
 - Giới hạn độ dài itemset ≤ 3.
-- Chọn δ bằng phương pháp elbow [20, 49], và **báo δ kèm hồ sơ dữ liệu**, vì hồ sơ đổi theo δ [25].
+- Chọn δ bằng phương pháp elbow [20, 50], và **báo δ kèm hồ sơ dữ liệu**, vì hồ sơ đổi theo δ [25].
 - Không cần bước lọc FI đóng hay lọc theo khoảng tin cậy: trên tin tức, gần như mọi FI đã đóng, và lọc theo khoảng tin cậy không tốt hơn chọn ngẫu nhiên cùng số lượng (Mục 9.5).
 - Kết quả gồm danh sách FI kèm độ hỗ trợ, đánh chỉ mục để khớp nhanh với bài mới.
 
 **M4 – Học Trans2Vec-JOI** [20].
 - Huấn luyện PV-DBOW trên tập mẫu (item ∪ FI) của mỗi bài, d = 128, có negative sampling.
-- Siêu tham số khởi điểm theo khuyến nghị của [39].
+- Siêu tham số khởi điểm theo khuyến nghị của [40].
 - Biến thể mở rộng (giải H1 và H3):
   - (i) nối thêm vector TF-IDF đã giảm chiều;
-  - (ii) khởi tạo vector item từ embedding tiền huấn luyện [39];
-  - (iii) thay FI bằng mẫu tuần tự theo Sqn2Vec [50].
+  - (ii) khởi tạo vector item từ embedding tiền huấn luyện [40];
+  - (iii) thay FI bằng mẫu tuần tự theo Sqn2Vec [51].
 
 **M5 – Suy luận vector** (giải H5).
 - Với bài mới hoặc truy vấn $q$, cố định mọi vector item và FI rồi tối ưu riêng $f(q)$ vài vòng gradient [21].
@@ -878,12 +880,12 @@ Giá trị khởi điểm k = 50 dựa trên điểm bão hòa quan sát đượ
 | Dữ liệu | VNTC Level 1 (10 lớp) và Level 2 (27 lớp) [3]; một corpus khó ≥ 25 chuyên mục tự thu thập theo cách của [2] |
 | Baseline thưa | BoW, TF-IDF → SVM / LR [2]; TF-IDF + OCFS / χ² ở 128 chiều [3, 7] |
 | Baseline FI | FI-BIN, FI-SUP [20] |
-| Baseline dày | TRANS-IT (≡ Doc2Vec PV-DBOW), PV-DM [21]; MLP-128 có giám sát [7]; Top2Vec [46] |
-| Trần trên | PhoBERT fine-tune và PhoBERT/SBERT làm bộ mã hóa cho tìm kiếm [10, 34]; embedding câu đóng băng + LR theo mô thức của [27] |
+| Baseline dày | TRANS-IT (≡ Doc2Vec PV-DBOW), PV-DM [21]; MLP-128 có giám sát [7]; Top2Vec [47] |
+| Trần trên | PhoBERT fine-tune và PhoBERT/SBERT làm bộ mã hóa cho tìm kiếm [10, 35]; embedding câu đóng băng + LR theo mô thức của [27] |
 | Tìm kiếm từ khóa | BM25 [29]; kết hợp BM25 với vector bằng RRF [31] |
 | Phương pháp chính | TRANS-FI, Trans2Vec-IND, Trans2Vec-JOI và các biến thể ở M4 |
 | Độ đo phân loại | Macro-F1 (chính), accuracy; trung bình ± độ lệch chuẩn qua 5 hạt giống |
-| Độ đo tìm kiếm | Precision@10, MAP, nDCG@10 [41]; tài liệu liên quan = cùng chuyên mục (nhãn thay thế) |
+| Độ đo tìm kiếm | Precision@10, MAP, nDCG@10 [42]; tài liệu liên quan = cùng chuyên mục (nhãn thay thế) |
 | Độ đo phân cụm / diễn giải | NMI, ARI giữa cụm K-means trên f(T) và nhãn chuyên mục; đánh giá định tính FI chuyên mục |
 | Chi phí | Số FI theo δ và k; thời gian FP-Growth, huấn luyện PV-DBOW, suy luận một truy vấn; bộ nhớ chỉ mục |
 
@@ -1063,6 +1065,47 @@ Hai thực nghiệm bổ sung kiểm chứng gợi ý của tài liệu khai ph�
 - **Tiêu chí chọn FI không quan trọng.** Ở cùng 10.374 FI, chọn theo độ hỗ trợ (CICFI toàn cục, tương đương nâng δ lên 0,249%), theo độ ổn định trong chuyên mục, hay chọn ngẫu nhiên đều cho kết quả ngang nhau trong vùng nhiễu. **CICFI [24] không đem lại gì hơn chọn ngẫu nhiên.** Tín hiệu đến từ việc *có thêm* token đồng xuất hiện, không đến từ việc chọn *đúng* FI.
 - **Khuyến nghị cho hệ thống:** giữ mọi FI, chọn δ theo ngân sách tính toán, không cần bước lọc FI đóng hay lọc theo khoảng tin cậy.
 
+#### Đối chiếu với BamiBERT (E10)
+
+Các bảng trên chưa có mô hình ngôn ngữ tiền huấn luyện (hạn chế H3, Mục 5.6). Thực nghiệm E10 đặt Trans2Vec cạnh BamiBERT [33], một encoder tiếng Việt công bố tháng 7/2026 dưới dạng bản preprint. BamiBERT giữ kiến trúc RoBERTa cỡ base: 12 tầng Transformer, vector 768 chiều, khoảng 103 triệu tham số. Mô hình được tiền huấn luyện trên 129 GB văn bản, gấp khoảng 6 lần PhoBERT [10]. Khác với PhoBERT, nó dùng bộ tách token BPE mức byte, nên đọc thẳng văn bản thô mà không cần tách từ. Giao thức giữ nguyên như các bảng trên: cùng tập huấn luyện và kiểm tra, cùng 1.000 truy vấn, cùng hàm đo. Đề tài không tiền huấn luyện lại mà dùng bản tác giả công bố, theo hai cách.
+
+**Cách A: vector cố định và hồi quy logistic.** BamiBERT chỉ làm bộ biến văn bản thành vector; trọng số của nó giữ nguyên. Mỗi bài đi qua bốn bước:
+
+1. **Chuẩn hóa và tách token.** Văn bản gốc được chuẩn hóa Unicode NFC, để mỗi chữ có dấu chỉ có một cách mã hóa (Mục 2.2). Bộ tách token BPE có 20.481 mảnh. Từ hay gặp là một token; từ hiếm bị tách thành mảnh nhỏ hơn, nên không có từ ngoài từ điển. Mỗi bài được thêm token đầu `<s>`, token cuối `</s>`, rồi cắt ở 512 token. 44,9% số bài VNTC dài hơn mức này, nên với các bài đó mô hình chỉ đọc phần đầu.
+2. **Mã hóa.** Mỗi token được đổi thành vector, cộng vector vị trí, rồi đi qua 12 tầng self-attention, trong đó mỗi token nhìn mọi token khác trong bài. Kết quả là một vector 768 chiều *theo ngữ cảnh* cho từng token. Bước này chỉ chạy suy luận, không tính gradient.
+3. **Gộp và chuẩn hóa.** Vector của bài là trung bình vector các token thật. Phần đệm thêm vào khi gom bài ngắn với bài dài trong một lô bị loại nhờ mặt nạ chú ý (attention mask). Vector của `<s>` không được dùng riêng, vì RoBERTa không huấn luyện token này để tóm tắt bài. Vector bài được chuẩn hóa L2 như vector Trans2Vec, nên tích vô hướng chính là cosine.
+4. **Phân loại.** Hồi quy logistic C = 1 học trên 33.759 vector huấn luyện. Bộ phân loại chỉ có 10 × 768 trọng số và 10 hệ số chặn, tức 7.690 tham số.
+
+Chỉ bước 4 học từ nhãn VNTC. Cách A vì vậy có **cùng hình dạng đường ống** với Trans2Vec và với nhánh F2 (Mục 4.6): embedding không học từ nhãn, rồi một bộ phân loại tuyến tính. Tìm kiếm dùng chính các vector này theo cosine. Đề tài chạy thêm LR C = 10 để xem độ nhạy theo C; giá trị này không được chọn qua kiểm định chéo.
+
+**Cách B: tinh chỉnh (fine-tune).** Cả encoder được huấn luyện tiếp theo nhãn VNTC. Một đầu phân loại mới, khởi tạo ngẫu nhiên, được gắn lên vector của token `<s>`: Dropout 0,1, tầng 768 → 768 với hàm tanh, Dropout 0,1, rồi tầng 768 → 10. Hàm mất mát cross-entropy được lan truyền ngược qua cả đầu phân loại lẫn khoảng 103 triệu tham số của encoder. Nhờ vậy, `<s>` dần thành vector tóm tắt bài, và không cần lấy trung bình như cách A. Cấu hình huấn luyện:
+
+- 10% tập huấn luyện (3.376 bài, chia phân tầng theo chủ đề) làm tập kiểm định; 30.383 bài còn lại dùng để học.
+- Mỗi lô 8 bài, tối đa 512 token, 3.798 bước mỗi epoch. Lô 16 bài vượt bộ nhớ GPU.
+- AdamW, tốc độ học 2·10⁻⁵ giảm tuyến tính theo kế hoạch 3 epoch, weight decay 0,01, cắt gradient ở 1,0, một seed.
+- Epoch được chọn theo Macro-F1 trên tập kiểm định; tập kiểm tra không tham gia vào lựa chọn này. Macro-F1 kiểm định đạt 0,918 sau epoch 1 và 0,933 sau epoch 2. Lần chạy dừng giữa epoch 3 vì máy thiếu bộ nhớ, nên kết quả ở Bảng 9.10 là của checkpoint epoch 2.
+
+**Bảng 9.10.** Đối chiếu Trans2Vec với BamiBERT trên VNTC-10 (50.373 bài kiểm tra; tìm kiếm theo giao thức của Bảng 9.5, truy vấn là bài báo)
+
+| Mô hình | Phần học từ nhãn | Macro-F1 | Accuracy | nDCG@10 | Phần cứng và thời gian đo được |
+|---|---|---|---|---|---|
+| TF-IDF toàn văn, LR C = 1 (Bảng 9.3) | LR | **0,907** | **0,923** | 0,740 | CPU |
+| Trans2Vec-JOI, LR C = 1 | LR | 0,849 | 0,875 | 0,816 | CPU; cả đường ống một đến hai phút (Mục 6.2) |
+| Trans2Vec-CAT, LR C = 1 | LR | 0,857 | 0,882 | 0,807 | CPU |
+| BamiBERT cách A, LR C = 1 | LR (7.690 tham số) | 0,870 | 0,895 | **0,819** | GPU: trích vector 84.132 bài mất 34 phút; LR 0,9 s |
+| BamiBERT cách A, LR C = 10 | LR | 0,884 | 0,908 | 0,819 | như dòng trên |
+| BamiBERT cách B, fine-tune (epoch 2) | toàn mô hình (≈ 103 triệu tham số) | 0,886 | 0,913 | — | GPU: huấn luyện 2,6 giờ; suy luận tập kiểm tra 21 phút |
+
+*GPU là GPU tích hợp của MacBook M3 Pro (qua MPS). Cách B có giám sát nên không dùng để đo tìm kiếm. Hiệu số dưới đây tính trên số chưa làm tròn.*
+
+- **Tiền huấn luyện giúp phân loại, nhưng chưa vượt TF-IDF.** Cùng LR C = 1, cách A hơn CAT 0,014 Macro-F1 (0,870 so với 0,857). Cách B hơn CAT 0,030. TF-IDF vẫn cao nhất, hơn cách B 0,020. Trên corpus dễ như VNTC-10, tri thức học từ 129 GB văn bản bù được một phần, nhưng chưa thay được thông tin tần suất từ mà biểu diễn thưa giữ lại (hạn chế H1).
+- **Phần lớn lợi ích của tinh chỉnh đến từ việc nới ràng buộc của LR.** Cách B hơn cách A với C = 1 là 0,016, nhưng chỉ hơn cách A với C = 10 là 0,002. Với một seed, chênh 0,002 chưa đủ để kết luận tinh chỉnh tốt hơn.
+- **Ở tìm kiếm, BamiBERT ngang Trans2Vec-JOI** (0,819 so với 0,816), dù vector dài gấp 6 lần (768 so với 128 chiều). Chênh 0,003 chưa được kiểm định thống kê. E10 chưa đo truy vấn ngắn 3 từ khóa, nên chưa so được với Bảng 9.6.
+- **Chi phí khác nhau một bậc độ lớn.** Toàn bộ đường ống Trans2Vec chạy trên CPU trong một đến hai phút. Chỉ riêng bước trích vector của cách A đã mất 34 phút trên GPU (41,3 bài/s), và cách B mất 2,6 giờ huấn luyện. Kết quả này xác nhận lựa chọn ở đầu chương: Trans2Vec làm lõi của hệ thống, còn mô hình tiền huấn luyện là trần trên để đối chiếu.
+- **Macro-F1 kiểm định của cách B (0,933) cao hơn hẳn trên tập kiểm tra (0,886).** Tập kiểm định cắt ra từ chính tập huấn luyện, còn tập kiểm tra là tập riêng của VNTC, lớn gấp 1,5 lần. Điều này phù hợp với giả thuyết hai tập lệch phân phối, nhưng giả thuyết chưa được kiểm chứng riêng.
+
+*Hạn chế của E10:* một seed; cách B chưa chạy hết 3 epoch, nên 0,886 có thể chưa phải mức tốt nhất của tinh chỉnh; chỉ đọc 512 token đầu của mỗi bài; BamiBERT mới là bản preprint, chưa qua bình duyệt.
+
 #### Giá trị diễn giải
 
 Dù không cải thiện nhiều độ chính xác phân loại, FI cho phần giải thích chuyên mục dễ đọc (mô-đun M6). Ví dụ:
@@ -1075,7 +1118,7 @@ Dù không cải thiện nhiều độ chính xác phân loại, FI cho phần g
 - mới dùng một corpus (VNTC-10, giai đoạn 2003–2006, 10 chủ đề khá tách bạch);
 - cột "suy luận lại" của Bảng 9.7 mới chạy một seed (+0,1 ở k = 50); E9 chạy lại cấu hình này với 3 seed và được +0,25 ± 0,11 điểm (Bảng 9.9);
 - "liên quan" trong tìm kiếm là nhãn thay thế;
-- chưa có PhoBERT, embedding đóng băng, Top2Vec, Sqn2Vec.
+- chưa có PhoBERT, Top2Vec, Sqn2Vec; mô hình tiền huấn luyện mới có một đại diện (BamiBERT, E10) với một seed.
 
 ## 10. Kết luận và hướng phát triển
 
@@ -1086,7 +1129,7 @@ Dù không cải thiện nhiều độ chính xác phân loại, FI cho phần g
 | **RQ1** | Thách thức chính là tách từ (nhập nhằng nghĩa), bảng mã và dấu thanh, và danh sách từ dừng chủ quan. Vai trò của tiền xử lý **đi theo đường cong chữ U**: giảm dần từ biểu diễn thưa tới Transformer, rồi trở lại thành cốt lõi với biểu diễn dựa trên mẫu. Tách từ rẻ [26] và vẫn có ích trên tin tức (+1–3 điểm). Với tìm kiếm, dấu thanh cần hai dạng chỉ mục: giữ dấu cho truy vấn có dấu, gộp dấu cho truy vấn không dấu | Cao |
 | **RQ2** | Biểu diễn thưa có chọn đặc trưng đủ cho tác vụ dễ; biểu diễn dày tạo khác biệt ở tác vụ khó; tri thức ngoài cho hiệu năng cao nhất với chi phí cao nhất. Trên VNTC-10, so sánh đối đầu của đề tài cho thứ tự: thưa ≥ dày có giám sát > embedding không giám sát ở phân loại, ngược lại ở tìm kiếm. Nhánh dựa trên mẫu, embedding đóng băng và đồ thị chưa có công trình tiếng Việt | Cao với VNTC; thấp với corpus khó |
 | **RQ3** | Trên Snippets (tiếng Anh), FI làm giàu embedding thêm 2,7 điểm [20]. **Thực nghiệm (Mục 9.5) không tái hiện được mức này trên VNTC-10:** khi đánh giá nhất quán, FI chỉ đóng góp −0,3 đến +0,9 điểm Macro-F1; hạ δ để có số FI gấp 12 lần cũng chỉ nâng lên +0,6. Trên chính Snippets, mức đóng góp là +0,7 khi chạy như mã gốc và +3,1 khi đánh giá inductive, nên FI có thể có ích thật với văn bản ngắn; hồ sơ dữ liệu không giải thích được khác biệt này. **Về loại FI:** FI đóng không tạo khác biệt vì gần như mọi FI trên tin tức đã đóng; chọn FI ổn định [24] không hơn chọn ngẫu nhiên cùng số lượng. Giá trị của FI cho tin tức tiếng Việt nằm ở **tìm kiếm**, ở **diễn giải** chuyên mục, và ở **chi phí thấp** | Trung bình (một corpus tiếng Việt; E9 chạy 3 seed) |
-| **RQ4** | SVM là chuẩn so sánh, LR là lựa chọn triển khai và tốt hơn SVM trên embedding. Nối nhiều embedding có lợi nhỏ (CAT +0,008). Toàn bộ đường ống Trans2Vec chạy trên CPU trong một đến hai phút. Tìm kiếm có p50 dưới 20 ms trong benchmark, và khoảng 50–170 ms trong ứng dụng (gồm khử trùng). Trans2Vec nằm giữa TF-IDF và các mô hình cần GPU (PhoBERT, LLM đóng băng) trên trục chi phí | Cao |
+| **RQ4** | SVM là chuẩn so sánh, LR là lựa chọn triển khai và tốt hơn SVM trên embedding. Nối nhiều embedding có lợi nhỏ (CAT +0,008). Toàn bộ đường ống Trans2Vec chạy trên CPU trong một đến hai phút. Tìm kiếm có p50 dưới 20 ms trong benchmark, và khoảng 50–170 ms trong ứng dụng (gồm khử trùng). Trans2Vec nằm giữa TF-IDF và các mô hình cần GPU (PhoBERT, LLM đóng băng) trên trục chi phí. Trên VNTC-10, BamiBERT hơn CAT 0,014–0,030 Macro-F1 nhưng cần GPU: 34 phút trích vector hoặc 2,6 giờ tinh chỉnh, và vẫn kém TF-IDF | Cao |
 | **RQ5** | Chưa đủ chuẩn: dữ liệu phân mảnh, VNTC có bài trùng giữa các tập, giao thức không thống nhất. Có tám mối đe dọa đến tính hợp lệ, sáu mối được đề tài đo bằng số (Bảng 8.4). Bài đề xuất một giao thức tối thiểu (Mục 7.3) | Cao |
 | **RQ6** | Một biểu diễn dùng chung được cho cả hai tác vụ (Trans2Vec-JOI), nhưng mô hình tốt nhất cho từng tác vụ khác nhau (CAT cho phân loại, JOI cho tìm kiếm). Embedding hơn biểu diễn thưa khoảng 0,07 nDCG@10; kết hợp với BM25 nhích thêm ở top-10, nhất là với truy vấn ngắn. Nhãn thay thế "cùng chuyên mục" chỉ cho **cận trên lạc quan**: nó quá thô để so chỉ mục, và Paragraph Vector yếu hẳn khi có nhãn liên quan thật [23] | Trung bình |
 
@@ -1094,17 +1137,17 @@ Dù không cải thiện nhiều độ chính xác phân loại, FI cho phần g
 
 Phân loại tin tức tiếng Việt đã đi qua ba thế hệ biểu diễn: thưa [3, 8], dày có giám sát [7, 8] và mô hình tiền huấn luyện [11, 12, 13]. Khai phá tập phổ biến đã có cơ sở lý thuyết và thuật toán hiện đại [24, 25], nhưng các công trình này dừng ở tốc độ và tính chất, không chạm tới tác vụ hạ nguồn. Tập phổ biến đã được dùng cho văn bản, kể cả tiếng Việt, nhưng chỉ dưới dạng đặc trưng thưa hoặc luật [16, 17, 19]. Hai bài tổng quan lớn về phân loại văn bản không có nhánh nào cho biểu diễn dựa trên mẫu phổ biến [22, 23].
 
-Vì vậy, hướng **học embedding từ mẫu phổ biến**, gồm Trans2Vec và họ phương pháp của nó [20, 50, 51], **chưa được đánh giá trên văn bản tiếng Việt, trên văn bản dài như tin tức, và cho tìm kiếm**. Thực nghiệm của đề tài là bước đầu lấp khoảng trống này. Kết quả cho thấy lợi ích của tập phổ biến phụ thuộc mạnh vào dữ liệu và vào giao thức đánh giá; khi đánh giá đúng, lợi ích trên văn bản tiếng Việt dài thấp hơn nhiều so với mức công bố trên văn bản ngắn tiếng Anh.
+Vì vậy, hướng **học embedding từ mẫu phổ biến**, gồm Trans2Vec và họ phương pháp của nó [20, 51, 52], **chưa được đánh giá trên văn bản tiếng Việt, trên văn bản dài như tin tức, và cho tìm kiếm**. Thực nghiệm của đề tài là bước đầu lấp khoảng trống này. Kết quả cho thấy lợi ích của tập phổ biến phụ thuộc mạnh vào dữ liệu và vào giao thức đánh giá; khi đánh giá đúng, lợi ích trên văn bản tiếng Việt dài thấp hơn nhiều so với mức công bố trên văn bản ngắn tiếng Anh.
 
 ### 10.3 Hướng phát triển
 
 1. **Tìm lời giải cho câu hỏi M7:** vì sao FI giúp văn bản ngắn tiếng Anh mà không giúp tin tức tiếng Việt. Kiểm chứng rẻ nhất là chạy cùng giao thức trên một tập văn bản ngắn tiếng Việt, ví dụ tiêu đề tin tức.
-2. **Mở rộng thực nghiệm ở Mục 9.5:** chạy nhiều seed cho mọi bảng; thêm một corpus khó (≥ 25 chuyên mục), PhoBERT, Top2Vec và một baseline embedding câu đóng băng theo mô thức của [27]; tìm cách đưa lại thông tin tần suất vào Trans2Vec (H1), vì phép ghép thẳng với TF-IDF chưa hiệu quả.
+2. **Mở rộng thực nghiệm ở Mục 9.5:** chạy nhiều seed cho mọi bảng; thêm một corpus khó (≥ 25 chuyên mục), PhoBERT, Top2Vec và một baseline embedding câu đóng băng theo mô thức của [27]; chạy BamiBERT đủ 3 epoch, nhiều seed và với truy vấn ngắn; tìm cách đưa lại thông tin tần suất vào Trans2Vec (H1), vì phép ghép thẳng với TF-IDF chưa hiệu quả.
 3. **Xây tập truy vấn có nhãn liên quan do người gán** cho tin tức tiếng Việt, để đánh giá tìm kiếm không còn phụ thuộc nhãn thay thế.
-4. **Mở rộng sang mẫu tuần tự** với Sqn2Vec [50], để giữ thứ tự từ, và sang **đồ thị từ** [49, 51].
+4. **Mở rộng sang mẫu tuần tự** với Sqn2Vec [51], để giữ thứ tự từ, và sang **đồ thị từ** [50, 52].
 5. **Kết hợp tri thức ngoài:** khởi tạo vector item từ embedding tiền huấn luyện, hoặc dùng FI làm tín hiệu bổ sung cho bộ mã hóa PhoBERT.
 6. **Phân loại phân cấp:** tận dụng cấu trúc chuyên mục cha – con (VNTC Level 1 – Level 2) và cây chủ đề từ FI [17].
-7. **Xây dựng một benchmark tin tức tiếng Việt công khai, khó, có giao thức chuẩn**, đã khử trùng, cho cả phân loại lẫn tìm kiếm, theo tinh thần của VN-MTEB [54] nhưng trên dữ liệu gốc tiếng Việt thay vì dữ liệu dịch.
+7. **Xây dựng một benchmark tin tức tiếng Việt công khai, khó, có giao thức chuẩn**, đã khử trùng, cho cả phân loại lẫn tìm kiếm, theo tinh thần của VN-MTEB [55] nhưng trên dữ liệu gốc tiếng Việt thay vì dữ liệu dịch.
 
 ---
 
@@ -1227,46 +1270,48 @@ Vì vậy, hướng **học embedding từ mẫu phổ biến**, gồm Trans2Vec
 
 [32] T. Vu, D. Q. Nguyen, D. Q. Nguyen, M. Dras, and M. Johnson, "VnCoreNLP: A Vietnamese natural language processing toolkit," in *Proc. NAACL-HLT 2018: Demonstrations*, 2018, pp. 56–60.
 
-[33] V. Karpukhin *et al.*, "Dense passage retrieval for open-domain question answering," in *Proc. EMNLP*, 2020, pp. 6769–6781, doi: 10.18653/v1/2020.emnlp-main.550.
+[33] D. Q. Nguyen, T. Pham, C. Tran, and L. T. Nguyen, "BamiBERT: A new BERT-based language model for Vietnamese," arXiv:2607.02259, 2026.
 
-[34] N. Reimers and I. Gurevych, "Sentence-BERT: Sentence embeddings using Siamese BERT-networks," in *Proc. EMNLP-IJCNLP*, 2019, pp. 3982–3992, doi: 10.18653/v1/D19-1410.
+[34] V. Karpukhin *et al.*, "Dense passage retrieval for open-domain question answering," in *Proc. EMNLP*, 2020, pp. 6769–6781, doi: 10.18653/v1/2020.emnlp-main.550.
 
-[35] P. Fournier-Viger, J. C.-W. Lin, B. Vo, T. T. Chi, J. Zhang, and H. B. Le, "A survey of itemset mining," *WIREs Data Mining and Knowledge Discovery*, vol. 7, no. 4, e1207, 2017.
+[35] N. Reimers and I. Gurevych, "Sentence-BERT: Sentence embeddings using Siamese BERT-networks," in *Proc. EMNLP-IJCNLP*, 2019, pp. 3982–3992, doi: 10.18653/v1/D19-1410.
 
-[36] M. J. Zaki and C.-J. Hsiao, "CHARM: An efficient algorithm for closed itemset mining," in *Proc. SIAM Int. Conf. Data Mining (SDM)*, 2002, pp. 457–473.
+[36] P. Fournier-Viger, J. C.-W. Lin, B. Vo, T. T. Chi, J. Zhang, and H. B. Le, "A survey of itemset mining," *WIREs Data Mining and Knowledge Discovery*, vol. 7, no. 4, e1207, 2017.
 
-[37] B. Liu, W. Hsu, and Y. Ma, "Integrating classification and association rule mining," in *Proc. 4th Int. Conf. Knowledge Discovery and Data Mining (KDD)*, 1998, pp. 80–86.
+[37] M. J. Zaki and C.-J. Hsiao, "CHARM: An efficient algorithm for closed itemset mining," in *Proc. SIAM Int. Conf. Data Mining (SDM)*, 2002, pp. 457–473.
 
-[38] T. Mikolov, I. Sutskever, K. Chen, G. S. Corrado, and J. Dean, "Distributed representations of words and phrases and their compositionality," in *Advances in Neural Information Processing Systems (NIPS)*, 2013, pp. 3111–3119.
+[38] B. Liu, W. Hsu, and Y. Ma, "Integrating classification and association rule mining," in *Proc. 4th Int. Conf. Knowledge Discovery and Data Mining (KDD)*, 1998, pp. 80–86.
 
-[39] J. H. Lau and T. Baldwin, "An empirical evaluation of doc2vec with practical insights into document embedding generation," in *Proc. 1st Workshop on Representation Learning for NLP*, 2016, pp. 78–86.
+[39] T. Mikolov, I. Sutskever, K. Chen, G. S. Corrado, and J. Dean, "Distributed representations of words and phrases and their compositionality," in *Advances in Neural Information Processing Systems (NIPS)*, 2013, pp. 3111–3119.
 
-[40] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, "BERT: Pre-training of deep bidirectional transformers for language understanding," in *Proc. NAACL-HLT*, 2019, pp. 4171–4186.
+[40] J. H. Lau and T. Baldwin, "An empirical evaluation of doc2vec with practical insights into document embedding generation," in *Proc. 1st Workshop on Representation Learning for NLP*, 2016, pp. 78–86.
 
-[41] K. Järvelin and J. Kekäläinen, "Cumulated gain-based evaluation of IR techniques," *ACM Trans. Information Systems*, vol. 20, no. 4, pp. 422–446, 2002.
+[41] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, "BERT: Pre-training of deep bidirectional transformers for language understanding," in *Proc. NAACL-HLT*, 2019, pp. 4171–4186.
 
-[42] T. Joachims, "Text categorization with support vector machines: Learning with many relevant features," in *Proc. 10th European Conf. Machine Learning (ECML)*, LNCS vol. 1398, 1998, pp. 137–142.
+[42] K. Järvelin and J. Kekäläinen, "Cumulated gain-based evaluation of IR techniques," *ACM Trans. Information Systems*, vol. 20, no. 4, pp. 422–446, 2002.
 
-[43] Y. Yang and J. O. Pedersen, "A comparative study on feature selection in text categorization," in *Proc. 14th Int. Conf. Machine Learning (ICML)*, 1997, pp. 412–420.
+[43] T. Joachims, "Text categorization with support vector machines: Learning with many relevant features," in *Proc. 10th European Conf. Machine Learning (ECML)*, LNCS vol. 1398, 1998, pp. 137–142.
 
-[44] R. Mihalcea and P. Tarau, "TextRank: Bringing order into texts," in *Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP)*, 2004, pp. 404–411.
+[44] Y. Yang and J. O. Pedersen, "A comparative study on feature selection in text categorization," in *Proc. 14th Int. Conf. Machine Learning (ICML)*, 1997, pp. 412–420.
 
-[45] D. M. Blei, A. Y. Ng, and M. I. Jordan, "Latent Dirichlet allocation," *J. Machine Learning Research*, vol. 3, pp. 993–1022, 2003.
+[45] R. Mihalcea and P. Tarau, "TextRank: Bringing order into texts," in *Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP)*, 2004, pp. 404–411.
 
-[46] D. Angelov, "Top2Vec: Distributed representations of topics," arXiv:2008.09470, 2020.
+[46] D. M. Blei, A. Y. Ng, and M. I. Jordan, "Latent Dirichlet allocation," *J. Machine Learning Research*, vol. 3, pp. 993–1022, 2003.
 
-[47] M. Grootendorst, "BERTopic: Neural topic modeling with a class-based TF-IDF procedure," arXiv:2203.05794, 2022.
+[47] D. Angelov, "Top2Vec: Distributed representations of topics," arXiv:2008.09470, 2020.
 
-[48] X.-H. Phan, L.-M. Nguyen, and S. Horiguchi, "Learning to classify short and sparse text & web with hidden topics from large-scale data collections," in *Proc. 17th Int. Conf. World Wide Web (WWW)*, 2008, pp. 91–100, doi: 10.1145/1367497.1367510.
+[48] M. Grootendorst, "BERTopic: Neural topic modeling with a class-based TF-IDF procedure," arXiv:2203.05794, 2022.
 
-[49] F. Rousseau, E. Kiagias, and M. Vazirgiannis, "Text categorization as a graph classification problem," in *Proc. 53rd Annu. Meeting of the ACL and 7th IJCNLP*, 2015, pp. 1702–1712.
+[49] X.-H. Phan, L.-M. Nguyen, and S. Horiguchi, "Learning to classify short and sparse text & web with hidden topics from large-scale data collections," in *Proc. 17th Int. Conf. World Wide Web (WWW)*, 2008, pp. 91–100, doi: 10.1145/1367497.1367510.
 
-[50] D. Nguyen, W. Luo, T. D. Nguyen, S. Venkatesh, and D. Phung, "Sqn2Vec: Learning sequence representation via sequential patterns with a gap constraint," in *Proc. ECML PKDD 2018*, LNCS vol. 11052, Springer, 2018, pp. 569–584, doi: 10.1007/978-3-030-10928-8_34.
+[50] F. Rousseau, E. Kiagias, and M. Vazirgiannis, "Text categorization as a graph classification problem," in *Proc. 53rd Annu. Meeting of the ACL and 7th IJCNLP*, 2015, pp. 1702–1712.
 
-[51] D. Nguyen, W. Luo, T. D. Nguyen, S. Venkatesh, and D. Phung, "Learning graph representation via frequent subgraphs," in *Proc. SIAM Int. Conf. Data Mining (SDM)*, 2018, pp. 306–314.
+[51] D. Nguyen, W. Luo, T. D. Nguyen, S. Venkatesh, and D. Phung, "Sqn2Vec: Learning sequence representation via sequential patterns with a gap constraint," in *Proc. ECML PKDD 2018*, LNCS vol. 11052, Springer, 2018, pp. 569–584, doi: 10.1007/978-3-030-10928-8_34.
 
-[52] D. Nguyen, W. Luo, B. Vo, L. T. T. Nguyen, and W. Pedrycz, "Con2Vec: Learning embedding representations for contrast sets," *Knowledge-Based Systems*, vol. 229, Art. no. 107382, Oct. 2021, doi: 10.1016/j.knosys.2021.107382.
+[52] D. Nguyen, W. Luo, T. D. Nguyen, S. Venkatesh, and D. Phung, "Learning graph representation via frequent subgraphs," in *Proc. SIAM Int. Conf. Data Mining (SDM)*, 2018, pp. 306–314.
 
-[53] B. Wang, R. Qi, J. Gao, J. Zhang, X. Yuan, and W. Ke, "Mining the frequent patterns of named entities for long document classification," *Applied Sciences*, vol. 12, no. 5, Art. no. 2544, 2022, doi: 10.3390/app12052544.
+[53] D. Nguyen, W. Luo, B. Vo, L. T. T. Nguyen, and W. Pedrycz, "Con2Vec: Learning embedding representations for contrast sets," *Knowledge-Based Systems*, vol. 229, Art. no. 107382, Oct. 2021, doi: 10.1016/j.knosys.2021.107382.
 
-[54] L. Pham, T. Luu, T. Vo, M. Nguyen, and V. Hoang, "VN-MTEB: Vietnamese massive text embedding benchmark," in *Findings of the Association for Computational Linguistics: EACL 2026*, 2026, arXiv:2507.21500.
+[54] B. Wang, R. Qi, J. Gao, J. Zhang, X. Yuan, and W. Ke, "Mining the frequent patterns of named entities for long document classification," *Applied Sciences*, vol. 12, no. 5, Art. no. 2544, 2022, doi: 10.3390/app12052544.
+
+[55] L. Pham, T. Luu, T. Vo, M. Nguyen, and V. Hoang, "VN-MTEB: Vietnamese massive text embedding benchmark," in *Findings of the Association for Computational Linguistics: EACL 2026*, 2026, arXiv:2507.21500.

@@ -7,7 +7,7 @@
 |---|---|
 | **IEEE** | G.-S. Nguyen, X. Gao, and P. Andreae, "Text categorization for Vietnamese documents," in *Proc. IEEE/WIC/ACM Int. Joint Conf. Web Intelligence and Intelligent Agent Technology (WI-IAT)*, Milan, Italy, 2009, pp. 462–465 (*số trang cần xác minh; bản PDF có hai dãy số 462–464 và 466–468*), doi: 10.1109/WI-IAT.2009.327. |
 | Đơn vị | Victoria University of Wellington, New Zealand |
-| File | `[2] VN-TextCategorization-Syllable-nguyen2009.pdf` (4 trang) |
+| File | `sources/papers/02_2009_VN-TextCategorization-Syllable.pdf` (4 trang) |
 
 ## 2. Bài toán và động lực
 - BoW chuẩn của tiếng Anh khó áp dụng vì từ tiếng Việt gồm nhiều âm tiết và **tách từ không tầm thường**. Ví dụ "học sinh ra từ hành" có thể tách "học | sinh ra | từ | hành" hoặc "học sinh | ra | từ | hành".

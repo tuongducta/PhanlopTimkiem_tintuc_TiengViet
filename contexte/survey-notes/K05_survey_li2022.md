@@ -8,7 +8,7 @@
 | **IEEE** | Q. Li, H. Peng, J. Li, C. Xia, R. Yang, L. Sun, P. S. Yu, and L. He, "A survey on text classification: From traditional to deep learning," *ACM Trans. Intell. Syst. Technol.*, vol. 13, no. 2, Art. no. 31, Apr. 2022, doi: 10.1145/3495162. |
 | Đơn vị | Beihang Univ.; UIC; Univ. of Leeds; Lehigh Univ. |
 | Phạm vi | Công trình từ 1961 đến 2021; 41 trang; hơn 300 tài liệu |
-| File | `sources/papers/Paper_KDD_Data/5.pdf` |
+| File | `sources/papers/14_2022_SURVEY_TextClassification-Traditional-to-DL.pdf` |
 
 ## 2. Cấu trúc và nội dung
 1. **Quy trình** (Fig. 1): tiền xử lý → biểu diễn (BoW, N-gram, TF-IDF, word2vec, GloVe) → bộ phân loại. Mô hình truyền thống phụ thuộc vào đặc trưng thủ công; DL học đặc trưng tự động.

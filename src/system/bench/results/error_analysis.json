@@ -1,0 +1,841 @@
+{
+ "run_ids": {
+  "orig": 9,
+  "it": 3,
+  "fi": 12,
+  "ind": 13,
+  "joi": 5,
+  "cat": 16,
+  "tfidf": 7
+ },
+ "n_test": 50373,
+ "summary": {
+  "orig": {
+   "acc": 0.8519,
+   "p_macro": 0.8242,
+   "r_macro": 0.8244,
+   "f1_macro": 0.8232,
+   "p_weighted": 0.8524,
+   "r_weighted": 0.8519,
+   "f1_weighted": 0.8515
+  },
+  "it": {
+   "acc": 0.8736,
+   "p_macro": 0.8495,
+   "r_macro": 0.8455,
+   "f1_macro": 0.8469,
+   "p_weighted": 0.8739,
+   "r_weighted": 0.8736,
+   "f1_weighted": 0.8733
+  },
+  "fi": {
+   "acc": 0.854,
+   "p_macro": 0.8266,
+   "r_macro": 0.8262,
+   "f1_macro": 0.826,
+   "p_weighted": 0.855,
+   "r_weighted": 0.854,
+   "f1_weighted": 0.8542
+  },
+  "ind": {
+   "acc": 0.8696,
+   "p_macro": 0.8443,
+   "r_macro": 0.8413,
+   "f1_macro": 0.8423,
+   "p_weighted": 0.8698,
+   "r_weighted": 0.8696,
+   "f1_weighted": 0.8693
+  },
+  "joi": {
+   "acc": 0.8752,
+   "p_macro": 0.8509,
+   "r_macro": 0.8477,
+   "f1_macro": 0.8488,
+   "p_weighted": 0.8752,
+   "r_weighted": 0.8752,
+   "f1_weighted": 0.8748
+  },
+  "cat": {
+   "acc": 0.8824,
+   "p_macro": 0.8587,
+   "r_macro": 0.8551,
+   "f1_macro": 0.8565,
+   "p_weighted": 0.8819,
+   "r_weighted": 0.8824,
+   "f1_weighted": 0.8818
+  },
+  "tfidf": {
+   "acc": 0.9246,
+   "p_macro": 0.9121,
+   "r_macro": 0.9021,
+   "f1_macro": 0.9065,
+   "p_weighted": 0.9245,
+   "r_weighted": 0.9246,
+   "f1_weighted": 0.9242
+  }
+ },
+ "per_class": {
+  "cat": {
+   "DS": {
+    "p": 0.6443,
+    "r": 0.6164,
+    "f1": 0.63,
+    "n": 2036
+   },
+   "KD": {
+    "p": 0.8972,
+    "r": 0.8251,
+    "f1": 0.8596,
+    "n": 5276
+   },
+   "KH": {
+    "p": 0.7697,
+    "r": 0.7161,
+    "f1": 0.742,
+    "n": 2096
+   },
+   "PL": {
+    "p": 0.8473,
+    "r": 0.8992,
+    "f1": 0.8724,
+    "n": 3788
+   },
+   "SK": {
+    "p": 0.9057,
+    "r": 0.9011,
+    "f1": 0.9034,
+    "n": 5417
+   },
+   "TG": {
+    "p": 0.9213,
+    "r": 0.925,
+    "f1": 0.9231,
+    "n": 6716
+   },
+   "TT": {
+    "p": 0.9721,
+    "r": 0.9763,
+    "f1": 0.9742,
+    "n": 6667
+   },
+   "VH": {
+    "p": 0.9046,
+    "r": 0.9211,
+    "f1": 0.9128,
+    "n": 6250
+   },
+   "VT": {
+    "p": 0.9074,
+    "r": 0.939,
+    "f1": 0.9229,
+    "n": 4560
+   },
+   "XH": {
+    "p": 0.818,
+    "r": 0.8315,
+    "f1": 0.8247,
+    "n": 7567
+   },
+   "_macro_f1": 0.8565,
+   "_acc": 0.8824
+  },
+  "tfidf": {
+   "DS": {
+    "p": 0.7972,
+    "r": 0.6871,
+    "f1": 0.7381,
+    "n": 2036
+   },
+   "KD": {
+    "p": 0.9427,
+    "r": 0.8973,
+    "f1": 0.9194,
+    "n": 5276
+   },
+   "KH": {
+    "p": 0.8527,
+    "r": 0.823,
+    "f1": 0.8376,
+    "n": 2096
+   },
+   "PL": {
+    "p": 0.9098,
+    "r": 0.9187,
+    "f1": 0.9142,
+    "n": 3788
+   },
+   "SK": {
+    "p": 0.9342,
+    "r": 0.9492,
+    "f1": 0.9417,
+    "n": 5417
+   },
+   "TG": {
+    "p": 0.9613,
+    "r": 0.936,
+    "f1": 0.9485,
+    "n": 6716
+   },
+   "TT": {
+    "p": 0.9846,
+    "r": 0.9793,
+    "f1": 0.982,
+    "n": 6667
+   },
+   "VH": {
+    "p": 0.933,
+    "r": 0.9555,
+    "f1": 0.9441,
+    "n": 6250
+   },
+   "VT": {
+    "p": 0.9429,
+    "r": 0.959,
+    "f1": 0.9509,
+    "n": 4560
+   },
+   "XH": {
+    "p": 0.863,
+    "r": 0.9163,
+    "f1": 0.8889,
+    "n": 7567
+   },
+   "_macro_f1": 0.9065,
+   "_acc": 0.9246
+  },
+  "orig": {
+   "DS": {
+    "p": 0.5381,
+    "r": 0.6002,
+    "f1": 0.5674,
+    "n": 2036
+   },
+   "KD": {
+    "p": 0.8595,
+    "r": 0.7839,
+    "f1": 0.82,
+    "n": 5276
+   },
+   "KH": {
+    "p": 0.7475,
+    "r": 0.6398,
+    "f1": 0.6895,
+    "n": 2096
+   },
+   "PL": {
+    "p": 0.8104,
+    "r": 0.8973,
+    "f1": 0.8517,
+    "n": 3788
+   },
+   "SK": {
+    "p": 0.8803,
+    "r": 0.8715,
+    "f1": 0.8759,
+    "n": 5417
+   },
+   "TG": {
+    "p": 0.9002,
+    "r": 0.9148,
+    "f1": 0.9075,
+    "n": 6716
+   },
+   "TT": {
+    "p": 0.9602,
+    "r": 0.9697,
+    "f1": 0.9649,
+    "n": 6667
+   },
+   "VH": {
+    "p": 0.8762,
+    "r": 0.8843,
+    "f1": 0.8802,
+    "n": 6250
+   },
+   "VT": {
+    "p": 0.8825,
+    "r": 0.9219,
+    "f1": 0.9018,
+    "n": 4560
+   },
+   "XH": {
+    "p": 0.7872,
+    "r": 0.7604,
+    "f1": 0.7736,
+    "n": 7567
+   },
+   "_macro_f1": 0.8232,
+   "_acc": 0.8519
+  }
+ },
+ "pairs": {
+  "cat": {
+   "n_err": 5925,
+   "top": [
+    {
+     "true": "KD",
+     "pred": "XH",
+     "n": 481,
+     "share": 0.0812,
+     "rate_of_true": 0.0912
+    },
+    {
+     "true": "XH",
+     "pred": "PL",
+     "n": 356,
+     "share": 0.0601,
+     "rate_of_true": 0.047
+    },
+    {
+     "true": "DS",
+     "pred": "VH",
+     "n": 261,
+     "share": 0.0441,
+     "rate_of_true": 0.1282
+    },
+    {
+     "true": "PL",
+     "pred": "XH",
+     "n": 255,
+     "share": 0.043,
+     "rate_of_true": 0.0673
+    },
+    {
+     "true": "XH",
+     "pred": "KD",
+     "n": 244,
+     "share": 0.0412,
+     "rate_of_true": 0.0322
+    },
+    {
+     "true": "SK",
+     "pred": "DS",
+     "n": 173,
+     "share": 0.0292,
+     "rate_of_true": 0.0319
+    },
+    {
+     "true": "KH",
+     "pred": "SK",
+     "n": 167,
+     "share": 0.0282,
+     "rate_of_true": 0.0797
+    },
+    {
+     "true": "DS",
+     "pred": "XH",
+     "n": 165,
+     "share": 0.0278,
+     "rate_of_true": 0.081
+    },
+    {
+     "true": "KD",
+     "pred": "VT",
+     "n": 162,
+     "share": 0.0273,
+     "rate_of_true": 0.0307
+    },
+    {
+     "true": "VH",
+     "pred": "DS",
+     "n": 145,
+     "share": 0.0245,
+     "rate_of_true": 0.0232
+    }
+   ],
+   "top_sym": [
+    {
+     "pair": "KD↔XH",
+     "n": 725,
+     "share": 0.1224
+    },
+    {
+     "pair": "PL↔XH",
+     "n": 611,
+     "share": 0.1031
+    },
+    {
+     "pair": "DS↔VH",
+     "n": 406,
+     "share": 0.0685
+    },
+    {
+     "pair": "KH↔SK",
+     "n": 309,
+     "share": 0.0522
+    },
+    {
+     "pair": "DS↔XH",
+     "n": 286,
+     "share": 0.0483
+    }
+   ]
+  },
+  "tfidf": {
+   "n_err": 3799,
+   "top": [
+    {
+     "true": "KD",
+     "pred": "XH",
+     "n": 268,
+     "share": 0.0705,
+     "rate_of_true": 0.0508
+    },
+    {
+     "true": "DS",
+     "pred": "VH",
+     "n": 209,
+     "share": 0.055,
+     "rate_of_true": 0.1027
+    },
+    {
+     "true": "PL",
+     "pred": "XH",
+     "n": 200,
+     "share": 0.0526,
+     "rate_of_true": 0.0528
+    },
+    {
+     "true": "DS",
+     "pred": "XH",
+     "n": 192,
+     "share": 0.0505,
+     "rate_of_true": 0.0943
+    },
+    {
+     "true": "XH",
+     "pred": "PL",
+     "n": 164,
+     "share": 0.0432,
+     "rate_of_true": 0.0217
+    },
+    {
+     "true": "TG",
+     "pred": "XH",
+     "n": 114,
+     "share": 0.03,
+     "rate_of_true": 0.017
+    },
+    {
+     "true": "VH",
+     "pred": "XH",
+     "n": 110,
+     "share": 0.029,
+     "rate_of_true": 0.0176
+    },
+    {
+     "true": "KD",
+     "pred": "VT",
+     "n": 109,
+     "share": 0.0287,
+     "rate_of_true": 0.0207
+    },
+    {
+     "true": "XH",
+     "pred": "SK",
+     "n": 99,
+     "share": 0.0261,
+     "rate_of_true": 0.0131
+    },
+    {
+     "true": "XH",
+     "pred": "KD",
+     "n": 98,
+     "share": 0.0258,
+     "rate_of_true": 0.013
+    }
+   ],
+   "top_sym": [
+    {
+     "pair": "KD↔XH",
+     "n": 366,
+     "share": 0.0963
+    },
+    {
+     "pair": "PL↔XH",
+     "n": 364,
+     "share": 0.0958
+    },
+    {
+     "pair": "DS↔VH",
+     "n": 274,
+     "share": 0.0721
+    },
+    {
+     "pair": "DS↔XH",
+     "n": 246,
+     "share": 0.0648
+    },
+    {
+     "pair": "VH↔XH",
+     "n": 186,
+     "share": 0.049
+    }
+   ]
+  },
+  "orig": {
+   "n_err": 7460,
+   "top": [
+    {
+     "true": "KD",
+     "pred": "XH",
+     "n": 551,
+     "share": 0.0739,
+     "rate_of_true": 0.1044
+    },
+    {
+     "true": "XH",
+     "pred": "PL",
+     "n": 475,
+     "share": 0.0637,
+     "rate_of_true": 0.0628
+    },
+    {
+     "true": "XH",
+     "pred": "KD",
+     "n": 369,
+     "share": 0.0495,
+     "rate_of_true": 0.0488
+    },
+    {
+     "true": "SK",
+     "pred": "DS",
+     "n": 295,
+     "share": 0.0395,
+     "rate_of_true": 0.0545
+    },
+    {
+     "true": "DS",
+     "pred": "VH",
+     "n": 282,
+     "share": 0.0378,
+     "rate_of_true": 0.1385
+    },
+    {
+     "true": "PL",
+     "pred": "XH",
+     "n": 219,
+     "share": 0.0294,
+     "rate_of_true": 0.0578
+    },
+    {
+     "true": "KD",
+     "pred": "VT",
+     "n": 215,
+     "share": 0.0288,
+     "rate_of_true": 0.0408
+    },
+    {
+     "true": "VH",
+     "pred": "DS",
+     "n": 215,
+     "share": 0.0288,
+     "rate_of_true": 0.0344
+    },
+    {
+     "true": "XH",
+     "pred": "DS",
+     "n": 206,
+     "share": 0.0276,
+     "rate_of_true": 0.0272
+    },
+    {
+     "true": "KH",
+     "pred": "SK",
+     "n": 203,
+     "share": 0.0272,
+     "rate_of_true": 0.0969
+    }
+   ],
+   "top_sym": [
+    {
+     "pair": "KD↔XH",
+     "n": 920,
+     "share": 0.1233
+    },
+    {
+     "pair": "PL↔XH",
+     "n": 694,
+     "share": 0.093
+    },
+    {
+     "pair": "DS↔VH",
+     "n": 497,
+     "share": 0.0666
+    },
+    {
+     "pair": "DS↔SK",
+     "n": 409,
+     "share": 0.0548
+    },
+    {
+     "pair": "VH↔XH",
+     "n": 370,
+     "share": 0.0496
+    }
+   ]
+  }
+ },
+ "overlap": {
+  "cat_err": 5925,
+  "tfidf_err": 3799,
+  "both_err": 2391,
+  "only_cat_err": 3534,
+  "only_tfidf_err": 1408,
+  "both_err_same_pred": 1881,
+  "all3_err": 2014,
+  "oracle_acc_cat_or_tfidf": 0.9525
+ },
+ "confidence": {
+  "cat": {
+   "mean_pmax_correct": 0.8975,
+   "mean_pmax_error": 0.6332,
+   "err_true_rank2": 0.7185,
+   "err_true_top3": 0.8945,
+   "err_pmax_ge_0.9": 543,
+   "selective": [
+    {
+     "thr": 0.5,
+     "coverage": 0.9459,
+     "acc": 0.9071
+    },
+    {
+     "thr": 0.7,
+     "coverage": 0.8169,
+     "acc": 0.95
+    },
+    {
+     "thr": 0.9,
+     "coverage": 0.6207,
+     "acc": 0.9826
+    }
+   ]
+  },
+  "tfidf": {
+   "mean_pmax_correct": 0.9281,
+   "mean_pmax_error": 0.6426,
+   "err_true_rank2": 0.756,
+   "err_true_top3": 0.911,
+   "err_pmax_ge_0.9": 519,
+   "selective": [
+    {
+     "thr": 0.5,
+     "coverage": 0.9601,
+     "acc": 0.9423
+    },
+    {
+     "thr": 0.7,
+     "coverage": 0.8792,
+     "acc": 0.9673
+    },
+    {
+     "thr": 0.9,
+     "coverage": 0.7392,
+     "acc": 0.9861
+    }
+   ]
+  },
+  "orig": {
+   "mean_pmax_correct": 0.5923,
+   "mean_pmax_error": 0.3497,
+   "err_true_rank2": 0.6665,
+   "err_true_top3": 0.8559,
+   "err_pmax_ge_0.9": 3,
+   "selective": [
+    {
+     "thr": 0.5,
+     "coverage": 0.5613,
+     "acc": 0.9773
+    },
+    {
+     "thr": 0.7,
+     "coverage": 0.2736,
+     "acc": 0.9947
+    },
+    {
+     "thr": 0.9,
+     "coverage": 0.0548,
+     "acc": 0.9989
+    }
+   ]
+  }
+ },
+ "by_length": [
+  {
+   "range": "0-150",
+   "n": 7565,
+   "err_cat": 0.1451,
+   "err_tfidf": 0.0974,
+   "err_orig": 0.1714
+  },
+  {
+   "range": "150-300",
+   "n": 18216,
+   "err_cat": 0.1062,
+   "err_tfidf": 0.063,
+   "err_orig": 0.1358
+  },
+  {
+   "range": "300-600",
+   "n": 16066,
+   "err_cat": 0.1059,
+   "err_tfidf": 0.0667,
+   "err_orig": 0.1379
+  },
+  {
+   "range": "600-1200",
+   "n": 7757,
+   "err_cat": 0.1357,
+   "err_tfidf": 0.0959,
+   "err_orig": 0.1689
+  },
+  {
+   "range": "1200-∞",
+   "n": 769,
+   "err_cat": 0.1782,
+   "err_tfidf": 0.13,
+   "err_orig": 0.2146
+  }
+ ],
+ "empty_body": {
+  "n_test": 522,
+  "err_cat": 0.1648,
+  "err_tfidf": 0.1571,
+  "err_orig": 0.1762,
+  "err_cat_rest": 0.1171,
+  "err_tfidf_rest": 0.0746,
+  "err_orig_rest": 0.1478
+ },
+ "duplicates": {
+  "test_with_conflicting_label": 553,
+  "cat_err_among_conflict": 316,
+  "share_of_cat_err": 0.0533,
+  "cat_err_pred_is_dup_label": 253,
+  "cat_acc_excl_conflict": 0.8874,
+  "tfidf_acc_excl_conflict": 0.9306,
+  "label_pairs_in_conflict": [
+   [
+    "KH↔SK",
+    47
+   ],
+   [
+    "PL↔TT",
+    46
+   ],
+   [
+    "PL↔XH",
+    33
+   ],
+   [
+    "SK↔XH",
+    31
+   ],
+   [
+    "VT↔XH",
+    30
+   ]
+  ],
+  "test_bodies_repeated": 1706
+ },
+ "examples": [
+  {
+   "id": 11810,
+   "true": "KD",
+   "pred_cat": "XH",
+   "pred_tfidf": "XH",
+   "pmax_cat": 0.986,
+   "n_word": 414,
+   "conflict_dup": false,
+   "title": "Những vấn đề phức tạp trong việc sử dụng đất đô thị tại TP.HCM, nhất là tại các khu đô thị hoá được phân tích tại hội thảo “Thực trạng và giải pháp nâng cao hiệu quả quản lý và sử dụng đất trong khu vực tân đô thị” (do Đại học Quốc gia TP.HCM và Sở Tài nguyên-Môi trường tổ chức sáng 6/4) cho thấy việc sử dụng đất đô thị tại TP.HCM đang manh mún và không đồng bộ.",
+   "head": "Theo PGS-TS Trần Thị Thu Lương (ĐHQG TP.HCM), diện tích đất tại 6 quận mới (2, 7, 9, 12, Thủ Đức và Bình Tân) khoảng 35.000 ha, chiếm 17% diện tích đất toàn TP.HCM. Trong vòng 5 năm (2000-2005), đất ở đô thị đã lấn dần đất nông nghiệp với mức sử dụng tại các quận mới hầu hết trên 1.000 ha. PGS-TS Th"
+  },
+  {
+   "id": 15532,
+   "true": "KD",
+   "pred_cat": "XH",
+   "pred_tfidf": "KD",
+   "pmax_cat": 0.98,
+   "n_word": 200,
+   "conflict_dup": false,
+   "title": "Sắp khởi công xây dựng khu đô thị mới Nghĩa Đô",
+   "head": "UBND TP Hà Nội sẽ khởi công xây dựng Khu đô thị mới Nghĩa Đô trong quý II trên diện tích 8,15 ha tại xã Cổ Nhuế, huyện Từ Liêm, Hà Nội. Dự án được chia làm hai giai đoạn thực hiện. Giai đoạn I đến năm 2006 sẽ khởi công xây dựng hoàn chỉnh hạ tầng kỹ thuật toàn khu và xây dựng công trình phần biệt th"
+  },
+  {
+   "id": 16713,
+   "true": "KD",
+   "pred_cat": "XH",
+   "pred_tfidf": "XH",
+   "pmax_cat": 0.978,
+   "n_word": 239,
+   "conflict_dup": false,
+   "title": "TP HCM khuyến khích xây dựng chung cư",
+   "head": "18/24 quận huyện của thành phố đang tiến hành thực hiện điều chỉnh quy hoạch chung đến năm 2010. Theo đó, để đạt được các tiêu chuẩn về điều kiện sống thì toàn bộ nhà ở phải là chung cư. Trong buổi làm việc với Sở Quy hoạch Kiến trúc thành phố sáng 5/10 về công tác điều chỉnh quy hoạch chung đến năm"
+  },
+  {
+   "id": 3767,
+   "true": "XH",
+   "pred_cat": "PL",
+   "pred_tfidf": "PL",
+   "pmax_cat": 0.994,
+   "n_word": 160,
+   "conflict_dup": true,
+   "title": "TP HCM: Bắt 2 đối tượng buôn bán vé tàu Tết",
+   "head": "Trưa qua, đội công an chống vé tàu \"chợ đen\", thuộc công an quận 3, bất ngờ truy quét và bắt quả tang một vụ mua bán chợ đen vé tàu Tết và vé thanh toán với quy mô rất lớn tại hẻm 40 Nguyễn Thông, phường 9, quận 3. Hai đầu nậu là Bùi Thị Kim Liên (còn gọi Nga Lai, 50 tuổi) và Trần Thị Tuyết Như (47 "
+  },
+  {
+   "id": 1397,
+   "true": "XH",
+   "pred_cat": "PL",
+   "pred_tfidf": "PL",
+   "pmax_cat": 0.991,
+   "n_word": 641,
+   "conflict_dup": false,
+   "title": "Lương Quốc Dũng lãnh án 8 năm tù",
+   "head": "Cả hai bị hội đồng xét xử (HĐXX) Tòa án TP Hà Nội kết án về tội hiếp dâm trẻ em theo khoản 1, điều 11 Bộ luật hình sự, bản án được chánh Tòa hình sự (Tòa án Hà Nội) - bà thẩm phán Hoàng Tân Thanh - công bố hôm qua 29-10. Trước đó, nhận định về lời khai của các bên, thẩm phán Hoàng Tân Thanh cho biết"
+  },
+  {
+   "id": 3720,
+   "true": "XH",
+   "pred_cat": "PL",
+   "pred_tfidf": "PL",
+   "pmax_cat": 0.989,
+   "n_word": 97,
+   "conflict_dup": false,
+   "title": "TP HCM hủy 70 máy đánh bạc",
+   "head": "UBND thành phố vừa ra quyết định xử phạt hành chính đối với Công ty TNHH liên doanh du lịch OSKO (trụ sở ở Vũng Tàu, chi nhánh tại quận 3, TP HCM) số tiền 5,5 triệu đồng do vi phạm nhập khẩu, tàng trữ máy trò chơi điện tử có thưởng, đồng thời tiêu hủy 70 máy trò chơi và một máy đếm đồng xu. Từ tháng"
+  },
+  {
+   "id": 8951,
+   "true": "DS",
+   "pred_cat": "VH",
+   "pred_tfidf": "VH",
+   "pmax_cat": 0.983,
+   "n_word": 772,
+   "conflict_dup": false,
+   "title": "Hàn Mặc Tử - cái chết được báo trước trong thơ",
+   "head": "Phong không phải là căn bệnh có thể làm chết người một cách nhanh chóng. Đó là căn bệnh chủ yếu làm cho con người bị tàn phế. Một bệnh nhân cùng nhập viện với Tử tên là Nguyễn Văn Xê vẫn tiếp tục sống thêm 55 năm nữa sau khi Tử qua đời. Có lẽ thi sĩ cũng biết điều đó vì anh rể của ông hồi đó là y tá"
+  },
+  {
+   "id": 9054,
+   "true": "DS",
+   "pred_cat": "VH",
+   "pred_tfidf": "VH",
+   "pmax_cat": 0.967,
+   "n_word": 534,
+   "conflict_dup": false,
+   "title": "Người mẫu game show - đâu chỉ cười là đủ",
+   "head": "Nếu biểu diễn thời trang, người mẫu chỉ cần rảo bước trên sân khấu trong thời gian ngắn. Trong khi đó, các chân dài trong chương trình trò chơi truyền hình không chỉ cần di chuyển trên sân khấu, đứng đúng vị trí quy định, thao tác theo yêu cầu của đạo diễn mà còn phải tuân theo một số quy định riêng"
+  },
+  {
+   "id": 7860,
+   "true": "DS",
+   "pred_cat": "VH",
+   "pred_tfidf": "VH",
+   "pmax_cat": 0.966,
+   "n_word": 262,
+   "conflict_dup": false,
+   "title": "Tại Malawi (đông nam châu Phi), có một chàng trai trẻ người Nhật tên là Kohei Yamada. Anh là một tình nguyện viên của Tổ chức hợp tác quốc tế của Nhật (JICA) được phái đến Malawi, nơi có dân số 11,2 triệu người (nhưng có đến 14,4% dân số bị HIV dương tính và bình quân 87.000 người chết vì AIDS mỗi năm) để giúp những người nhiễm HIV.",
+   "head": "Mặc dù nốt nhạc bẻ đôi cũng không biết nhưng đối mặt hằng ngày với cuộc sống triền miên đầy xót xa đã tạo cho Yamada nhiều xúc cảm. Được sự giúp sức của bạn bè, anh đã hoàn thành một ca khúc về bệnh AIDS, trở thành ca khúc được nhiều người ưa thích nhất tại đất nước mà căn bệnh thế kỷ đang hoành hàn"
+  }
+ ]
+}

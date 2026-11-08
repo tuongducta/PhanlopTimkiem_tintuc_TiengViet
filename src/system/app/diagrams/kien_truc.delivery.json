@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0fcacedb-151a-4750-9ed8-31514ae335c1",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/src/system/app/diagrams/kien_truc.json",
+  "output": "/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/src/system/app/diagrams/kien_truc.html",
+  "specification": {
+    "sha256": "7a1a6142f4782f7e6c5c2cd5352140bcb29a12b302ce1026c61aaf132df464d7",
+    "bytes": 14062
+  },
+  "artifact": {
+    "sha256": "952fb56d0d1926f9b81ea04ff6f4b2776981f20fa8654188f08ab9e2fd251834",
+    "bytes": 856552
+  }
+}

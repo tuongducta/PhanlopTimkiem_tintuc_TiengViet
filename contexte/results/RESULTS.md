@@ -239,3 +239,170 @@ Thời gian là trung bình 3 seed. Seed 1 của hai dòng đầu chạy chồng
 2. **Tiêu chí chọn FI không quan trọng.** Ở cùng cỡ 10.374 FI, ba cách chọn cho kết quả ngang nhau trong vùng nhiễu: support toàn cục (+0,0053), ổn định theo chuyên mục dù dùng nhãn (+0,0061), và ngẫu nhiên (+0,0059). Bộ ngẫu nhiên thậm chí ít FI mỗi bài hơn (25,4 so với khoảng 40) mà vẫn ngang. Vậy **CICFI của K25 không đem lại gì thêm** so với chọn ngẫu nhiên cùng số lượng. Tín hiệu đến từ việc *có thêm* token đồng xuất hiện, không đến từ việc chọn *đúng* FI.
 3. **Trả lời RQ3 (loại FI):** với tin tức tiếng Việt đã lọc top-k, closed FI không tạo khác biệt vì gần như mọi FI đã đóng (E8), và CICFI không hơn ngẫu nhiên (E9). Khuyến nghị cho hệ thống: giữ FI đầy đủ, chọn δ theo ngân sách tính toán. Không cần bước lọc FI đóng hay lọc theo khoảng tin cậy.
 4. **Liên hệ E8:** ngay cả khi FI chiếm khoảng 54% token (57 FI dài ≥ 2 trên 49 item), JOI chỉ hơn IT 0,6 điểm. Như vậy mức +3 điểm trên Snippets không đến từ số lượng FI.
+
+## 8. Bước 09 — Phân tích lỗi phân loại (23/10/2026)
+`src/system/bench/error_analysis.py` đọc dự đoán đã lưu trong bảng `prediction` (50.373 bài test, cùng các lần chạy của Mục 17 kế hoạch hệ thống) rồi ghi kết quả vào `src/system/bench/results/error_analysis.json`. Script chỉ đọc CSDL, không sinh `search_log` / `classify_log`. Phân tích chi tiết tập trung vào ba mô hình: Trans2Vec-CAT (mô hình cải tiến, LR), TF-IDF (LR, baseline mạnh nhất) và Trans2Vec gốc (SVM).
+
+### 8.1 Độ đo tổng hợp của 7 mô hình
+
+**Bảng 8.** Accuracy, Precision, Recall, F1 trên 50.373 bài test (macro: trung bình đều 10 chuyên mục; weighted: trọng số theo số bài)
+
+| Mô hình | Accuracy | Precision (macro) | Recall (macro) | **F1 (macro)** | Precision (weighted) | Recall (weighted) | F1 (weighted) |
+|---|---|---|---|---|---|---|---|
+| Trans2Vec gốc (SVM) | 0,852 | 0,824 | 0,824 | 0,823 | 0,852 | 0,852 | 0,852 |
+| TRANS-IT | 0,874 | 0,850 | 0,846 | 0,847 | 0,874 | 0,874 | 0,873 |
+| TRANS-FI | 0,854 | 0,827 | 0,826 | 0,826 | 0,855 | 0,854 | 0,854 |
+| Trans2Vec-IND | 0,870 | 0,844 | 0,841 | 0,842 | 0,870 | 0,870 | 0,869 |
+| Trans2Vec-JOI | 0,875 | 0,851 | 0,848 | 0,849 | 0,875 | 0,875 | 0,875 |
+| **Trans2Vec-CAT** | **0,882** | **0,859** | **0,855** | **0,857** | **0,882** | **0,882** | **0,882** |
+| TF-IDF | 0,925 | 0,912 | 0,902 | 0,907 | 0,925 | 0,925 | 0,924 |
+
+Macro-F1 khớp các số đã báo trong báo cáo và survey. Recall weighted luôn bằng accuracy (đúng theo định nghĩa). Precision và recall macro chênh nhau dưới 0,01 ở mọi mô hình, tức không mô hình nào thiên hẳn về một phía.
+
+### 8.2 Theo từng chuyên mục
+
+**Bảng 9.** F1 từng chuyên mục (P / R chỉ ghi cho CAT)
+
+| Chuyên mục | Số bài test | Trans2Vec gốc | CAT (P / R) | **CAT F1** | TF-IDF F1 |
+|---|---|---|---|---|---|
+| DS Đời sống | 2.036 | 0,567 | 0,644 / 0,616 | **0,630** | 0,738 |
+| KH Khoa học | 2.096 | 0,690 | 0,770 / 0,716 | **0,742** | 0,838 |
+| XH Chính trị Xã hội | 7.567 | 0,774 | 0,818 / 0,832 | 0,825 | 0,889 |
+| KD Kinh doanh | 5.276 | 0,820 | 0,897 / 0,825 | 0,860 | 0,919 |
+| PL Pháp luật | 3.788 | 0,852 | 0,847 / 0,899 | 0,872 | 0,914 |
+| SK Sức khỏe | 5.417 | 0,876 | 0,906 / 0,901 | 0,903 | 0,942 |
+| VH Văn hóa | 6.250 | 0,880 | 0,905 / 0,921 | 0,913 | 0,944 |
+| VT Vi tính | 4.560 | 0,902 | 0,907 / 0,939 | 0,923 | 0,951 |
+| TG Thế giới | 6.716 | 0,908 | 0,921 / 0,925 | 0,923 | 0,949 |
+| TT Thể thao | 6.667 | 0,965 | 0,972 / 0,976 | 0,974 | 0,982 |
+
+- Hai chuyên mục yếu nhất là **Đời sống** và **Khoa học**. Đây cũng là hai chuyên mục nhỏ nhất (khoảng 4% số bài test mỗi chuyên mục) và có nội dung "lai", dễ trùng với chuyên mục khác. Thứ tự khó dễ giống nhau ở cả ba mô hình. CAT cải thiện so với bản gốc nhiều nhất chính ở hai chuyên mục này (+6,3 và +5,2 điểm F1).
+- **Thể thao** gần như không lỗi, vì từ vựng đặc thù (đội, trận, vô_địch; xem Mục 2.4).
+- **Kinh doanh** có precision cao (0,897) nhưng recall thấp (0,825): bài Kinh doanh hay bị đoán sang chuyên mục khác, còn chiều ngược lại thì ít. Pháp luật thì ngược lại (P 0,847 < R 0,899): mô hình hay kéo bài của chuyên mục khác vào Pháp luật.
+
+### 8.3 Các cặp chuyên mục hay bị nhầm
+
+**Bảng 10.** Năm cặp nhầm nhiều nhất của CAT (tính cả hai chiều; % trên tổng 5.925 lỗi)
+
+| Cặp | CAT | Chiều chính (tỉ lệ trên chuyên mục thật) | TF-IDF | Trans2Vec gốc |
+|---|---|---|---|---|
+| KD ↔ XH | 725 (12,2%) | KD → XH: 481 (9,1% bài KD) | 366 (9,6%) | 920 (12,3%) |
+| PL ↔ XH | 611 (10,3%) | XH → PL: 356; PL → XH: 255 (6,7% bài PL) | 364 (9,6%) | 694 (9,3%) |
+| DS ↔ VH | 406 (6,9%) | DS → VH: 261 (12,8% bài DS) | 274 (7,2%) | 497 (6,7%) |
+| KH ↔ SK | 309 (5,2%) | KH → SK: 167 (8,0% bài KH) | — | — |
+| DS ↔ XH | 286 (4,8%) | DS → XH: 165 (8,1% bài DS) | 246 (6,5%) | — |
+
+- Năm cặp này chiếm **39%** số lỗi của CAT. Riêng **Chính trị Xã hội** góp mặt trong ba cặp, chiếm 27% số lỗi. Đây là chuyên mục lớn nhất và có phạm vi rộng nhất, nên đóng vai trò "chuyên mục hút".
+- **Ba cặp đứng đầu giống nhau ở cả ba biểu diễn**, kể cả TF-IDF. Vậy phần lớn lỗi đến từ ranh giới mờ giữa các chuyên mục của VNTC, không phải điểm yếu riêng của Trans2Vec.
+- Các cặp có nghĩa rõ ràng:
+  - bất động sản / đô thị: Kinh doanh hay Xã hội;
+  - án hình sự: Pháp luật hay Xã hội;
+  - văn nghệ, giải trí: Đời sống hay Văn hóa;
+  - y sinh: Khoa học hay Sức khỏe.
+
+**Ví dụ lỗi tự tin cao** (CAT có xác suất lớn nhất ≥ 0,96; TF-IDF cũng đoán sai giống vậy, trừ một bài):
+
+| Nhãn thật → CAT đoán | Tiêu đề |
+|---|---|
+| KD → XH | "TP HCM khuyến khích xây dựng chung cư"; bài hội thảo về sử dụng đất đô thị TP.HCM; "Sắp khởi công xây dựng khu đô thị mới Nghĩa Đô" (riêng bài này TF-IDF đoán đúng) |
+| XH → PL | "TP HCM: Bắt 2 đối tượng buôn bán vé tàu Tết"; "Lương Quốc Dũng lãnh án 8 năm tù"; "TP HCM hủy 70 máy đánh bạc" |
+| DS → VH | "Hàn Mặc Tử - cái chết được báo trước trong thơ"; "Người mẫu game show - đâu chỉ cười là đủ"; bài về ca khúc phòng chống AIDS ở Malawi |
+
+Đọc lại các bài này thì nhãn do mô hình đoán cũng hợp lý không kém nhãn gốc, nhất là các bài án hình sự gắn nhãn Xã hội. Nhãn của VNTC phản ánh chuyên mục mà tòa soạn đã xếp bài, không phải một phân loại theo nội dung chặt chẽ.
+
+### 8.4 Nhiễu nhãn và đặc điểm dữ liệu
+- **Bài trùng nội dung, khác nhãn:** 553 bài test có nội dung (`body_md5`) trùng một bài khác (ở train hoặc test) mang nhãn khác. Các cặp hay gặp: KH↔SK 47, PL↔TT 46, PL↔XH 33. CAT sai ở 316 bài trong số này. Ở 253 bài, nhãn CAT đoán chính là nhãn của bản sao. Như vậy ít nhất **4,3% số lỗi của CAT là không thể tránh**, do cùng một bài được gắn hai nhãn. Bỏ nhóm này ra thì accuracy của CAT là 0,887 và của TF-IDF là 0,931.
+- **Bài một dòng:** 1.550 file VNTC (522 bài test) không có dấu xuống dòng, nên toàn bộ văn bản nằm ở cột `title` và `body` rỗng. Các bài này ngắn (trung bình 97 từ, so với 376 từ ở bài thường) và khó hơn: CAT sai 16,5% (bài thường 11,7%), TF-IDF sai 15,7% (bài thường 7,5%). Dữ liệu vào mô hình (`body_seg`) vẫn có đủ văn bản, nên đây không phải lỗi nạp dữ liệu. Tuy nhiên, phép kiểm tra trùng lặp phải loại các bài này ra, vì chúng có chung MD5 của chuỗi rỗng.
+
+**Bảng 11.** Tỉ lệ lỗi theo độ dài bài (số từ)
+
+| Số từ | Số bài | Trans2Vec gốc | CAT | TF-IDF |
+|---|---|---|---|---|
+| < 150 | 7.565 | 17,1% | 14,5% | 9,7% |
+| 150–300 | 18.216 | 13,6% | 10,6% | 6,3% |
+| 300–600 | 16.066 | 13,8% | 10,6% | 6,7% |
+| 600–1.200 | 7.757 | 16,9% | 13,6% | 9,6% |
+| ≥ 1.200 | 769 | 21,5% | 17,8% | 13,0% |
+
+Lỗi theo độ dài có **hình chữ U** ở cả ba mô hình. Bài ngắn thiếu tín hiệu. Bài rất dài thường bàn nhiều chủ đề; với Trans2Vec còn thêm yếu tố chỉ giữ 50 item mỗi bài (M2), nên phần lớn nội dung bị bỏ đi. Khoảng cách CAT − TF-IDF gần như không đổi (4–5 điểm) ở mọi nhóm độ dài, tức lọc top-k không phải nguyên nhân chính của khoảng cách này.
+
+### 8.5 Lỗi chung, lỗi riêng và độ tin cậy
+
+| Chỉ số | Giá trị |
+|---|---|
+| Lỗi CAT / lỗi TF-IDF | 5.925 / 3.799 |
+| Cả hai cùng sai | 2.391 (63% lỗi TF-IDF); trong đó 1.881 bài (79%) đoán **cùng một nhãn sai** |
+| Chỉ CAT sai / chỉ TF-IDF sai | 3.534 / 1.408 |
+| Cả ba mô hình cùng sai | 2.014 |
+| Accuracy "oracle" (đúng nếu ít nhất một trong CAT, TF-IDF đúng) | 0,953 |
+
+| Độ tin cậy (CAT, LR) | Giá trị |
+|---|---|
+| Xác suất lớn nhất trung bình: bài đúng / bài sai | 0,898 / 0,633 |
+| Lỗi có nhãn thật ở hạng 2 / trong top-3 | 71,9% / 89,5% |
+| Chỉ tự động gán khi xác suất ≥ 0,7 | phủ 81,7% bài, accuracy 0,950 |
+| Chỉ tự động gán khi xác suất ≥ 0,9 | phủ 62,1% bài, accuracy 0,983 (TF-IDF: phủ 73,9%, accuracy 0,986) |
+
+- Phần lớn lỗi là **lỗi "sát nút"**. Nhãn thật đứng thứ hai trong 72% trường hợp, nên giao diện hiển thị top-3 chuyên mục kèm xác suất sẽ phủ được gần 90% số lỗi.
+- **Xác suất của CAT hiệu chỉnh khá tốt** và dùng làm ngưỡng được. Ví dụ: gán tự động khi xác suất ≥ 0,9, phần còn lại (38%) chuyển người duyệt.
+- **CAT và TF-IDF bổ sung cho nhau một phần.** CAT đúng ở 1.408 bài mà TF-IDF sai, và mức oracle 0,953 cao hơn hẳn cả hai. Cách ghép thẳng vector (A5, 0,867) chưa khai thác được điều này. Một hướng chưa thử là kết hợp ở mức xác suất (late fusion), với trọng số chọn bằng CV trên train.
+
+### 8.6 Kết luận bước 09
+1. Khoảng 40% lỗi tập trung ở 5 cặp chuyên mục có ranh giới mờ. Ba cặp đứng đầu (KD↔XH, PL↔XH, DS↔VH) giống nhau ở cả ba biểu diễn, nên phần lớn lỗi là giới hạn của dữ liệu và nhãn, không riêng của Trans2Vec.
+2. Ít nhất 4,3% lỗi đến từ nhiễu nhãn do bài trùng lặp. Đây là mối đe dọa với độ tin cậy của mọi kết quả trên VNTC; survey có thể bổ sung vào danh sách mối đe dọa.
+3. Trans2Vec kém TF-IDF đều ở mọi chuyên mục và mọi độ dài. Khoảng cách lớn nhất ở các chuyên mục nhỏ và "lai" (DS, KH: 9–11 điểm), nhỏ nhất ở Thể thao (0,8 điểm).
+4. Về ứng dụng: nên hiển thị top-3 kèm xác suất và đặt ngưỡng tin cậy, thay vì chỉ đưa ra một nhãn.
+
+Tái lập: `.venv-exp/bin/python src/system/bench/error_analysis.py` (khoảng 1 phút, cần MariaDB đang chạy).
+
+## 9. E10 — BamiBERT trên VNTC-10 (02/11/2026)
+
+Cùng tập train/test, cùng 1.000 truy vấn và cùng hàm đo với các mô hình ở trên. BamiBERT đọc văn bản gốc, max_len 512, mean pooling lớp cuối, chuẩn hóa L2, không fine-tune. Số gốc: `src/experiments/results/bamibert.json`. Kế hoạch: `contexte/plans/KE_HOACH_BAMIBERT.md`.
+
+| Mô hình | Accuracy | Precision (macro) | Recall (macro) | F1 (macro) | nDCG@10 |
+|---|---|---|---|---|---|
+| BamiBERT + LR C=1 | 0,895 | 0,876 | 0,866 | 0,870 | 0,819 |
+| BamiBERT + SVM C=1 | 0,907 | 0,890 | 0,876 | 0,881 | 0,819 |
+| BamiBERT + LR C=10 | 0,908 | 0,891 | 0,880 | 0,884 | 0,819 |
+| BamiBERT fine-tune (dừng ở epoch 2, có giám sát) | 0,913 | 0,899 | 0,881 | 0,886 | — |
+| Trans2Vec-CAT (LR C=1) | 0,882 | 0,859 | 0,855 | 0,857 | 0,807 |
+| Trans2Vec-JOI (LR C=1) | 0,875 | 0,851 | 0,848 | 0,849 | 0,816 |
+| TF-IDF (LR C=10) | 0,925 | 0,912 | 0,902 | 0,907 | 0,740 |
+
+Chi phí: trích vector 84.132 bài mất 2.035 giây (41,3 bài/s) trên GPU M3 Pro qua MPS, batch 16. 44,9% số bài dài hơn 512 token và bị cắt.
+
+Nhận xét:
+- Đặt cùng LR C=1, BamiBERT hơn CAT 0,014 Macro-F1 (tính trên số chưa làm tròn: 0,8700 so với 0,8565). Vẫn kém TF-IDF: ngay cả cấu hình tốt nhất (0,884) còn thấp hơn 0,907.
+- C=10 và SVM chọn trực tiếp không qua CV; hai dòng này chỉ để đối chiếu cấu hình của TF-IDF, không dùng làm điểm chọn mô hình.
+- Về tìm kiếm, BamiBERT (0,819) gần như ngang JOI (0,816). Chênh 0,003 chưa kiểm định thống kê nên không kết luận hơn.
+- Chưa so sánh được phần tìm kiếm theo từ khóa ngắn: E10 chỉ đo truy vấn bằng cả bài.
+- Fine-tune (3 epoch dự kiến, lr 2e-5, batch 8, seed 1, 10% train làm validation): lần chạy bị Claude Code dừng giữa epoch 3 vì máy thiếu bộ nhớ. Kết quả trên là checkpoint epoch 2, chọn theo validation (Macro-F1 validation: epoch 1 là 0,918, epoch 2 là 0,933). Hai epoch mất 9.515 giây; suy luận 50.373 bài test mất 1.267 giây. Chỉ có 1 seed nên chưa có độ lệch chuẩn.
+- Fine-tune chỉ thêm 0,002 Macro-F1 so với vector cố định + LR C=10 (0,886 so với 0,884) và vẫn kém TF-IDF 0,020. Fine-tune hơn CAT 0,030. Validation (0,933) cao hơn test nhiều, phù hợp với việc train và test của VNTC lệch phân phối; điều này chưa được kiểm chứng riêng.
+
+
+## 10. E11 — Tăng Macro-F1: chọn bộ phân loại cho BamiBERT và kết hợp với TF-IDF (04/11/2026)
+
+Kế hoạch: `contexte/plans/KE_HOACH_E11_BAMIBERT_FUSION.md`. Mã: `src/experiments/run_e11_fusion.py`. Số gốc: `src/experiments/results/e11_fusion.json` (dự đoán test: `e11_late_pred.npy`, `e11_early_pred.npy`). Chỉ đọc vector BamiBERT 512 token của E10 và corpus; không huấn luyện lại hay sửa mô hình nào trước đó (mã băm 38 file trong `results/` và `src/system/models/` trước và sau khi chạy trùng nhau). Mọi lựa chọn bằng 3-fold CV trên train (`random_state=0`, như E5); test chỉ để chấm. Chạy 9,3 phút trên CPU.
+
+Tái hiện: TF-IDF + LR C=1 cho 0,9065 (khớp E1). BamiBERT + LR C=1 cho 0,8695 (E10: 0,8700; khác `max_iter` 5000 so với 3000).
+
+| Cấu hình | Chọn trên train | Macro-F1 CV | Accuracy test | Macro-F1 test |
+|---|---|---|---|---|
+| TF-IDF + LR | C=10 | 0,917 | 0,925 | 0,907 |
+| BamiBERT + LR (bước 1) | C=100 (thử thêm 1000) | 0,912 | 0,907 | 0,881 |
+| BamiBERT + LinearSVC (bước 1) | C=10 | 0,914 | 0,909 | 0,882 |
+| Kết hợp sớm [TF-IDF ‖ α·BamiBERT] + LR | α=2, C=10 | 0,927 | 0,924 | 0,902 |
+| **Kết hợp muộn: trung bình hình học xác suất, w_TF-IDF = 0,65** | w, cách gộp | **0,929** (ngoài fold) | **0,932** | **0,914** |
+
+Kết hợp muộn: Precision macro 0,922, Recall macro 0,908. F1 từng chuyên mục: DS 0,748; KH 0,851; XH 0,902; PL 0,926; KD 0,930; VH 0,946; SK 0,947; VT 0,952; TG 0,955; TT 0,984.
+
+Bootstrap ghép cặp trên test (1.000 lần), cấu hình được chọn bằng CV là kết hợp muộn:
+- so với TF-IDF LR C=1 (mốc đã công bố): +0,0076 Macro-F1, khoảng tin cậy 95% [+0,0054; +0,0100], không lần nào ≤ 0;
+- so với TF-IDF LR C=10: +0,0075, [+0,0056; +0,0097];
+- so với BamiBERT LR C=1: +0,0445, [+0,0415; +0,0478].
+
+Nhận xét:
+- Bước 1 (chỉ chọn C) đưa BamiBERT từ 0,870 lên 0,881–0,882, chưa tới TF-IDF. C=10 chọn tay ở E10 (0,884) tình cờ tốt hơn C=100 do CV chọn; chênh nằm trong nhiễu.
+- Kết hợp muộn là cấu hình đầu tiên vượt TF-IDF trên VNTC-10 (0,914 so với 0,907), và vượt cả BamiBERT fine-tune (0,886) mà không cần huấn luyện thêm trên GPU. Hai nguồn bổ sung cho nhau: TF-IDF giữ tần suất từ, BamiBERT giữ ngữ cảnh.
+- Kết hợp sớm kém hơn ở test (0,902) dù CV cao: α tốt nhất nằm ở biên lưới (2), và nối 43.777 chiều thưa với 768 chiều dày làm LR khó cân hai phần. Chưa thử α lớn hơn.
+- Hạn chế: một lần chia CV, một tập test; trọng số w và cách gộp được chọn trên xác suất ngoài fold, có thể lạc quan nhẹ (OOF 0,929 so với test 0,914, cùng xu hướng như mọi cấu hình). Chi phí suy luận là tổng của hai mô hình, vẫn cần GPU (hoặc CPU chậm) để trích vector BamiBERT.

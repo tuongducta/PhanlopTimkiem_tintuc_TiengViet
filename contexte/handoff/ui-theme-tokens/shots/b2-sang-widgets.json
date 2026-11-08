@@ -1,0 +1,228 @@
+{
+ "textarea": {
+  "backgroundColor": "rgba(0, 0, 0, 0)",
+  "color": "rgb(15, 23, 42)"
+ },
+ "textarea_wrap": "MISSING",
+ "textarea_placeholder": "MISSING",
+ "textarea_ph_attr": [
+  "Ví dụ: Công an tỉnh vừa bắt giữ đối tượng có hành vi lừa đảo chiếm đoạt tài sản…",
+  "rgb(71, 85, 105)"
+ ],
+ "sidebar_select_input": {
+  "backgroundColor": "rgba(0, 0, 0, 0)",
+  "color": "rgb(203, 213, 225)"
+ },
+ "sidebar_select_group": {
+  "backgroundColor": "rgb(17, 22, 34)",
+  "color": "rgb(51, 65, 85)"
+ },
+ "sidebar_select_svg": {
+  "color": "rgb(203, 213, 225)",
+  "fill": "rgb(203, 213, 225)"
+ },
+ "pills_btn": "MISSING",
+ "pills_btn_all": [],
+ "btn_all": [
+  [
+   "stBaseButton-headerNoPadding",
+   "keyboard_double_ar",
+   "rgba(0, 0, 0, 0)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   null,
+   "",
+   "rgba(0, 0, 0, 0)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   null,
+   "🏛️\n\nChính trị Xã ",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   null,
+   "🏠\n\nĐời sống",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   null,
+   "🔬\n\nKhoa học",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   null,
+   "💼\n\nKinh doanh",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   null,
+   "⚖️\n\nPháp luật",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   null,
+   "🏥\n\nSức khỏe",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   null,
+   "🌏\n\nThế giới",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   null,
+   "⚽\n\nThể thao",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   null,
+   "🎭\n\nVăn hóa",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   null,
+   "💻\n\nVi tính",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   "stBaseButton-primary",
+   "science\n\nPhân loại",
+   "rgba(0, 0, 0, 0)",
+   "rgba(203, 213, 225, 0.4)"
+  ],
+  [
+   "stBaseButton-secondary",
+   "delete\n\nXóa",
+   "rgba(15, 23, 42, 0.03)",
+   "rgb(71, 85, 105)"
+  ]
+ ],
+ "expander_icon": "MISSING",
+ "expander_svg": "MISSING",
+ "expander_summary": "MISSING",
+ "sidebar_collapse": {
+  "color": "rgb(71, 85, 105)"
+ },
+ "sidebar_radio_label": {
+  "backgroundColor": "rgba(0, 0, 0, 0)",
+  "color": "rgb(203, 213, 225)"
+ },
+ "alert_info_classify": 0,
+ "listbox": {
+  "backgroundColor": "rgba(0, 0, 0, 0)",
+  "color": "rgb(203, 213, 225)"
+ },
+ "listbox_dd": {
+  "backgroundColor": "rgb(17, 22, 34)",
+  "color": "rgb(203, 213, 225)",
+  "borderTopColor": "rgb(30, 41, 59)"
+ },
+ "listbox_opts": [
+  [
+   "Tối cyan",
+   "false",
+   "rgba(0, 0, 0, 0)",
+   "rgb(203, 213, 225)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   "Tối xanh lục",
+   "false",
+   "rgba(0, 0, 0, 0)",
+   "rgb(203, 213, 225)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   "Tối cam",
+   "false",
+   "rgba(0, 0, 0, 0)",
+   "rgb(203, 213, 225)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   "Sáng",
+   "true",
+   "rgba(0, 0, 0, 0)",
+   "rgb(203, 213, 225)",
+   "rgb(203, 213, 225)"
+  ]
+ ],
+ "search_input": {
+  "backgroundColor": "rgba(0, 0, 0, 0)",
+  "color": "rgb(15, 23, 42)"
+ },
+ "search_input_wrap": "MISSING",
+ "search_ph": [
+  "Nhập cụm từ tìm kiếm, ví dụ: giá vàng tăng mạnh",
+  "rgb(71, 85, 105)",
+  "1"
+ ],
+ "alert_info": {
+  "bg": "rgba(14, 165, 233, 0.08)",
+  "bd": "rgba(14, 165, 233, 0.3)",
+  "containerColor": "rgb(7, 89, 133)",
+  "pColor": "rgb(51, 65, 85)",
+  "svg": null,
+  "icon": null,
+  "inner": "<div data-testid=\"stAlertContainer\" class=\"stAlertContainer st-emotion-cache-77fujj ep9twe70\" role=\"status\"><div data-testid=\"stAlertContentInfo\" class=\"st-emotion-cache-6tc1mg ep9twe71\"><div class=\"st-emotion-cache-myfgde ee8gipb0\"><div class=\"st-emotion-cache-hb42r5 e12uj6qz0\" data-testid=\"stMarkd"
+ },
+ "seg": [
+  [
+   "false",
+   "BM25",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   "false",
+   "Vector (Tran",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ],
+  [
+   "true",
+   "Hybrid (RRF)",
+   "rgba(34, 211, 238, 0.1)",
+   "rgb(34, 211, 238)"
+  ],
+  [
+   "false",
+   "giá vàng tăn",
+   "rgb(7, 9, 14)",
+   "rgb(203, 213, 225)"
+  ]
+ ],
+ "select_main": {
+  "backgroundColor": "rgb(17, 22, 34)",
+  "color": "rgb(51, 65, 85)"
+ },
+ "select_main_input": {
+  "backgroundColor": "rgba(0, 0, 0, 0)",
+  "color": "rgb(203, 213, 225)"
+ },
+ "alert_warn": {
+  "bg": "rgba(245, 158, 11, 0.1)",
+  "bd": "rgba(245, 158, 11, 0.3)",
+  "pColor": "rgb(51, 65, 85)",
+  "svg": null,
+  "icon": null,
+  "testids": [
+   "stAlertContainer",
+   "stAlertContentWarning",
+   "stMarkdownContainer"
+  ]
+ },
+ "focus": "MISSING"
+}

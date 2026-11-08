@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2802fd8c-f71d-43d9-b6fa-bfc6432fdadd",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/src/system/app/diagrams/trans2vec_models.json",
+  "output": "/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/src/system/app/diagrams/trans2vec_models.html",
+  "specification": {
+    "sha256": "450e2b984691aaf06d0ea795416dcbd29ac3b477ea93a2b1ce635d5d650679f9",
+    "bytes": 14555
+  },
+  "artifact": {
+    "sha256": "46166219ea66f78051707ec6e6c6c35b31a54956aa4622f14f30b17d9bdde8ea",
+    "bytes": 862146
+  }
+}

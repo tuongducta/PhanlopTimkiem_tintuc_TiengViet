@@ -1,14 +1,14 @@
 # [K30] Hierarchical graph-based text classification framework with contextual node embedding and BERT-based dynamic fusion
 
 > **Vai trò:** R3 – Đại diện **nhánh đồ thị (G)**; ví dụ phản biện về baseline và tính so sánh được · Chương 4, 8 · Liên quan ★★★
-> **Ghi chú file:** `30.pdf` và `31.pdf` có nội dung giống hệt nhau. Phiếu này áp dụng cho cả hai.
+> **Ghi chú file:** `30.pdf` và `31.pdf` cũ có nội dung giống hệt nhau (25/10: đổi tên thành `21_2023_HierGraph-TextClassification-BERT.pdf`, bản trùng ở `_trung_lap/31.pdf`). Phiếu này áp dụng cho cả hai.
 
 ## 1. Thông tin thư mục
 | | |
 |---|---|
 | **IEEE** | A. Onan, "Hierarchical graph-based text classification framework with contextual node embedding and BERT-based dynamic fusion," *J. King Saud Univ. – Comput. Inf. Sci.*, vol. 35, no. 7, Art. no. 101610, 2023, doi: 10.1016/j.jksuci.2023.101610. *(Số tập con cần xác minh.)* |
 | Đơn vị | İzmir Katip Çelebi Univ., Thổ Nhĩ Kỳ |
-| File | `sources/papers/Paper_KDD_Data/30.pdf` (= `31.pdf`) |
+| File | `sources/papers/21_2023_HierGraph-TextClassification-BERT.pdf` (bản trùng: `sources/papers/_trung_lap/31.pdf`) |
 
 ## 2. Bài toán và động lực
 - Các mô hình GNN cho văn bản (TextGCN, TextING, HyperGAT…) và các PLM mỗi bên chỉ nắm một phần: quan hệ cấu trúc hoặc ngữ cảnh.

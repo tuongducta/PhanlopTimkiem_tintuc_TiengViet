@@ -463,6 +463,21 @@ mark { background: rgb(var(--t2v-mark-rgb) / .25); color: var(--t2v-mark-fg); pa
 .t2v-sc3 b { display: block; font: 700 14px 'JetBrains Mono', monospace; color: var(--t2v-text-em); margin: 2px 0; }
 .t2v-sc3 small { font: 11px 'JetBrains Mono', monospace; color: var(--t2v-text-2); }
 .t2v-sc3 .on span, .t2v-sc3 .on b, .t2v-sc3 .on small { color: var(--t2v-a1-text); }
+.t2v-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 6px 0 16px; }
+.t2v-steps.c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.t2v-step { padding: 14px 16px; border-radius: 12px; background: rgb(var(--t2v-bg-rgb) / .7); border: 1px solid rgb(var(--t2v-ink-rgb) / .1); display: flex; flex-direction: column; }
+.t2v-step.on { background: rgb(var(--t2v-a2-deep-rgb) / .4); border-color: rgb(var(--t2v-a1-rgb) / .4); box-shadow: 0 0 12px rgb(var(--t2v-neon-rgb) / .1); }
+.t2v-step h4 { margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 600; color: var(--t2v-text-strong); }
+.t2v-step h4 span { font: 600 11px 'JetBrains Mono', monospace; color: var(--t2v-a1-text); margin-right: 6px; }
+.t2v-step ul { margin: 0 0 10px; padding-left: 16px; font-size: 12px; line-height: 1.55; color: var(--t2v-text-2); flex: 1; }
+.t2v-step li b { color: var(--t2v-text-em); font-weight: 600; }
+.t2v-step .lv { font: 600 10px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--t2v-text-2); }
+.t2v-step.on .lv { color: var(--t2v-a1-text); }
+.t2v-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.t2v-flow .ar { color: var(--t2v-text-2); font-size: 13px; }
+.t2v-flow .t2v-chip small { color: var(--t2v-text-2); font-size: 10px; margin-left: 6px; }
+@media (max-width: 1150px) { .t2v-steps, .t2v-steps.c5 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .t2v-steps, .t2v-steps.c5 { grid-template-columns: 1fr; } }
 .t2v-meta { border-top: 1px solid rgb(var(--t2v-ink-rgb) / .05); padding-top: 12px; font: 12px 'JetBrains Mono', monospace; color: var(--t2v-text-2); }
 .t2v-meta div { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
 .t2v-meta span:first-child { white-space: nowrap; }

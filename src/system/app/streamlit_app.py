@@ -17,6 +17,7 @@ APP = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP))
 sys.path.insert(0, str(APP.parent / "pipeline"))
 import theme  # noqa: E402
+from bamibert_client import BamiBERT  # noqa: E402
 from classify import Classifier  # noqa: E402
 from config import connect_mariadb  # noqa: E402
 from search import Searcher  # noqa: E402
@@ -106,6 +107,12 @@ def load():
     return s, Classifier(s)
 
 
+@st.cache_resource(show_spinner="Đang khởi động BamiBERT (tiến trình .venv-bert)…")
+def load_bami():
+    # Tách khỏi load(): BamiBERT lỗi hay thiếu thì các mô hình Trans2Vec vẫn chạy bình thường.
+    return BamiBERT()
+
+
 def q(sql, args=None):
     s, _ = load()
     with s.cursor() as c:  # tự kết nối lại nếu MariaDB đã đóng kết nối rỗi
@@ -172,7 +179,7 @@ def error_stats(run_id):
             "n_conf": len(dup), "dup_err": sum(w for w, _ in dup), "dup_lbl": sum(w and lbl for w, lbl in dup)}
 
 
-def error_card(name, kind, cm, pc, tf):
+def error_card(name, kind, cm, pc):
     """Thẻ "Phân tích lỗi" bốn ô theo ảnh mẫu; mọi con số tính từ lần chạy đang chọn, không viết cứng."""
     _, clf = load()
     clf_name = lambda c: clf.cat_name.get(c, c)
@@ -218,14 +225,8 @@ def error_card(name, kind, cm, pc, tf):
              + f'<p style="margin-top:12px">Chỉ tự gán khi xác suất ≥ 0,9: phủ <b>{pct(es["cover"])}</b> số bài với '
                f'accuracy <b>{vn(es["acc_hi"])}</b>; phần còn lại chuyển người duyệt.'
              + (" Với mốc gốc, “xác suất” là softmax điểm SVM." if kind == "trans2vec-orig" else "") + "</p></div>")
-    if tf is not None and kind != "tfidf":
-        worse = int((pc.f1 < tf.f1.reindex(pc.index)).sum())
-        tail = (f" Tuy vậy {e(name)} vẫn kém TF-IDF ở <b>{worse}/{len(pc)}</b> chuyên mục, "
-                "nên giới hạn của biểu diễn cũng góp phần, không chỉ dữ liệu.") if worse else ""
-    else:
-        tail = ""
     concl = (f'<div class="t2v-concl">Phần lớn lỗi gắn với đặc điểm dữ liệu: <b>{pct(share)}</b> nằm ở 5 cặp chuyên mục '
-             f'giao thoa và ít nhất <b>{pct(es["dup_lbl"] / max(es["n_err"], 1))}</b> do nhiễu nhãn.{tail}</div>')
+             f'giao thoa và ít nhất <b>{pct(es["dup_lbl"] / max(es["n_err"], 1))}</b> do nhiễu nhãn.</div>')
     st.html(f'<div class="t2v-card" style="margin-bottom:20px">'
             + card_head("Phân tích lỗi: giới hạn của mô hình nằm ở đâu?",
                         f"{e(name)} · {num(es['n_err'])} lỗi trên {num(es['n'])} bài test; tính từ <b>prediction</b>, "
@@ -274,12 +275,16 @@ def _load_example():
 
 def page_classify():
     _, clf = load()
-    n = len(clf.models)
+    bami = load_bami()
+    n = len(clf.models) + bami.ok
     _, _, n_test = corpus()
-    topbar("Phân loại bài báo", f"So sánh {n} mô hình trên cùng một bài: mốc Trans2Vec gốc, 4 biến thể và mô hình cải tiến.")
+    topbar("Phân loại bài báo", f"So sánh {n} mô hình trên cùng một bài: mốc Trans2Vec gốc, 4 biến thể, mô hình cải tiến"
+                                + (" và BamiBERT để đối chiếu." if bami.ok else "."))
     banner("Ghi chú", f"Dự đoán chạy bằng các mô hình thật nạp từ <b>src/system/models/</b>; Macro-F1 đo trên "
                       f"<b>{num(n_test)}</b> bài test VNTC-10 (bảng <b>eval_result</b>). Mốc học transductive trên cả "
-                      "văn bản test như mã tác giả, nên Macro-F1 của mốc là con số có lợi cho mốc.")
+                      "văn bản test như mã tác giả, nên Macro-F1 của mốc là con số có lợi cho mốc."
+                      + (" BamiBERT chạy trong tiến trình riêng (<b>.venv-bert</b>, CPU); Macro-F1 của nó lấy từ "
+                         "<b>bamibert.json</b>, ngoài CSDL, 1 seed." if bami.ok else ""))
     ex = samples()
     emoji = dict(zip(ex["name"], (CAT_STYLE.get(c, ("",))[0] for c in ex["code"])))
     cur = st.session_state.get("text", "")
@@ -302,7 +307,12 @@ def page_classify():
     # Bấm chọn mô hình làm Streamlit chạy lại script và nút "Phân loại ngay" trở về False, nên phải giữ kết quả
     # trong session; nhờ vậy đổi mô hình không dự đoán lại và không ghi thêm dòng classify_log.
     if go:
-        st.session_state.clf_result = {"text": text, "r": clf.predict(text, log=True)}
+        r = clf.predict(text, log=True)
+        bm = bami.predict(text, clf.cat_name)  # classify_log vẫn chỉ ghi dự đoán của JOI như trước
+        if bm:
+            r["models"].append(bm)
+            r["ms"] += bm["ms"]
+        st.session_state.clf_result = {"text": text, "r": r}
         st.session_state.clf_sel = None
     res = st.session_state.get("clf_result")
     if not res or res["text"] != text:  # đã sửa nội dung: kết quả cũ không còn ứng với bài đang nhập
@@ -321,7 +331,7 @@ def page_classify():
     votes = pd.Series([m["proba"][0][1] for m in ok]).value_counts()
     st.html(f'<div class="t2v-res"><div style="display:flex;gap:10px;align-items:center"><h3><span class="dot i"></span>'
             f'Kết quả phân loại và dự đoán chủ đề</h3><span class="t2v-done"><span class="dot sm g"></span>'
-            f'Hoàn tất ({r["ms"]:.0f} ms)</span></div><span class="t2v-mono"><b>{votes.iloc[0]}/{n}</b> mô hình chọn '
+            f'Hoàn tất ({r["ms"]:.0f} ms)</span></div><span class="t2v-mono"><b>{votes.iloc[0]}/{len(models)}</b> mô hình chọn '
             f'“{e(votes.index[0])}”</span></div>')
 
     code, name, p = main["proba"][0]
@@ -362,19 +372,23 @@ def page_classify():
         col1, col2, col3 = st.columns(3, gap="medium")
         col1.html(card1)
         with col2.container(key="card_models"):
-            st.html(f'<div class="t2v-ch nb"><span class="t2v-k"><span class="dot sm i"></span>So sánh {n} mô hình</span>'
+            st.html(f'<div class="t2v-ch nb"><span class="t2v-k"><span class="dot sm i"></span>So sánh {len(models)} mô hình</span>'
                     '<span class="t2v-tag i">Bấm để xem chi tiết</span></div>')
             for m in models:
                 with st.container(key=f"mrow_{m['kind']}"):
                     st.html(model_row(m))
                     st.button(f"{'Đang xem' if m is sel else 'Xem'} {m['name']}", key=f"pick_{m['kind']}",
                               disabled=not m["proba"], on_click=st.session_state.update, kwargs={"clf_sel": m["kind"]})
-            st.html('<div class="t2v-cfoot"><span>* Điểm của mốc là softmax điểm quyết định SVM, không phải xác suất.</span></div>')
+            st.html('<div class="t2v-cfoot"><span>* Điểm của mốc là softmax điểm quyết định SVM, không phải xác suất.</span>'
+                    + ("<span>BamiBERT: Macro-F1 từ bamibert.json (ngoài CSDL), 1 seed.</span>"
+                       if any(m.get("external") for m in models) else "") + "</div>")
         col3.html(card3)
 
     # TRANS-IT chỉ dùng item, TRANS-FI chỉ dùng FI; các mô hình còn lại dùng cả hai.
-    uses_fi, uses_items = sel["kind"] != "trans-it", sel["kind"] != "trans-fi"
-    marked = {w for f in r["fi"] for w in f} if uses_fi else set(r["items"][:20])
+    # BamiBERT đọc văn bản thô, không dùng item hay FI, nên không tô từ nào.
+    is_bami = sel["kind"] == "bamibert"
+    uses_fi, uses_items = sel["kind"] not in ("trans-it", "bamibert"), sel["kind"] not in ("trans-fi", "bamibert")
+    marked = set() if is_bami else {w for f in r["fi"] for w in f} if uses_fi else set(r["items"][:20])
     what = "Từ thuộc FI khớp" if uses_fi else "Item top tf·idf"
     fi = (chips([" + ".join(f) for f in r["fi"][:16]], cls="fi") if r["fi"] else
           '<div class="t2v-mono">Không có FI nào đủ các từ; dự đoán dựa trên item đơn.</div>')
@@ -388,7 +402,11 @@ def page_classify():
         side += f'<div class="t2v-sep"></div><div class="t2v-cap">Item của bài (top tf·idf)</div>{chips(r["items"][:20])}'
     why = f"Vì sao {sel['name']} chọn “{sel['proba'][0][1]}”?"
     st.html(f'<div class="t2v-card" style="margin-top:20px">'
-            + card_head(why, f"{e(sel['note'])}. {what} được tô sáng trong bài. Đây là đầu vào của mô hình; "
+            + card_head(why, (f"{e(sel['note'])}. Mô hình đọc thẳng văn bản (tối đa 512 token"
+                              + (", bài này dài hơn nên phần sau bị cắt" if sel.get("truncated") else "")
+                              + "), không dùng item hay FI nên không có từ nào được tô sáng; "
+                              "ứng dụng chưa đo mức đóng góp của từng từ.") if is_bami else
+                             f"{e(sel['note'])}. {what} được tô sáng trong bài. Đây là đầu vào của mô hình; "
                              "ứng dụng chưa đo mức đóng góp của từng từ.")
             + f'<div class="t2v-split"><div><div class="t2v-text">{highlight(text, marked)}</div></div>'
               f'<div>{side}</div></div></div>')
@@ -536,11 +554,93 @@ def eval_table(t, cols, hl_row):
     return simple_table(["Biểu diễn"] + [lb for _, lb in cols], rows, row_cls=lambda i: "hl" if names[i] == hl_row else "")
 
 
+BAMIBERT_JSON = APP.parents[1] / "experiments/results/bamibert.json"
+
+
+def bamibert_card(t, names, hl_row):
+    """Thẻ đối chiếu E10. BamiBERT chạy riêng bằng .venv-bert (cần torch, GPU) nên số đọc từ JSON
+    kết quả, không có trong eval_result; các dòng Trans2Vec vẫn lấy từ bảng t (MariaDB)."""
+    if not BAMIBERT_JSON.exists():
+        return
+    r = json.loads(BAMIBERT_JSON.read_text())
+    fz, ft, ex = r.get("frozen_512"), r.get("finetune_seed1_512"), r.get("extract_512")
+    if not (fz and ex):
+        return
+    ndcg = fz["retrieval"]["ndcg@10"]
+    rows = []
+    if ft:
+        rows.append(("BamiBERT fine-tune *", ft["acc"], ft["macro_f1"], None, "Huấn luyện tiếp trên nhãn, GPU"))
+    rows += [("BamiBERT + LR C=10", fz["lr_c10"]["acc"], fz["lr_c10"]["macro_f1"], ndcg, "Vector cố định 768 chiều, GPU"),
+             ("BamiBERT + LR C=1", fz["lr"]["acc"], fz["lr"]["macro_f1"], ndcg, "Vector cố định 768 chiều, GPU")]
+    for kind, how in [("trans2vec-cat", "384 chiều, chỉ CPU"), ("trans2vec-joi", "128 chiều, chỉ CPU")]:
+        n = names.get(kind)
+        if n in t.index:
+            rows.append((n, t.loc[n, "acc"], t.loc[n, "macro_f1"], t.loc[n, "ndcg@10"], how))
+    best = {i: max(x[i] for x in rows if pd.notna(x[i])) for i in (1, 2, 3) if any(x[i] is not None for x in rows)}
+    cell = lambda v, i: (vn(v), "best" if v == best.get(i) else "") if v is not None and pd.notna(v) else "—"
+    body = [[e(n), cell(a, 1), cell(f, 2), cell(d, 3), e(how)] for n, a, f, d, how in rows]
+    foot = [f"Trích vector {num(ex['docs'])} bài: {ex['encode_s'] / 60:.0f} phút ({e(ex['device'].upper())})",
+            f"{pct(ex['truncated_ratio'])} bài bị cắt ở {ex['max_len']} token"]
+    if ft:
+        foot.append(f"* Dừng ở epoch {ft['best_epoch']}/{ft.get('planned_epochs', 3)} do máy thiếu bộ nhớ, 1 seed; "
+                    f"có giám sát nên không đo tìm kiếm")
+    st.html(f'<div class="t2v-card" style="margin-bottom:20px">'
+            + card_head("Đối chiếu BamiBERT (E10)", "Cùng tập train/test và 1.000 truy vấn. Dòng BamiBERT đọc từ "
+                        "<b>experiments/results/bamibert.json</b> (ngoài CSDL, chạy riêng bằng <b>.venv-bert</b>).",
+                        tag="Ngoài CSDL", dot="i")
+            + simple_table(["Mô hình", "Accuracy", "Macro-F1", "nDCG@10", "Cách chạy"], body,
+                           row_cls=lambda i: "hl" if rows[i][0] == hl_row else "")
+            + '<div class="t2v-cfoot">' + "".join(f"<span>{s}</span>" for s in foot) + "</div></div>")
+
+
+E11_JSON = APP.parents[1] / "experiments/results/e11_fusion.json"
+
+
+def e11_card(t, names):
+    """Thẻ E11: chọn C cho BamiBERT và kết hợp với TF-IDF. Thử nghiệm chạy riêng (run_e11_fusion.py), chỉ đọc
+    vector của E10, nên số đọc từ JSON; dòng CAT lấy từ bảng t (MariaDB) như thẻ E10."""
+    if not E11_JSON.exists():
+        return
+    r = json.loads(E11_JSON.read_text())
+    late, early, s1, bs = r.get("late"), r.get("early"), r.get("step1"), r.get("bootstrap")
+    if not (late and early and s1 and bs):
+        return
+    ch = late["chosen"]
+    gop = "trung bình hình học" if ch["kind"] == "geo" else "trung bình cộng"
+    rows = [("Kết hợp muộn: TF-IDF + BamiBERT *", late["test"], f"{gop}, trọng số TF-IDF {vn(ch['w_tfidf'], 2)}"),
+            ("TF-IDF + LR", late["test_tfidf_alone"], f"C={late['c_tfidf']:g}"),
+            ("Kết hợp sớm: nối vector", early["test"], f"α={early['alpha']:g}, C={early['C']:g}"),
+            ("BamiBERT + SVM", s1["svm"]["test"], f"C={s1['svm']['best']['C']:g}"),
+            ("BamiBERT + LR", s1["lr"]["test"], f"C={s1['lr']['best']['C']:g}")]
+    n = names.get("trans2vec-cat")
+    if n in t.index:
+        rows.append((n, {"acc": t.loc[n, "acc"], "macro_f1": t.loc[n, "macro_f1"]}, "mô hình cải tiến, MariaDB"))
+    best = {k: max(x[1][k] for x in rows) for k in ("acc", "macro_f1")}
+    cell = lambda v, k: (vn(v), "best" if v == best[k] else "")
+    body = [[e(nm), cell(m["acc"], "acc"), cell(m["macro_f1"], "macro_f1"), e(how)] for nm, m, how in rows]
+    vs = bs["vs_tfidf_c1"]
+    sign = lambda x: ("+" if x >= 0 else "") + vn(x, 4)
+    foot = [f"* So với TF-IDF: {sign(vs['diff'])} Macro-F1, khoảng tin cậy 95% [{sign(vs['ci95'][0])}; {sign(vs['ci95'][1])}] "
+            f"(bootstrap 1.000 lần)",
+            "Mọi lựa chọn bằng 3-fold CV trên train; chỉ đọc vector BamiBERT của E10, không huấn luyện lại mô hình cũ"]
+    st.html(f'<div class="t2v-card" style="margin-bottom:20px">'
+            + card_head("Cải tiến E11: kết hợp BamiBERT với TF-IDF", "Thử nghiệm tăng Macro-F1, đọc từ "
+                        "<b>experiments/results/e11_fusion.json</b> (ngoài CSDL, chạy bằng <b>run_e11_fusion.py</b>).",
+                        tag="Thử nghiệm", dot="i")
+            + simple_table(["Cấu hình", "Accuracy", "Macro-F1", "Chọn trên train"], body,
+                           row_cls=lambda i: "hl" if i == 0 else "")
+            + '<div class="t2v-concl">Kết hợp muộn chạy riêng TF-IDF + LR và BamiBERT + LR, mỗi bên cho 10 xác suất, rồi gộp '
+              f'bằng {gop} với trọng số {vn(ch["w_tfidf"], 2)} cho TF-IDF. Hai nguồn bổ sung cho nhau: TF-IDF giữ tần suất từ, '
+              'BamiBERT giữ ngữ cảnh. Trọng số chọn trên xác suất ngoài fold của train, tập test chỉ chấm một lần.</div>'
+            + '<div class="t2v-cfoot">' + "".join(f"<span>{x}</span>" for x in foot) + "</div></div>")
+
+
 def page_data():
     _, clf = load()
     total, n_train, n_test = corpus()
     topbar("Dữ liệu và đánh giá", "Số liệu thực nghiệm đọc trực tiếp từ MariaDB: model_run, eval_result và các view.")
-    banner("Ghi chú", "Mọi số trên trang này lấy từ bảng <b>eval_result</b> và các view của MariaDB. Với tìm kiếm, "
+    banner("Ghi chú", "Mọi số trên trang này lấy từ bảng <b>eval_result</b> và các view của MariaDB, trừ các dòng "
+                      "BamiBERT trong thẻ “Đối chiếu BamiBERT” và thẻ E11 (đọc từ JSON kết quả). Với tìm kiếm, "
                       "“liên quan” = cùng chuyên mục (proxy), chưa phải nhãn liên quan do người đánh giá.")
     fim = q("SELECT JSON_VALUE(params,'$.delta') delta, JSON_VALUE(metrics,'$.n_fi') n_fi FROM model_run WHERE kind='fim' ORDER BY id DESC LIMIT 1")
     dup = q("SELECT COUNT(*) - COUNT(DISTINCT body_md5) n FROM article")["n"][0]
@@ -555,7 +655,8 @@ def page_data():
                 f'<div class="sb">{e(c)}</div></div>'
                 for a, b, c, vc in kpis) + "</div></div>")
 
-    names = {"tfidf": "TF-IDF toàn văn", **{k: n for k, n, _ in Classifier.KINDS}}
+    # Chỉ so các biểu diễn Trans2Vec; TF-IDF toàn văn vẫn có trong eval_result nhưng không hiển thị.
+    names = {k: n for k, n, _ in Classifier.KINDS}
     ev = q("""SELECT e.kind, ev.metric, ev.value FROM eval_result ev JOIN model_run l ON l.id = ev.run_id
               JOIN model_run e ON e.id = l.parent_id WHERE l.id IN (""" + LATEST_CLF + """) AND ev.metric IN ('acc','macro_f1')
               UNION ALL
@@ -579,6 +680,8 @@ def page_data():
             f'<div class="t2v-card">{card_head("Tìm kiếm · 1.000 truy vấn là bài báo", "Cosine vét cạn trên vector của từng biểu diễn.", tag="Ranking", dot="i")}'
             f'{eval_table(t[["p@10", "map@100", "ndcg@10"]].dropna(how="all"), [("p@10", "P@10"), ("map@100", "MAP@100"), ("ndcg@10", "nDCG@10")], joi)}'
             f'<div class="t2v-cfoot"><span>“Liên quan” = cùng chuyên mục (proxy).</span></div></div></div>')
+    bamibert_card(t, names, best)
+    e11_card(t, names)
 
     a, b = st.columns(2, gap="medium")
     with a.container(key="card_cm"):
@@ -617,7 +720,7 @@ def page_data():
                        if off is not None else "<span>Không có lỗi</span>") + "</div>")
 
     if kind in pcs:
-        error_card(names[kind], kind, cm, pcs[kind], pcs.get("tfidf"))
+        error_card(names[kind], kind, cm, pcs[kind])
 
     cs = q("SELECT code, name, split, n_article, avg_words FROM v_corpus_stats ORDER BY code")
     cs = cs.pivot_table(index=["code", "name"], columns="split", values=["n_article", "avg_words"], sort=False)
@@ -779,11 +882,171 @@ def classify_news(s, clf, r):
             c.execute("UPDATE feed_item SET pred_category = %s WHERE id = %s", (p[0][0], r.id))
 
 
+# ===================================================================== Kiến trúc hệ thống
+# Sơ đồ dựng sẵn bằng archify (nguồn: file .json cùng tên trong diagrams/); trang chỉ nhúng HTML nên không cần CSDL.
+# (tab, file HTML, chiều cao iframe): chiều cao đủ cho sơ đồ và các thẻ ghi chú ở khung 1500px, tránh cuộn hai tầng.
+DIAGRAMS = [("Hệ thống", APP / "diagrams/kien_truc.html", 2100),
+            ("Mô hình Trans2Vec", APP / "diagrams/trans2vec_models.html", 2240)]
+
+
+def archify_frame(path, height):
+    if not path.exists():
+        st.warning(f"Chưa có file diagrams/{path.name}.")
+        return
+    # Viewer của archify chọn chủ đề theo localStorage "archify-theme" (cùng origin với app) rồi mới tới cài đặt
+    # hệ thống; ghi khóa này trước khi viewer chạy để sơ đồ theo bảng màu đang chọn thay vì luôn nền sáng.
+    pal = theme.PALETTES.get(st.session_state.get("t2v_palette", theme.DEFAULT), theme.PALETTES[theme.DEFAULT])
+    mode = "light" if pal.get("light") else "dark"
+    doc = path.read_text(encoding="utf-8").replace(
+        "<head>", f"<head><script>try{{localStorage.setItem('archify-theme','{mode}')}}catch(e){{}}</script>", 1)
+    # Nhúng như iframe: sơ đồ có JavaScript riêng (thu phóng, chủ đề, xuất ảnh) mà st.html sẽ lọc bỏ.
+    st.iframe(doc, height=height)
+
+
+def steps_html(items, cols=4):
+    """Dãy ô bước: [(tiêu đề, [dòng HTML], nhãn cuối, tô sáng?)]."""
+    return f'<div class="t2v-steps{" c5" if cols == 5 else ""}">' + "".join(
+        f'<div class="t2v-step{" on" if on else ""}"><h4><span>{i}.</span>{e(title)}</h4>'
+        f'<ul>{"".join(f"<li>{x}</li>" for x in lines)}</ul><div class="lv">{e(lv)}</div></div>'
+        for i, (title, lines, lv, on) in enumerate(items, 1)) + "</div>"
+
+
+def flow_html(items):
+    """Chuỗi chip nối bằng mũi tên: [(nhãn, chú thích)]."""
+    return '<div class="t2v-flow">' + '<span class="ar">→</span>'.join(
+        f'<span class="t2v-chip{" hi" if i == len(items) - 1 else ""}">{e(a)}<small>{e(b)}</small></span>'
+        for i, (a, b) in enumerate(items)) + "</div>"
+
+
+def sci(x):
+    """2e-05 → 2·10⁻⁵ (cách viết trong slide)."""
+    m, p = f"{x:.0e}".split("e")
+    return f"{m}·10" + str(int(p)).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
+
+
+def mini_html(items):
+    return (f'<div class="t2v-mini" style="grid-template-columns:repeat({len(items)},1fr)">' + "".join(
+        f'<div><span>{e(lb)}</span><b class="cy">{e(vl)}</b><small>{e(sb)}</small></div>' for lb, vl, sb in items)
+        + "</div>")
+
+
+def bami_explain():
+    """Giải thích hai cách dùng BamiBERT của E10, theo src/experiments/run_bamibert.py (extract, evaluate,
+    finetune). Số đo đọc từ bamibert.json; thiết lập cố định trong mã (AdamW, weight decay, cắt gradient) ghi chữ."""
+    if not BAMIBERT_JSON.exists():
+        st.warning("Chưa có experiments/results/bamibert.json.")
+        return
+    r = json.loads(BAMIBERT_JSON.read_text())
+    fz, ft, ex = r.get("frozen_512"), r.get("finetune_seed1_512"), r.get("extract_512")
+    if not (fz and ex):
+        st.warning("bamibert.json chưa có kết quả trích vector.")
+        return
+    lr, ret = fz["lr"], fz["retrieval"]
+    try:  # số bài train lấy từ CSDL; CSDL tắt thì bỏ các con số phụ thuộc, phần giải thích vẫn hiện
+        _, n_train, n_test = corpus()
+    except Exception:
+        n_train = n_test = None
+    lr_params = 10 * 768 + 10
+    bpe = "BPE: từ điển 20.481 mảnh, không cần pyvi tách từ"
+    st.html(
+        '<div class="t2v-card" style="margin-bottom:20px">'
+        + card_head("Cách A — BamiBERT + LR", "Giữ nguyên encoder BamiBERT, chỉ Logistic Regression học từ nhãn VNTC. "
+                    "Mã: <b>run_bamibert.py</b> lệnh <code>extract</code> và <code>evaluate</code>.", tag="Vector cố định", dot="i")
+        + steps_html([
+            ("Chuẩn hóa, tách token", ["UTF-16 → <b>NFC</b>: mỗi chữ có dấu chỉ một cách mã hóa", bpe,
+                                       f"Thêm &lt;s&gt;, &lt;/s&gt;; cắt ở <b>{ex['max_len']}</b> token "
+                                       f"({pct(ex['truncated_ratio'])} số bài bị cắt)"], "Không học", False),
+            ("Encoder 12 lớp", ["Embedding + vị trí cho mỗi token", "Self-attention: mỗi token nhìn mọi token khác",
+                                "Ra vector <b>768</b> chiều theo ngữ cảnh", "Giữ nguyên trọng số, không tính gradient"],
+             "Không học", False),
+            ("Trung bình + L2", ["Trung bình các token thật, bỏ phần đệm (<code>attention_mask</code>)",
+                                 "Không dùng riêng &lt;s&gt;: chưa được dạy tóm tắt bài",
+                                 "Chia cho độ dài: vector dài 1, tích vô hướng = cosine"], "Không học", False),
+            ("Logistic Regression C=1", [f"Học trên <b>{num(n_train)}</b> vector train" if n_train else "Học trên vector train",
+                                         f"10 × 768 trọng số + 10 hệ số chặn = <b>{num(lr_params)}</b> tham số",
+                                         "Softmax → 10 xác suất, chọn lớn nhất"], "Học từ nhãn VNTC", True),
+        ])
+        + flow_html([("Văn bản thô", "chuỗi chữ"), (f"≤ {ex['max_len']} token", "dãy số id"),
+                     (f"{ex['max_len']} × 768", "mỗi token một vector"), ("768", "một vector cho cả bài"),
+                     ("10 xác suất", "mỗi chuyên mục một")])
+        + mini_html([("Macro-F1 phân loại", vn(lr["macro_f1"]), f"Accuracy {vn(lr['acc'])}"),
+                     ("nDCG@10 tìm kiếm", vn(ret["ndcg@10"]), f"cosine, {num(ret['queries'])} truy vấn"),
+                     ("Tham số được học", num(lr_params), "chỉ phần LR"),
+                     ("Huấn luyện LR", f"{vn(lr['fit_s'], 1)} giây",
+                      f"trích vector {num(ex['docs'])} bài: {ex['encode_s'] / 60:.0f} phút {e(ex['device'].upper())}")])
+        + '<div class="t2v-concl">Chỉ bước 4 học từ nhãn VNTC, nên rẻ và nhanh, và cùng vector dùng được cho cả tìm kiếm. '
+          'Khuôn này giống cách dùng vector Trans2Vec-CAT, chỉ khác nguồn vector.</div></div>')
+    if not ft:
+        return
+    h = ft["history"]
+    best = next(x for x in h if x["epoch"] == ft["best_epoch"])
+    train_h = vn(best["elapsed_s"] / 3600, 1)
+    n_val = -(-n_train // 10) if n_train else None  # train_test_split(test_size=0.1) làm tròn lên
+    n_fit = n_train - n_val if n_train else None
+    steps = -(-n_fit // ft["train_batch"]) if n_fit else None
+    epochs = [[f"{x['epoch']}", f"{x['elapsed_s'] / 60:.0f} phút", (vn(x["val_macro_f1"]), "best" if x is best else "")]
+              for x in h]
+    if not ft.get("completed", True):
+        epochs.append([f"{ft['stopped_in_epoch']}", "dừng giữa epoch do máy thiếu bộ nhớ", "—"])
+    setup = [("Dữ liệu", f"{num(n_fit)} bài học + {num(n_val)} bài kiểm định (10% train, chia phân tầng)" if n_train
+              else "90% train để học, 10% làm tập kiểm định (chia phân tầng)"),
+             ("Mỗi lô", f"{ft['train_batch']} bài, tối đa {ft['max_len']} token"
+              + (f"; {num(steps)} bước mỗi epoch" if steps else "")),
+             ("Tối ưu", f"AdamW, lr {sci(ft['lr'])} giảm tuyến tính về 0, weight decay 0,01"),
+             ("Ổn định", f"cắt gradient ở 1,0; seed {ft['seed']}; GPU {e(ft['device'].upper())}"),
+             ("Chọn epoch", "theo Macro-F1 trên tập kiểm định; tập test không tham gia")]
+    st.html(
+        '<div class="t2v-card" style="margin-bottom:20px">'
+        + card_head("Cách B — Fine-tune", "Cả encoder lẫn một đầu phân loại mới cùng học từ nhãn VNTC. "
+                    "Mã: <b>run_bamibert.py</b> lệnh <code>finetune</code>.", tag="Huấn luyện tiếp", dot="i")
+        + steps_html([
+            ("Chuẩn hóa, tách token", ["Giống cách A: NFC, BPE", f"Cắt ở {ft['max_len']} token"], "Không học", False),
+            ("Encoder 12 lớp", ["Cùng kiến trúc như cách A", "<b>≈ 103 triệu</b> tham số đều được sửa"], "Học tiếp", True),
+            ("Vector của <s>",
+             ["768 chiều, lấy ở token đầu bài", "Được dạy tóm tắt cả bài nên không cần lấy trung bình"], "Đầu ra encoder", False),
+            ("Đầu phân loại mới", ["Dropout 0,1 → Dense 768→768, tanh", "Dropout 0,1 → Dense 768→10",
+                                   "Khởi tạo ngẫu nhiên"], "Học từ đầu", True),
+            ("Softmax + cross-entropy", ["So 10 xác suất với nhãn đúng → loss",
+                                         "Lan truyền ngược sửa cả đầu phân loại và encoder"], "Tính loss", False),
+        ], cols=5)
+        + '<div class="t2v-split" style="grid-template-columns:1fr 1fr">'
+        + '<div><div class="t2v-k">Cách huấn luyện</div><div class="t2v-meta" style="border:0">' + "".join(
+            f"<div><span>{e(a)}</span><span>{b}</span></div>" for a, b in setup) + "</div></div>"
+        + '<div><div class="t2v-k">Tiến trình</div>'
+        + simple_table(["Epoch", "Thời gian cộng dồn", "Macro-F1 kiểm định"], epochs,
+                       row_cls=lambda i: "hl" if i < len(h) and h[i] is best else "") + "</div></div>"
+        + '<div style="margin-top:16px">'
+        + mini_html([("Macro-F1 test", vn(ft["macro_f1"]), f"Accuracy {vn(ft['acc'])}"),
+                     ("Precision / Recall", f"{vn(ft['precision'])} / {vn(ft['recall'])}", "macro, 10 chuyên mục"),
+                     ("Huấn luyện", f"{train_h} giờ", f"tới hết epoch {best['epoch']}"),
+                     ("Suy luận test", f"{ft['test_infer_s'] / 60:.0f} phút", f"{num(n_test)} bài" if n_test else "cả tập test")]) + "</div>"
+        + f'<div class="t2v-concl">Fine-tune hơn cách A <b>{vn(ft["macro_f1"] - lr["macro_f1"])}</b> Macro-F1 '
+          f'({vn(ft["macro_f1"])} so với {vn(lr["macro_f1"])}), nhưng tốn khoảng {train_h} giờ GPU so với '
+          f'{ex["encode_s"] / 60:.0f} phút trích vector và {vn(lr["fit_s"], 1)} giây LR. Chỉ 1 seed và dừng ở epoch '
+          f'{ft["best_epoch"]}, nên con số có thể chưa phải mức tốt nhất của fine-tune.</div></div>')
+
+
+def page_arch():
+    st.html('<div class="t2v-head"><div class="t2v-h1"><span class="dot"></span>Kiến trúc hệ thống</div>'
+            '<div class="t2v-sub">Thành phần, luồng dữ liệu và các mô hình Trans2Vec của hệ thống, kèm BamiBERT để đối chiếu.</div></div>')
+    banner("Ghi chú", "Sơ đồ dựng bằng <b>archify</b> từ <b>kien_truc.json</b> và <b>trans2vec_models.json</b> trong "
+                      "<b>src/system/app/diagrams/</b>. Sửa file JSON rồi chạy lại <code>archify finalize</code> để cập "
+                      "nhật. Phần điều khiển của sơ đồ hiển thị tiếng Anh vì archify chưa có bản tiếng Việt. Tab "
+                      "<b>BamiBERT: cách A và B</b> đọc số từ <b>experiments/results/bamibert.json</b>.")
+    tabs = st.tabs([t for t, _, _ in DIAGRAMS] + ["BamiBERT: cách A và B"])
+    for tab, (_, path, height) in zip(tabs, DIAGRAMS):
+        with tab:
+            archify_frame(path, height)
+    with tabs[-1]:
+        bami_explain()
+
+
 # ===================================================================== khung
 PAGES = {"Phân loại bài báo": (page_classify, ":material/description:"),
          "Tìm kiếm nâng cao": (page_search, ":material/search:"),
          "Dữ liệu và đánh giá": (page_data, ":material/bar_chart:"),
-         "Tin mới nhất": (page_news, ":material/rss_feed:")}
+         "Tin mới nhất": (page_news, ":material/rss_feed:"),
+         "Kiến trúc hệ thống": (page_arch, ":material/account_tree:")}
 with st.sidebar:
     st.html('<div class="t2v-brand"><div class="t2v-logo">T2V</div><div><b>Trans2Vec News</b>'
             '<span>Phân loại và tìm kiếm tin tức</span></div></div><div class="t2v-sec">Chức năng chính</div>')

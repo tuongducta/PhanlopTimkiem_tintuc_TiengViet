@@ -2,7 +2,7 @@
 
 Chương này chuyển các kết luận của khảo sát thành một kiến trúc cụ thể và một thiết kế thực nghiệm kiểm chứng được. Mỗi quyết định thiết kế được gắn với hạn chế (H1–H8, Bảng 5.4) hoặc bằng chứng mà nó dựa vào.
 
-**Vì sao không chọn mô hình tiền huấn luyện làm lõi.** Minaee và cộng sự đưa ra công thức năm bước để chọn mô hình phân loại văn bản: chọn mô hình tiền huấn luyện, thích nghi miền, thiết kế lớp đầu ra, tinh chỉnh, rồi nén mô hình vì mô hình tiền huấn luyện tốn kém khi phục vụ [@minaee2021]. Với tiếng Việt, bước 1 và 4 dẫn tới PhoBERT tinh chỉnh, một trần trên cần GPU. Bước 5 cho thấy chi phí phục vụ là vấn đề thật ngay cả với các nhóm có nhiều tài nguyên. Hệ thống đề xuất vì vậy đi theo hướng khác: một biểu diễn rẻ, chạy trên CPU, diễn giải được, dùng chung cho cả hai tác vụ. PhoBERT và embedding đóng băng (nhánh F2) được giữ làm trần trên trong thiết kế thực nghiệm.
+**Vì sao không chọn mô hình tiền huấn luyện làm lõi.** Minaee và cộng sự đưa ra công thức năm bước để chọn mô hình phân loại văn bản: chọn mô hình tiền huấn luyện, thích nghi miền, thiết kế lớp đầu ra, tinh chỉnh, rồi nén mô hình vì mô hình tiền huấn luyện tốn kém khi phục vụ [@minaee2021]. Với tiếng Việt, bước 1 và 4 dẫn tới PhoBERT tinh chỉnh, một trần trên cần GPU. Bước 5 cho thấy chi phí phục vụ là vấn đề thật ngay cả với các nhóm có nhiều tài nguyên. Hệ thống đề xuất vì vậy đi theo hướng khác: một biểu diễn rẻ, chạy trên CPU, diễn giải được, dùng chung cho cả hai tác vụ. PhoBERT và embedding đóng băng (nhánh F2) được giữ làm trần trên trong thiết kế thực nghiệm. Thực nghiệm E10 đo một trần trên như vậy bằng BamiBERT (Mục 9.5).
 
 ### 9.1 Kiến trúc tổng thể
 
@@ -276,6 +276,47 @@ Hai thực nghiệm bổ sung kiểm chứng gợi ý của tài liệu khai ph�
 - **Tiêu chí chọn FI không quan trọng.** Ở cùng 10.374 FI, chọn theo độ hỗ trợ (CICFI toàn cục, tương đương nâng δ lên 0,249%), theo độ ổn định trong chuyên mục, hay chọn ngẫu nhiên đều cho kết quả ngang nhau trong vùng nhiễu. **CICFI [@zhang2025] không đem lại gì hơn chọn ngẫu nhiên.** Tín hiệu đến từ việc *có thêm* token đồng xuất hiện, không đến từ việc chọn *đúng* FI.
 - **Khuyến nghị cho hệ thống:** giữ mọi FI, chọn δ theo ngân sách tính toán, không cần bước lọc FI đóng hay lọc theo khoảng tin cậy.
 
+#### Đối chiếu với BamiBERT (E10)
+
+Các bảng trên chưa có mô hình ngôn ngữ tiền huấn luyện (hạn chế H3, Mục 5.6). Thực nghiệm E10 đặt Trans2Vec cạnh BamiBERT [@bamibert2026], một encoder tiếng Việt công bố tháng 7/2026 dưới dạng bản preprint. BamiBERT giữ kiến trúc RoBERTa cỡ base: 12 tầng Transformer, vector 768 chiều, khoảng 103 triệu tham số. Mô hình được tiền huấn luyện trên 129 GB văn bản, gấp khoảng 6 lần PhoBERT [@phobert2020]. Khác với PhoBERT, nó dùng bộ tách token BPE mức byte, nên đọc thẳng văn bản thô mà không cần tách từ. Giao thức giữ nguyên như các bảng trên: cùng tập huấn luyện và kiểm tra, cùng 1.000 truy vấn, cùng hàm đo. Đề tài không tiền huấn luyện lại mà dùng bản tác giả công bố, theo hai cách.
+
+**Cách A: vector cố định và hồi quy logistic.** BamiBERT chỉ làm bộ biến văn bản thành vector; trọng số của nó giữ nguyên. Mỗi bài đi qua bốn bước:
+
+1. **Chuẩn hóa và tách token.** Văn bản gốc được chuẩn hóa Unicode NFC, để mỗi chữ có dấu chỉ có một cách mã hóa (Mục 2.2). Bộ tách token BPE có 20.481 mảnh. Từ hay gặp là một token; từ hiếm bị tách thành mảnh nhỏ hơn, nên không có từ ngoài từ điển. Mỗi bài được thêm token đầu `<s>`, token cuối `</s>`, rồi cắt ở 512 token. 44,9% số bài VNTC dài hơn mức này, nên với các bài đó mô hình chỉ đọc phần đầu.
+2. **Mã hóa.** Mỗi token được đổi thành vector, cộng vector vị trí, rồi đi qua 12 tầng self-attention, trong đó mỗi token nhìn mọi token khác trong bài. Kết quả là một vector 768 chiều *theo ngữ cảnh* cho từng token. Bước này chỉ chạy suy luận, không tính gradient.
+3. **Gộp và chuẩn hóa.** Vector của bài là trung bình vector các token thật. Phần đệm thêm vào khi gom bài ngắn với bài dài trong một lô bị loại nhờ mặt nạ chú ý (attention mask). Vector của `<s>` không được dùng riêng, vì RoBERTa không huấn luyện token này để tóm tắt bài. Vector bài được chuẩn hóa L2 như vector Trans2Vec, nên tích vô hướng chính là cosine.
+4. **Phân loại.** Hồi quy logistic C = 1 học trên 33.759 vector huấn luyện. Bộ phân loại chỉ có 10 × 768 trọng số và 10 hệ số chặn, tức 7.690 tham số.
+
+Chỉ bước 4 học từ nhãn VNTC. Cách A vì vậy có **cùng hình dạng đường ống** với Trans2Vec và với nhánh F2 (Mục 4.6): embedding không học từ nhãn, rồi một bộ phân loại tuyến tính. Tìm kiếm dùng chính các vector này theo cosine. Đề tài chạy thêm LR C = 10 để xem độ nhạy theo C; giá trị này không được chọn qua kiểm định chéo.
+
+**Cách B: tinh chỉnh (fine-tune).** Cả encoder được huấn luyện tiếp theo nhãn VNTC. Một đầu phân loại mới, khởi tạo ngẫu nhiên, được gắn lên vector của token `<s>`: Dropout 0,1, tầng 768 → 768 với hàm tanh, Dropout 0,1, rồi tầng 768 → 10. Hàm mất mát cross-entropy được lan truyền ngược qua cả đầu phân loại lẫn khoảng 103 triệu tham số của encoder. Nhờ vậy, `<s>` dần thành vector tóm tắt bài, và không cần lấy trung bình như cách A. Cấu hình huấn luyện:
+
+- 10% tập huấn luyện (3.376 bài, chia phân tầng theo chủ đề) làm tập kiểm định; 30.383 bài còn lại dùng để học.
+- Mỗi lô 8 bài, tối đa 512 token, 3.798 bước mỗi epoch. Lô 16 bài vượt bộ nhớ GPU.
+- AdamW, tốc độ học 2·10⁻⁵ giảm tuyến tính theo kế hoạch 3 epoch, weight decay 0,01, cắt gradient ở 1,0, một seed.
+- Epoch được chọn theo Macro-F1 trên tập kiểm định; tập kiểm tra không tham gia vào lựa chọn này. Macro-F1 kiểm định đạt 0,918 sau epoch 1 và 0,933 sau epoch 2. Lần chạy dừng giữa epoch 3 vì máy thiếu bộ nhớ, nên kết quả ở Bảng 9.10 là của checkpoint epoch 2.
+
+**Bảng 9.10.** Đối chiếu Trans2Vec với BamiBERT trên VNTC-10 (50.373 bài kiểm tra; tìm kiếm theo giao thức của Bảng 9.5, truy vấn là bài báo)
+
+| Mô hình | Phần học từ nhãn | Macro-F1 | Accuracy | nDCG@10 | Phần cứng và thời gian đo được |
+|---|---|---|---|---|---|
+| TF-IDF toàn văn, LR C = 1 (Bảng 9.3) | LR | **0,907** | **0,923** | 0,740 | CPU |
+| Trans2Vec-JOI, LR C = 1 | LR | 0,849 | 0,875 | 0,816 | CPU; cả đường ống một đến hai phút (Mục 6.2) |
+| Trans2Vec-CAT, LR C = 1 | LR | 0,857 | 0,882 | 0,807 | CPU |
+| BamiBERT cách A, LR C = 1 | LR (7.690 tham số) | 0,870 | 0,895 | **0,819** | GPU: trích vector 84.132 bài mất 34 phút; LR 0,9 s |
+| BamiBERT cách A, LR C = 10 | LR | 0,884 | 0,908 | 0,819 | như dòng trên |
+| BamiBERT cách B, fine-tune (epoch 2) | toàn mô hình (≈ 103 triệu tham số) | 0,886 | 0,913 | — | GPU: huấn luyện 2,6 giờ; suy luận tập kiểm tra 21 phút |
+
+*GPU là GPU tích hợp của MacBook M3 Pro (qua MPS). Cách B có giám sát nên không dùng để đo tìm kiếm. Hiệu số dưới đây tính trên số chưa làm tròn.*
+
+- **Tiền huấn luyện giúp phân loại, nhưng chưa vượt TF-IDF.** Cùng LR C = 1, cách A hơn CAT 0,014 Macro-F1 (0,870 so với 0,857). Cách B hơn CAT 0,030. TF-IDF vẫn cao nhất, hơn cách B 0,020. Trên corpus dễ như VNTC-10, tri thức học từ 129 GB văn bản bù được một phần, nhưng chưa thay được thông tin tần suất từ mà biểu diễn thưa giữ lại (hạn chế H1).
+- **Phần lớn lợi ích của tinh chỉnh đến từ việc nới ràng buộc của LR.** Cách B hơn cách A với C = 1 là 0,016, nhưng chỉ hơn cách A với C = 10 là 0,002. Với một seed, chênh 0,002 chưa đủ để kết luận tinh chỉnh tốt hơn.
+- **Ở tìm kiếm, BamiBERT ngang Trans2Vec-JOI** (0,819 so với 0,816), dù vector dài gấp 6 lần (768 so với 128 chiều). Chênh 0,003 chưa được kiểm định thống kê. E10 chưa đo truy vấn ngắn 3 từ khóa, nên chưa so được với Bảng 9.6.
+- **Chi phí khác nhau một bậc độ lớn.** Toàn bộ đường ống Trans2Vec chạy trên CPU trong một đến hai phút. Chỉ riêng bước trích vector của cách A đã mất 34 phút trên GPU (41,3 bài/s), và cách B mất 2,6 giờ huấn luyện. Kết quả này xác nhận lựa chọn ở đầu chương: Trans2Vec làm lõi của hệ thống, còn mô hình tiền huấn luyện là trần trên để đối chiếu.
+- **Macro-F1 kiểm định của cách B (0,933) cao hơn hẳn trên tập kiểm tra (0,886).** Tập kiểm định cắt ra từ chính tập huấn luyện, còn tập kiểm tra là tập riêng của VNTC, lớn gấp 1,5 lần. Điều này phù hợp với giả thuyết hai tập lệch phân phối, nhưng giả thuyết chưa được kiểm chứng riêng.
+
+*Hạn chế của E10:* một seed; cách B chưa chạy hết 3 epoch, nên 0,886 có thể chưa phải mức tốt nhất của tinh chỉnh; chỉ đọc 512 token đầu của mỗi bài; BamiBERT mới là bản preprint, chưa qua bình duyệt.
+
 #### Giá trị diễn giải
 
 Dù không cải thiện nhiều độ chính xác phân loại, FI cho phần giải thích chuyên mục dễ đọc (mô-đun M6). Ví dụ:
@@ -288,4 +329,4 @@ Dù không cải thiện nhiều độ chính xác phân loại, FI cho phần g
 - mới dùng một corpus (VNTC-10, giai đoạn 2003–2006, 10 chủ đề khá tách bạch);
 - cột "suy luận lại" của Bảng 9.7 mới chạy một seed (+0,1 ở k = 50); E9 chạy lại cấu hình này với 3 seed và được +0,25 ± 0,11 điểm (Bảng 9.9);
 - "liên quan" trong tìm kiếm là nhãn thay thế;
-- chưa có PhoBERT, embedding đóng băng, Top2Vec, Sqn2Vec.
+- chưa có PhoBERT, Top2Vec, Sqn2Vec; mô hình tiền huấn luyện mới có một đại diện (BamiBERT, E10) với một seed.

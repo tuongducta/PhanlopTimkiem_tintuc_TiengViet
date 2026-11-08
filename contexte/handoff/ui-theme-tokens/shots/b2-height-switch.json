@@ -1,0 +1,122 @@
+{
+ "0": {
+  "Tối cyan": {
+   "h": 900,
+   "bg": "#07090E",
+   "styles": 1,
+   "h1": "Phân loại bài báo",
+   "sel": "Tối cyan"
+  },
+  "Tối xanh lục": {
+   "h": 900,
+   "bg": "#060D0B",
+   "styles": 1,
+   "h1": "Phân loại bài báo",
+   "sel": "Tối xanh lục"
+  },
+  "Tối cam": {
+   "h": 900,
+   "bg": "#0B090E",
+   "styles": 1,
+   "h1": "Phân loại bài báo",
+   "sel": "Tối cam"
+  },
+  "Sáng": {
+   "h": 900,
+   "bg": "#F8FAFC",
+   "styles": 1,
+   "h1": "Phân loại bài báo",
+   "sel": "Sáng"
+  }
+ },
+ "1": {
+  "Tối cyan": {
+   "h": 900,
+   "bg": "#07090E",
+   "styles": 1,
+   "h1": "Tìm kiếm nâng cao",
+   "sel": "Tối cyan"
+  },
+  "Tối xanh lục": {
+   "h": 900,
+   "bg": "#060D0B",
+   "styles": 1,
+   "h1": "Tìm kiếm nâng cao",
+   "sel": "Tối xanh lục"
+  },
+  "Tối cam": {
+   "h": 900,
+   "bg": "#0B090E",
+   "styles": 1,
+   "h1": "Tìm kiếm nâng cao",
+   "sel": "Tối cam"
+  },
+  "Sáng": {
+   "h": 900,
+   "bg": "#F8FAFC",
+   "styles": 1,
+   "h1": "Tìm kiếm nâng cao",
+   "sel": "Sáng"
+  }
+ },
+ "2": {
+  "Tối cyan": {
+   "h": 4447,
+   "bg": "#07090E",
+   "styles": 1,
+   "h1": "Dữ liệu và đánh giá",
+   "sel": "Tối cyan"
+  },
+  "Tối xanh lục": {
+   "h": 4447,
+   "bg": "#060D0B",
+   "styles": 1,
+   "h1": "Dữ liệu và đánh giá",
+   "sel": "Tối xanh lục"
+  },
+  "Tối cam": {
+   "h": 4447,
+   "bg": "#0B090E",
+   "styles": 1,
+   "h1": "Dữ liệu và đánh giá",
+   "sel": "Tối cam"
+  },
+  "Sáng": {
+   "h": 4447,
+   "bg": "#F8FAFC",
+   "styles": 1,
+   "h1": "Dữ liệu và đánh giá",
+   "sel": "Sáng"
+  }
+ },
+ "3": {
+  "Tối cyan": {
+   "h": 3572,
+   "bg": "#07090E",
+   "styles": 1,
+   "h1": "Tin mới nhất",
+   "sel": "Tối cyan"
+  },
+  "Tối xanh lục": {
+   "h": 3572,
+   "bg": "#060D0B",
+   "styles": 1,
+   "h1": "Tin mới nhất",
+   "sel": "Tối xanh lục"
+  },
+  "Tối cam": {
+   "h": 3572,
+   "bg": "#0B090E",
+   "styles": 1,
+   "h1": "Tin mới nhất",
+   "sel": "Tối cam"
+  },
+  "Sáng": {
+   "h": 3572,
+   "bg": "#F8FAFC",
+   "styles": 1,
+   "h1": "Tin mới nhất",
+   "sel": "Sáng"
+  }
+ }
+}

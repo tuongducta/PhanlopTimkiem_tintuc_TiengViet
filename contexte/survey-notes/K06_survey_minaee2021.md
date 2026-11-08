@@ -8,7 +8,7 @@
 | **IEEE** | S. Minaee, N. Kalchbrenner, E. Cambria, N. Nikzad, M. Chenaghlu, and J. Gao, "Deep learning–based text classification: A comprehensive review," *ACM Comput. Surv.*, vol. 54, no. 3, Art. no. 62, Apr. 2021, doi: 10.1145/3439726. |
 | Đơn vị | Snapchat; Google Brain; NTU Singapore; Univ. of Tabriz; Microsoft Research |
 | Phạm vi | Hơn 150 mô hình DL, hơn 40 dataset; 40 trang |
-| File | `sources/papers/Paper_KDD_Data/06.pdf` |
+| File | `sources/papers/15_2021_SURVEY_DL-TextClassification-Review.pdf` |
 
 ## 2. Cấu trúc và nội dung
 1. **Tác vụ** (§1.1): sentiment, **news categorization**, topic, QA, NLI.

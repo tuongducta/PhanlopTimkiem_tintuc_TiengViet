@@ -7,7 +7,7 @@
 |---|---|
 | **IEEE** | N. M. Le, B. N. Do, V. D. Nguyen, and T. D. Nguyen, "VNLP: An open source framework for Vietnamese natural language processing," in *Proc. 4th Symp. Information and Communication Technology (SoICT)*, Da Nang, Vietnam, Dec. 2013, pp. 88–93, doi: 10.1145/2542050.2542062. *(Đã xác minh Crossref 22/10; thứ tự tác giả theo Crossref.)* |
 | Đơn vị | Univ. of Trento; ePi Technologies; Univ. of Groningen |
-| File | `sources/papers/Paper_KDD_Data/21.pdf` |
+| File | `sources/papers/16_2013_VNLP-Vietnamese-NLP-Framework.pdf` |
 
 ## 2. Bài toán và động lực
 - Tính đến năm 2013, NLP tiếng Việt **thiếu một đường ống mã nguồn mở hoàn chỉnh**. Người nghiên cứu phải tự ghép các công cụ rời rạc trước khi làm được tác vụ chính.

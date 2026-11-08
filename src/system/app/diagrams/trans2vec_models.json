@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Trans2Vec: mô hình gốc, 4 biến thể, CAT, BamiBERT đối chiếu và flow build",
+    "locale": "vi",
+    "output": "src/system/app/diagrams/trans2vec_models.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:tuongducta/PhanlopTimkiem_tintuc_TiengViet.git",
+      "link_mode": "local-only",
+      "revision": "a94f52efb3e50836e5abd41c7d1b2b1e5bb8974e"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Bước build, biến thể"
+        },
+        "database": {
+          "label": "Lưu trữ"
+        },
+        "cloud": {
+          "label": "Mô hình gốc"
+        },
+        "security": {
+          "label": "Mô hình cải tiến"
+        },
+        "external": {
+          "label": "Đầu vào, đầu ra"
+        },
+        "frontend": {
+          "label": "BamiBERT (đối chiếu)"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "raw",
+      "type": "external",
+      "label": "VNTC-10",
+      "sublabel": "33.759 train, 50.373 test",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "prep",
+      "type": "backend",
+      "label": "Tiền xử lý",
+      "sublabel": "tách từ, bỏ từ dừng",
+      "pos": [
+        280,
+        40
+      ],
+      "size": [
+        140,
+        64
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/load_articles.py",
+          "line": 54,
+          "end_line": 65,
+          "label": "từ vựng train, từ dừng"
+        }
+      ]
+    },
+    {
+      "id": "topk",
+      "type": "backend",
+      "label": "Lọc item",
+      "sublabel": "top-50 tf·idf",
+      "pos": [
+        520,
+        40
+      ],
+      "size": [
+        140,
+        64
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/load_articles.py",
+          "line": 48,
+          "end_line": 51,
+          "label": "top-k tf·idf"
+        }
+      ]
+    },
+    {
+      "id": "trans",
+      "type": "database",
+      "label": "Giao dịch",
+      "sublabel": "bảng article_item",
+      "pos": [
+        760,
+        40
+      ],
+      "size": [
+        140,
+        64
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/load_articles.py",
+          "line": 102,
+          "label": "ghi article_item"
+        }
+      ]
+    },
+    {
+      "id": "fim",
+      "type": "backend",
+      "label": "Khai phá FI",
+      "sublabel": "δ elbow, FI dài ≤ 3",
+      "pos": [
+        1000,
+        40
+      ],
+      "size": [
+        140,
+        64
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/train_models.py",
+          "line": 126,
+          "end_line": 128,
+          "label": "chọn δ, khai phá"
+        }
+      ]
+    },
+    {
+      "id": "tokens",
+      "type": "backend",
+      "label": "Sinh token đầu vào",
+      "sublabel": "item và FI của từng bài, train lẫn test",
+      "pos": [
+        620,
+        190
+      ],
+      "size": [
+        280,
+        64
+      ],
+      "sources": [
+        {
+          "path": "src/experiments/t2v.py",
+          "line": 178,
+          "end_line": 190,
+          "label": "pattern_tokens"
+        },
+        {
+          "path": "src/system/pipeline/train_variants.py",
+          "line": 31,
+          "end_line": 32,
+          "label": "orig_tokens"
+        }
+      ]
+    },
+    {
+      "id": "orig",
+      "type": "cloud",
+      "label": "Trans2Vec gốc",
+      "sublabel": "SVM · F1 0,823 · nDCG 0,762",
+      "pos": [
+        40,
+        370
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/train_variants.py",
+          "line": 99,
+          "end_line": 118,
+          "label": "mã tác giả"
+        }
+      ]
+    },
+    {
+      "id": "it",
+      "type": "backend",
+      "label": "TRANS-IT",
+      "sublabel": "LR · F1 0,847 · nDCG 0,804",
+      "pos": [
+        270,
+        370
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/train_models.py",
+          "line": 155,
+          "end_line": 161,
+          "label": "mode it"
+        }
+      ]
+    },
+    {
+      "id": "ind",
+      "type": "backend",
+      "label": "Trans2Vec-IND",
+      "sublabel": "LR · F1 0,842 · nDCG 0,793",
+      "pos": [
+        500,
+        370
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/train_variants.py",
+          "line": 154,
+          "label": "công thức IND"
+        }
+      ]
+    },
+    {
+      "id": "fi",
+      "type": "backend",
+      "label": "TRANS-FI",
+      "sublabel": "LR · F1 0,826 · nDCG 0,776",
+      "pos": [
+        730,
+        370
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/train_variants.py",
+          "line": 141,
+          "end_line": 144,
+          "label": "mode fi"
+        }
+      ]
+    },
+    {
+      "id": "joi",
+      "type": "backend",
+      "label": "Trans2Vec-JOI",
+      "sublabel": "LR · F1 0,849 · nDCG 0,816",
+      "pos": [
+        960,
+        370
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/train_models.py",
+          "line": 155,
+          "end_line": 161,
+          "label": "mode joi"
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "type": "security",
+      "label": "Trans2Vec-CAT (cải tiến)",
+      "sublabel": "[IT ‖ FI ‖ JOI] LR · F1 0,857 · nDCG 0,807",
+      "pos": [
+        470,
+        530
+      ],
+      "size": [
+        240,
+        70
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/train_variants.py",
+          "line": 181,
+          "end_line": 204,
+          "label": "CV chọn, huấn luyện CAT"
+        }
+      ]
+    },
+    {
+      "id": "eval",
+      "type": "backend",
+      "label": "Đánh giá 6 mô hình Trans2Vec và BamiBERT",
+      "sublabel": "Phân loại: 50.373 bài test (Macro-F1). Tìm kiếm: 1.000 truy vấn trên kho train (nDCG@10)",
+      "pos": [
+        40,
+        690
+      ],
+      "size": [
+        1100,
+        64
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/train_models.py",
+          "line": 70,
+          "end_line": 96,
+          "label": "evaluate_search, classify_and_store"
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "MariaDB và models/",
+      "sublabel": "model_run, eval_result, prediction",
+      "pos": [
+        760,
+        830
+      ],
+      "size": [
+        240,
+        64
+      ],
+      "sources": [
+        {
+          "path": "src/system/pipeline/train_models.py",
+          "line": 74,
+          "end_line": 77,
+          "label": "ghi eval_result"
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "type": "external",
+      "label": "Ứng dụng",
+      "sublabel": "CAT phân loại, JOI tìm kiếm",
+      "pos": [
+        760,
+        960
+      ],
+      "size": [
+        240,
+        64
+      ]
+    },
+    {
+      "id": "bamiprep",
+      "type": "frontend",
+      "label": "Chuẩn hóa, tách token",
+      "sublabel": "UTF-16 → NFC · BPE · cắt 512",
+      "pos": [
+        40,
+        860
+      ],
+      "size": [
+        175,
+        70
+      ]
+    },
+    {
+      "id": "bami",
+      "type": "frontend",
+      "label": "BamiBERT encoder",
+      "sublabel": "RoBERTa 12 lớp · 768 chiều",
+      "pos": [
+        250,
+        860
+      ],
+      "size": [
+        160,
+        70
+      ]
+    },
+    {
+      "id": "bamilr",
+      "type": "frontend",
+      "label": "BamiBERT + LR",
+      "sublabel": "F1 0,870 · nDCG 0,819",
+      "pos": [
+        445,
+        820
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "bamift",
+      "type": "frontend",
+      "label": "BamiBERT fine-tune",
+      "sublabel": "epoch 2 · F1 0,886",
+      "pos": [
+        445,
+        950
+      ],
+      "size": [
+        170,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Khối mô hình: 1 gốc, 4 biến thể, 1 cải tiến",
+      "wraps": [
+        "orig",
+        "it",
+        "ind",
+        "fi",
+        "joi",
+        "cat"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "BamiBERT: không tách từ, không bỏ từ dừng, không qua item/FI",
+      "wraps": [
+        "bamiprep",
+        "bami",
+        "bamilr",
+        "bamift"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "raw-prep",
+      "from": "raw",
+      "to": "prep",
+      "label": "84.132 bài",
+      "variant": "emphasis"
+    },
+    {
+      "id": "prep-topk",
+      "from": "prep",
+      "to": "topk",
+      "label": "bài tách từ",
+      "variant": "emphasis"
+    },
+    {
+      "id": "topk-trans",
+      "from": "topk",
+      "to": "trans",
+      "label": "50 item",
+      "variant": "emphasis"
+    },
+    {
+      "id": "trans-fim",
+      "from": "trans",
+      "to": "fim",
+      "label": "chỉ train",
+      "variant": "emphasis"
+    },
+    {
+      "id": "trans-tokens",
+      "from": "trans",
+      "to": "tokens",
+      "label": "item",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "fim-tokens",
+      "from": "fim",
+      "to": "tokens",
+      "label": "tập FI",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "id": "tokens-orig",
+      "from": "tokens",
+      "to": "orig",
+      "label": "item + mọi FI",
+      "fromSide": "left",
+      "toSide": "top"
+    },
+    {
+      "id": "tokens-it",
+      "from": "tokens",
+      "to": "it",
+      "label": "chỉ item",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "tokens-fi",
+      "from": "tokens",
+      "to": "fi",
+      "label": "chỉ FI",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "tokens-joi",
+      "from": "tokens",
+      "to": "joi",
+      "label": "item ∪ FI",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "it-ind",
+      "from": "it",
+      "to": "ind"
+    },
+    {
+      "id": "fi-ind",
+      "from": "fi",
+      "to": "ind"
+    },
+    {
+      "id": "it-cat",
+      "from": "it",
+      "to": "cat",
+      "label": "IT",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "fi-cat",
+      "from": "fi",
+      "to": "cat",
+      "label": "FI",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "id": "joi-cat",
+      "from": "joi",
+      "to": "cat",
+      "label": "JOI",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "id": "orig-eval",
+      "from": "orig",
+      "to": "eval",
+      "label": "LinearSVC",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "cat-eval",
+      "from": "cat",
+      "to": "eval",
+      "label": "LR",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "joi-eval",
+      "from": "joi",
+      "to": "eval",
+      "label": "LR, kNN",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "eval-store",
+      "from": "eval",
+      "to": "store",
+      "label": "kết quả",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "store-app",
+      "from": "store",
+      "to": "app",
+      "label": "mô hình đã lưu",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "raw-bamiprep",
+      "from": "raw",
+      "to": "bamiprep",
+      "label": "văn bản thô",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "left"
+    },
+    {
+      "id": "bamiprep-bami",
+      "from": "bamiprep",
+      "to": "bami",
+      "label": "token"
+    },
+    {
+      "id": "bami-lr",
+      "from": "bami",
+      "to": "bamilr",
+      "label": "vector 768"
+    },
+    {
+      "id": "bami-ft",
+      "from": "bami",
+      "to": "bamift",
+      "label": "huấn luyện tiếp"
+    },
+    {
+      "id": "bamilr-eval",
+      "from": "bamilr",
+      "to": "eval",
+      "label": "LR",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "bamift-eval",
+      "from": "bamift",
+      "to": "eval",
+      "label": "đầu phân loại",
+      "fromSide": "right",
+      "toSide": "bottom"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Cách đọc sơ đồ",
+      "items": [
+        "Bên ngoài khung là flow build, đi từ dữ liệu thô tới ứng dụng",
+        "Trong khung trên là 6 mô hình Trans2Vec; dòng phụ mỗi ô ghi bộ phân loại, Macro-F1 và nDCG@10",
+        "Cả 6 mô hình đều được đánh giá; sơ đồ chỉ vẽ mũi tên của gốc, JOI và CAT cho đỡ rối"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Vì sao gốc tách riêng",
+      "items": [
+        "Gốc: mã tác giả, PV-DBOW 128 chiều, 50 epoch, học trên cả train lẫn test (không nhãn), vector lấy từ model.dv",
+        "IT, FI, JOI: PV-DBOW 128 chiều, 20 epoch, chỉ học trên train; vector train và test đều suy luận lại như nhau. JOI chỉ thêm FI dài ≥ 2",
+        "IND = l2((IT + FI) / 2) và CAT = 384 chiều: không huấn luyện embedding mới, chỉ tổ hợp vector đã có"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Chọn CAT",
+      "items": [
+        "3-fold CV trên train, không nhìn test: CAT 0,873, STACK 0,866",
+        "CAT không gồm IND vì IND là tổ hợp tuyến tính của IT và FI",
+        "CAT dẫn đầu phân loại trong nhóm Trans2Vec; JOI dẫn đầu tìm kiếm"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "BamiBERT (đối chiếu, 11/2026)",
+      "items": [
+        "Encoder huấn luyện sẵn (RoBERTa, 2026). Tiền xử lý chỉ gồm chuẩn hóa NFC, tách token BPE của BamiBERT và cắt 512 token (44,9% số bài bị cắt)",
+        "BamiBERT + LR: trung bình vector lớp cuối, LR C=1. Fine-tune: huấn luyện tiếp cả encoder, dừng ở epoch 2",
+        "Cùng tập test và 1.000 truy vấn; kết quả lưu ở bamibert.json, không vào MariaDB. Ứng dụng dùng bản fine-tune để đối chiếu ở trang Phân loại"
+      ]
+    }
+  ]
+}

@@ -10,6 +10,7 @@ CLAUDE.local.md
 # Python
 .venv/
 .venv-exp/
+.venv-bert/
 __pycache__/
 *.pyc
 

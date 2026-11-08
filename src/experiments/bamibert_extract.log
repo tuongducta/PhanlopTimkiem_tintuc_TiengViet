@@ -1,0 +1,126 @@
+08:13:25 extract arm64 thiết_bị=mps torch=2.15.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10000.10it/s]
+[1mRobertaModel LOAD REPORT[0m from: Qualcomm-AI-Research/BamiBERT
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.decoder.bias      | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+pooler.dense.bias         | MISSING    | 
+pooler.dense.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+08:13:32 còn 84132/84132 bài
+08:13:50 800/84132 bài, 45.4 bài/s, còn khoảng 31 phút
+08:14:06 1600/84132 bài, 47.8 bài/s, còn khoảng 29 phút
+08:14:23 2400/84132 bài, 47.1 bài/s, còn khoảng 29 phút
+08:14:39 3200/84132 bài, 47.7 bài/s, còn khoảng 28 phút
+08:14:55 4000/84132 bài, 48.5 bài/s, còn khoảng 28 phút
+08:15:16 4800/84132 bài, 46.1 bài/s, còn khoảng 29 phút
+08:15:36 5600/84132 bài, 45.1 bài/s, còn khoảng 29 phút
+08:15:56 6400/84132 bài, 44.5 bài/s, còn khoảng 29 phút
+08:16:17 7200/84132 bài, 43.7 bài/s, còn khoảng 29 phút
+08:16:39 8000/84132 bài, 42.8 bài/s, còn khoảng 30 phút
+08:16:59 8800/84132 bài, 42.6 bài/s, còn khoảng 30 phút
+08:17:20 9600/84132 bài, 42.2 bài/s, còn khoảng 29 phút
+08:17:40 10400/84132 bài, 42.0 bài/s, còn khoảng 29 phút
+08:17:59 11200/84132 bài, 42.0 bài/s, còn khoảng 29 phút
+08:18:18 12000/84132 bài, 42.0 bài/s, còn khoảng 29 phút
+08:18:34 12800/84132 bài, 42.3 bài/s, còn khoảng 28 phút
+08:18:52 13600/84132 bài, 42.5 bài/s, còn khoảng 28 phút
+08:19:09 14400/84132 bài, 42.7 bài/s, còn khoảng 27 phút
+08:19:24 15200/84132 bài, 43.2 bài/s, còn khoảng 27 phút
+08:19:41 16000/84132 bài, 43.4 bài/s, còn khoảng 26 phút
+08:19:57 16800/84132 bài, 43.7 bài/s, còn khoảng 26 phút
+08:20:17 17600/84132 bài, 43.4 bài/s, còn khoảng 26 phút
+08:20:34 18400/84132 bài, 43.6 bài/s, còn khoảng 25 phút
+08:20:49 19200/84132 bài, 43.9 bài/s, còn khoảng 25 phút
+08:21:10 20000/84132 bài, 43.7 bài/s, còn khoảng 24 phút
+08:21:30 20800/84132 bài, 43.5 bài/s, còn khoảng 24 phút
+08:21:49 21600/84132 bài, 43.5 bài/s, còn khoảng 24 phút
+08:22:06 22400/84132 bài, 43.6 bài/s, còn khoảng 24 phút
+08:22:26 23200/84132 bài, 43.4 bài/s, còn khoảng 23 phút
+08:22:47 24000/84132 bài, 43.2 bài/s, còn khoảng 23 phút
+08:23:07 24800/84132 bài, 43.2 bài/s, còn khoảng 23 phút
+08:23:25 25600/84132 bài, 43.1 bài/s, còn khoảng 23 phút
+08:23:44 26400/84132 bài, 43.2 bài/s, còn khoảng 22 phút
+08:24:03 27200/84132 bài, 43.1 bài/s, còn khoảng 22 phút
+08:24:25 28000/84132 bài, 42.9 bài/s, còn khoảng 22 phút
+08:24:45 28800/84132 bài, 42.8 bài/s, còn khoảng 22 phút
+08:25:04 29600/84132 bài, 42.8 bài/s, còn khoảng 21 phút
+08:25:24 30400/84132 bài, 42.7 bài/s, còn khoảng 21 phút
+08:25:44 31200/84132 bài, 42.6 bài/s, còn khoảng 21 phút
+08:26:01 32000/84132 bài, 42.7 bài/s, còn khoảng 20 phút
+08:26:18 32800/84132 bài, 42.8 bài/s, còn khoảng 20 phút
+08:26:37 33600/84132 bài, 42.8 bài/s, còn khoảng 20 phút
+08:26:53 34400/84132 bài, 42.9 bài/s, còn khoảng 19 phút
+08:27:09 35200/84132 bài, 43.1 bài/s, còn khoảng 19 phút
+08:27:27 36000/84132 bài, 43.1 bài/s, còn khoảng 19 phút
+08:27:46 36800/84132 bài, 43.1 bài/s, còn khoảng 18 phút
+08:28:05 37600/84132 bài, 43.1 bài/s, còn khoảng 18 phút
+08:28:25 38400/84132 bài, 43.0 bài/s, còn khoảng 18 phút
+08:28:45 39200/84132 bài, 42.9 bài/s, còn khoảng 17 phút
+08:29:06 40000/84132 bài, 42.9 bài/s, còn khoảng 17 phút
+08:29:27 40800/84132 bài, 42.7 bài/s, còn khoảng 17 phút
+08:29:46 41600/84132 bài, 42.7 bài/s, còn khoảng 17 phút
+08:30:08 42400/84132 bài, 42.6 bài/s, còn khoảng 16 phút
+08:30:30 43200/84132 bài, 42.4 bài/s, còn khoảng 16 phút
+08:30:50 44000/84132 bài, 42.4 bài/s, còn khoảng 16 phút
+08:31:11 44800/84132 bài, 42.3 bài/s, còn khoảng 16 phút
+08:31:32 45600/84132 bài, 42.2 bài/s, còn khoảng 15 phút
+08:31:50 46400/84132 bài, 42.3 bài/s, còn khoảng 15 phút
+08:32:10 47200/84132 bài, 42.2 bài/s, còn khoảng 15 phút
+08:32:30 48000/84132 bài, 42.2 bài/s, còn khoảng 14 phút
+08:32:52 48800/84132 bài, 42.1 bài/s, còn khoảng 14 phút
+08:33:13 49600/84132 bài, 42.0 bài/s, còn khoảng 14 phút
+08:33:33 50400/84132 bài, 42.0 bài/s, còn khoảng 13 phút
+08:33:50 51200/84132 bài, 42.0 bài/s, còn khoảng 13 phút
+08:34:07 52000/84132 bài, 42.1 bài/s, còn khoảng 13 phút
+08:34:25 52800/84132 bài, 42.1 bài/s, còn khoảng 12 phút
+08:34:44 53600/84132 bài, 42.1 bài/s, còn khoảng 12 phút
+08:35:03 54400/84132 bài, 42.1 bài/s, còn khoảng 12 phút
+08:35:20 55200/84132 bài, 42.2 bài/s, còn khoảng 11 phút
+08:35:40 56000/84132 bài, 42.2 bài/s, còn khoảng 11 phút
+08:36:00 56800/84132 bài, 42.1 bài/s, còn khoảng 11 phút
+08:36:21 57600/84132 bài, 42.1 bài/s, còn khoảng 11 phút
+08:36:41 58400/84132 bài, 42.0 bài/s, còn khoảng 10 phút
+08:37:02 59200/84132 bài, 42.0 bài/s, còn khoảng 10 phút
+08:37:23 60000/84132 bài, 41.9 bài/s, còn khoảng 10 phút
+08:37:40 60800/84132 bài, 42.0 bài/s, còn khoảng 9 phút
+08:37:59 61600/84132 bài, 42.0 bài/s, còn khoảng 9 phút
+08:38:18 62400/84132 bài, 42.0 bài/s, còn khoảng 9 phút
+08:38:38 63200/84132 bài, 42.0 bài/s, còn khoảng 8 phút
+08:38:56 64000/84132 bài, 42.0 bài/s, còn khoảng 8 phút
+08:39:16 64800/84132 bài, 42.0 bài/s, còn khoảng 8 phút
+08:39:36 65600/84132 bài, 41.9 bài/s, còn khoảng 7 phút
+08:39:56 66400/84132 bài, 41.9 bài/s, còn khoảng 7 phút
+08:40:15 67200/84132 bài, 41.9 bài/s, còn khoảng 7 phút
+08:40:34 68000/84132 bài, 41.9 bài/s, còn khoảng 6 phút
+08:40:55 68800/84132 bài, 41.9 bài/s, còn khoảng 6 phút
+08:41:16 69600/84132 bài, 41.8 bài/s, còn khoảng 6 phút
+08:41:37 70400/84132 bài, 41.8 bài/s, còn khoảng 5 phút
+08:41:59 71200/84132 bài, 41.7 bài/s, còn khoảng 5 phút
+08:42:22 72000/84132 bài, 41.6 bài/s, còn khoảng 5 phút
+08:42:45 72800/84132 bài, 41.5 bài/s, còn khoảng 5 phút
+08:43:07 73600/84132 bài, 41.5 bài/s, còn khoảng 4 phút
+08:43:27 74400/84132 bài, 41.5 bài/s, còn khoảng 4 phút
+08:43:47 75200/84132 bài, 41.4 bài/s, còn khoảng 4 phút
+08:44:07 76000/84132 bài, 41.4 bài/s, còn khoảng 3 phút
+08:44:27 76800/84132 bài, 41.4 bài/s, còn khoảng 3 phút
+08:44:47 77600/84132 bài, 41.4 bài/s, còn khoảng 3 phút
+08:45:08 78400/84132 bài, 41.3 bài/s, còn khoảng 2 phút
+08:45:29 79200/84132 bài, 41.3 bài/s, còn khoảng 2 phút
+08:45:47 80000/84132 bài, 41.3 bài/s, còn khoảng 2 phút
+08:46:06 80800/84132 bài, 41.4 bài/s, còn khoảng 1 phút
+08:46:25 81600/84132 bài, 41.4 bài/s, còn khoảng 1 phút
+08:46:44 82400/84132 bài, 41.4 bài/s, còn khoảng 1 phút
+08:47:04 83200/84132 bài, 41.4 bài/s, còn khoảng 0 phút
+08:47:24 84000/84132 bài, 41.3 bài/s, còn khoảng 0 phút
+08:47:27 84132/84132 bài, 41.3 bài/s, còn khoảng 0 phút
+08:47:27 XONG trích vector

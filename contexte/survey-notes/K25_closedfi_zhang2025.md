@@ -8,7 +8,7 @@
 | **IEEE** | H. Zhang, H. Li, Y. Li, G. Teng, and X. Cao, "Theoretical properties of closed frequent itemsets in frequent pattern mining," *Mathematics*, vol. 13, no. 11, Art. no. 1709, May 2025, doi: 10.3390/math13111709. |
 | Đơn vị | Beijing Technology and Business Univ.; Harbin Institute of Technology |
 | Loại bài | Bài lý thuyết kèm thực nghiệm minh họa, MDPI (open access) |
-| File | `sources/papers/Paper_KDD_Data/25.pdf` |
+| File | `sources/papers/17_2025_ClosedFrequentItemsets-Theory.pdf` |
 
 ## 2. Bài toán và động lực
 - FIM bị **bùng nổ số itemset** khi minsup thấp, kéo theo dư thừa lớn giữa các ứng viên.

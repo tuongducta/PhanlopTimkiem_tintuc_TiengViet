@@ -115,7 +115,7 @@ Tám mối đe dọa này là đóng góp phương pháp luận của bài khả
 - Biểu diễn thưa có chọn đặc trưng đã đủ cho tác vụ dễ (trên 95%).
 - Biểu diễn dày tạo khác biệt ở tác vụ khó.
 - Tri thức ngoài (PhoBERT, chủ đề từ corpus lớn) cho hiệu năng cao nhất nhưng đắt nhất.
-- Thực nghiệm của đề tài cung cấp bảng so sánh đối đầu đầu tiên trên **cùng một corpus tin tức tiếng Việt công khai** cho các nhánh A, B, C, D, E (Mục 9.5). Trên VNTC-10, thứ tự là: thưa ≥ dày có giám sát > embedding không giám sát. Ở tìm kiếm thì embedding thắng. Thứ tự này mới đúng cho một corpus dễ; corpus khó và PhoBERT vẫn còn thiếu.
+- Thực nghiệm của đề tài cung cấp bảng so sánh đối đầu đầu tiên trên **cùng một corpus tin tức tiếng Việt công khai** cho các nhánh A, B, C, D, E (Mục 9.5). Trên VNTC-10, thứ tự là: thưa ≥ dày có giám sát > embedding không giám sát. Ở tìm kiếm thì embedding thắng. Ở phân loại, một encoder tiền huấn luyện (BamiBERT, nhánh F) đứng giữa hai nhóm: hơn mọi embedding Trans2Vec nhưng vẫn kém TF-IDF (Bảng 9.10). Thứ tự này mới đúng cho một corpus dễ; corpus khó và PhoBERT vẫn còn thiếu.
 
 **RQ5.** Dữ liệu và giao thức hiện tại *chưa đủ chuẩn*:
 - dữ liệu phân mảnh, phần lớn không công khai; VNTC có bài trùng giữa các tập;

@@ -8,7 +8,7 @@
 | **IEEE** | N. T. Hien, B. T. Thoa, and L. N. H. Hoa, "A study on deep learning for Vietnamese text classification," *J. Military Science and Technology*, no. 95, pp. 85–94, May 2024, doi: 10.54939/1859-1043.j.mst.95.2024.85-94. |
 | Đơn vị | Học viện Kỹ thuật Quân sự (Lê Quý Đôn); Bộ Công an |
 | Tên tiếng Việt | "Nghiên cứu kỹ thuật học sâu cho bài toán phân lớp dữ liệu tiếng Việt" |
-| File | `sources/papers/Paper_KDD_Data/27.pdf` |
+| File | `sources/papers/19_2024_DL-VN-TextClassification-VNTC.pdf` |
 
 ## 2. Bài toán và động lực
 - Nghiên cứu phân loại văn bản tiếng Việt trước đó chủ yếu dùng ML cổ điển trên dữ liệu nhỏ. Nhóm tác giả muốn đánh giá LSTM/CNN trên corpus lớn.

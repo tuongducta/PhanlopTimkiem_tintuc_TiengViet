@@ -7,7 +7,7 @@
 |---|---|
 | **IEEE** | T. Pham Van and T. Ta Minh, "Vietnamese news classification based on BoW with keywords extraction and neural network," in *Proc. 21st Asia Pacific Symp. Intelligent and Evolutionary Systems (IES)*, Hanoi, Vietnam, 2017, pp. 43–48. |
 | Đơn vị | Framgia Inc. R&D (nay là Sun\*); HV Kỹ thuật Quân sự |
-| File | `[3] VN-NewsClassification-KEBoW-NN-van2017.pdf` |
+| File | `sources/papers/03_2017_VN-NewsClassification-KEBoW-NN.pdf` |
 
 ## 2. Bài toán và động lực
 - Phân loại tin tức tiếng Việt; dùng lại **corpus của [1]** (10 và 27 chủ đề).

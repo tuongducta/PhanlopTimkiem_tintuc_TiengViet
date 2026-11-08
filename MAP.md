@@ -6,7 +6,7 @@
 | `PLAN.md` | Lộ trình và trạng thái; trỏ tới kế hoạch chi tiết |
 | `README.md` | Cài đặt và cách chạy |
 | **`sources/`** | **Tài liệu thô, chỉ đọc** |
-| `sources/papers/` | PDF tài liệu khảo sát (`[1]`–`[13]`); `Paper_KDD_Data/` là các bài K* |
+| `sources/papers/` | PDF tài liệu khảo sát, tên `STT_Năm_[SURVEY_]TênNgắn.pdf`: 01–10, 13 = [n]; 14–21 = K*; 22–34 = V4-xx; 35–66 = D-xx (tải 25/10); `_trung_lap/` chứa bản trùng. Danh mục: `contexte/survey-notes/papers_index.md` |
 | `sources/repos/` | Mã tham khảo: `Trans2Vec/` (đang dùng làm mốc gốc), `GE-FSG/`, `Sqn2Vec/`, `UIT-ViON-Dataset/` |
 | `sources/template_demo/` | 4 trang HTML mẫu cho giao diện (tham khảo bố cục; số liệu trong đó là số giả) |
 | `sources/data/vntc/` | VNTC-10: `raw/` (UTF-16), `processed/corpus.tsv.gz` (pyvi), hai file `.rar` gốc |
@@ -23,7 +23,7 @@
 | **`src/`** | **Mã nguồn** |
 | `src/experiments/` | Thực nghiệm Trans2Vec (`t2v.py`, `prepare.py`, `run_*.py`, `make_report.py`), kết quả ở `results/` |
 | `src/system/` | Hệ thống MariaDB + Manticore: `docker-compose.yml`, `db/` (DDL), `pipeline/` (nạp, huấn luyện, đồng bộ, RSS), `app/` (Streamlit), `bench/` (E-DB*), `models/` (mô hình đã huấn luyện), `README.md` |
-| `scripts/` | `build-docs.sh`, `run-app.sh`, `count-pages.sh`, `init-git.sh` |
+| `scripts/` | `build-docs.sh`, `run-app.sh`, `count-pages.sh`, `init-git.sh`, `tai-bai-nghien-cuu.sh` (tải 37 bài truy cập mở về `~/Downloads`) |
 | `docs/` | Ảnh mẫu cấu trúc `harness-project_template_demo.png`, `sync-guide.md` (commit và gộp nhánh) |
 | `WORKTREE.md` | Luật chạy nhiều phiên song song bằng git worktree; dùng chung CSDL nên có giới hạn |
 | `.git/` | Nhánh `main`; remote `origin` = GitHub riêng tư `tuongducta/PhanlopTimkiem_tintuc_TiengViet`. Dữ liệu lớn nằm ngoài git (`.gitignore`) |

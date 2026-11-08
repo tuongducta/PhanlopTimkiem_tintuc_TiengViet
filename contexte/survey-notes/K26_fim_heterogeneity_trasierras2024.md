@@ -8,7 +8,7 @@
 | **IEEE** | A. M. Trasierras, J. M. Luna, P. Fournier-Viger, and S. Ventura, "Data heterogeneity's impact on the performance of frequent itemset mining algorithms," *Information Sciences*, vol. 678, Art. no. 120981, 2024, doi: 10.1016/j.ins.2024.120981. |
 | Đơn vị | Univ. of Córdoba (DaSCI), Tây Ban Nha; Shenzhen Univ., Trung Quốc |
 | Ghi chú | Fournier-Viger là tác giả thư viện **SPMF**. Bài có uy tín cao trong cộng đồng pattern mining |
-| File | `sources/papers/Paper_KDD_Data/26.pdf` |
+| File | `sources/papers/18_2024_FIM-DataHeterogeneity.pdf` |
 
 ## 2. Bài toán và động lực
 - Các nghiên cứu so sánh thuật toán FIM thường **coi dataset là bất biến** ("thưa" hoặc "dày") và chỉ đổi ngưỡng support.

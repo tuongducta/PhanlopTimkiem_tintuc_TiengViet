@@ -1,0 +1,24 @@
+Elasticsearch 8.19.5
+Dựng chỉ mục toàn văn
+ manticore {'build_s': 19.814215183258057, 'index_bytes': 112560264, 'ram_bytes': 6806568} 
+ elastic {'build_s': 17.899097204208374, 'index_bytes': 202491118, 'docs': 84132}
+Dựng chỉ mục vector
+ manticore {'build_s': 8.335467100143433, 'index_bytes': 40820059, 'ram_bytes': 18091048} 
+ elastic {'build_s': 11.86653208732605, 'index_bytes': 13532692, 'docs': 33759}
+manticore-http  kw   nDCG@10=0.6553 p50=2.56 p95=4.15 QPS=1366
+elastic-http    kw   nDCG@10=0.6792 p50=3.58 p95=5.23 QPS=851
+manticore-sql   kw   nDCG@10=0.6553 p50=1.00 p95=1.73 QPS=2596
+manticore-http  doc  nDCG@10=0.7389 p50=11.05 p95=16.41 QPS=252
+elastic-http    doc  nDCG@10=0.8078 p50=6.30 p95=9.35 QPS=401
+manticore-sql   doc  nDCG@10=0.7389 p50=9.86 p95=15.27 QPS=258
+manticore-http  ef=10   recall@10=0.9289 p50=2.67 p95=3.79
+elastic-http    ef=10   recall@10=0.8773 p50=2.30 p95=4.22
+manticore-http  ef=40   recall@10=0.9397 p50=2.06 p95=3.71
+elastic-http    ef=40   recall@10=0.9865 p50=2.91 p95=5.20
+manticore-http  ef=100  recall@10=0.9660 p50=1.25 p95=4.04
+elastic-http    ef=100  recall@10=0.9980 p50=3.19 p95=4.14
+manticore-http  ef=200  recall@10=0.9868 p50=2.98 p95=4.63
+elastic-http    ef=200  recall@10=0.9995 p50=3.20 p95=4.39
+manticore-http  ef=400  recall@10=0.9975 p50=2.69 p95=4.72
+elastic-http    ef=400  recall@10=0.9998 p50=3.59 p95=6.07
+→ system/bench/results/edb7_elastic.json

@@ -1,0 +1,14 @@
+sec style [ 'rgb(148, 163, 184)', '11px' ]
+btn bg [
+  'linear-gradient(90deg, rgb(14, 116, 144), rgb(79, 70, 229) 60%, rgb(67, 56, 202))',
+  'rgb(255, 255, 255)'
+]
+hover filter brightness(1.1)
+cfoot [ 'rgb(148, 163, 184)', '11px' ]
+fl/sc3 [
+  [ '.t2v-table .fl', 'rgb(148, 163, 184)', '11px', 14 ],
+  [ '.t2v-sc3 small', 'rgb(148, 163, 184)', '11px', 14 ]
+]
+data cfoot 3
+news {"nan":false,"nsum":20,"empty":0,"nanSum":0,"tb":false}
+errs []

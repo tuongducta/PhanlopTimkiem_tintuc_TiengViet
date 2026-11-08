@@ -97,3 +97,10 @@ Sửa trong GĐ5, trước khi rà soát:
 - `he_thong_db.md` đã đánh dấu "đã chèn" (cả 6 mục). Hai chi tiết nhỏ không ráp: Macro-F1 0,765 trên các bài trùng, cách kiểm FI đóng bằng SQL.
 - Đoạn 2 của Tóm tắt đã tách câu dài.
 - Chưa sửa (ngoài phạm vi ghi của Claude): `SPEC.md` (ô "Survey bản v3" còn chưa đánh dấu, còn ghi "chờ chốt Q2–Q5"); `CLAUDE.md` và `.claude/rules/livrables.md` (còn điều cấm sửa draft khi Q5 chưa chốt).
+
+## 03/11/2026 — Thêm E10 (BamiBERT) vào survey
+- Kế hoạch: `contexte/plans/KE_HOACH_SURVEY_BAMIBERT.md` (đã duyệt: phạm vi B1 + B2 + B3, bản đầy đủ).
+- Tài liệu mới `bamibert2026`: tra api.crossref.org (truy vấn "BamiBERT" và DOI 10.48550/arXiv.2607.02259) không có kết quả, vì DOI arXiv thuộc DataCite. Xác minh qua export.arxiv.org (id 2607.02259v1, 02/07/2026): tiêu đề "BamiBERT: A New BERT-based Language Model for Vietnamese"; tác giả Dat Quoc Nguyen, Thinh Pham, Chi Tran, Linh The Nguyen.
+- Sửa draft: 9.5 (mục mới "Đối chiếu với BamiBERT (E10)", Bảng 9.10, bullet hạn chế), mở đầu chương 9, 2.4 (đoạn và Bảng 2.1), 4.6, 5.6 (H3), 6.2, 6.3, 8.6, 10.1 (RQ4), 10.3 (mục 2).
+- Số liệu lấy từ `src/experiments/results/bamibert.json` và Bảng 9.3–9.4; hiệu số tính trên số chưa làm tròn. TF-IDF dùng cấu hình LR C = 1 như Bảng 9.3 (0,9065, trùng với LR C = 10 trên hệ thống).
+- Build lại `.md`/`.docx`; không còn trích dẫn chưa giải; mọi tham chiếu Mục/Bảng/Hình có đích. PDF chưa xuất lại.

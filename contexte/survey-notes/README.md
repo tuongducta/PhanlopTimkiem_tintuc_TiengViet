@@ -28,7 +28,9 @@ Mỗi phiếu có cấu trúc thống nhất: **Thông tin thư mục (IEEE) →
 6. **Chi phí:** [4], [10] có bảng thời gian; [13] không có (H7).
 7. **Rò rỉ và tái lập:** [3] (từ điển trên toàn corpus), [8] (thiếu siêu tham số).
 
-## Bổ sung GĐ8 (18/10/2026): 8 bài trong `sources/papers/Paper_KDD_Data/`
+> **25/10/2026:** PDF đã đổi tên theo dạng `STT_Năm_[SURVEY_]TênNgắn.pdf`, và `Paper_KDD_Data/` đã gộp vào `sources/papers/`. Mã [n], K*, V4-xx giữ nguyên. Tra tên mới ở [papers_index.md](papers_index.md).
+
+## Bổ sung GĐ8 (18/10/2026): 8 bài trong `sources/papers/Paper_KDD_Data/` (nay là file 14–21)
 
 Mã tạm **K + tên file**, theo kế hoạch `KE_HOACH_SURVEY_v3.md`. Vai trò: R1 nền tảng KDD · R2 bằng chứng tiếng Việt · R3 đối chứng hiện đại · R4 khung tham chiếu (survey). `30.pdf` trùng `31.pdf`.
 

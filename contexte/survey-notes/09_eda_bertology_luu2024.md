@@ -8,7 +8,7 @@
 | **IEEE** | S. T. Luu, K. V. Nguyen, and N. L.-T. Nguyen, "An approach of data augmentation to improve the performance of BERTology models for Vietnamese hate speech detection," *Multimedia Tools and Applications*, vol. 83, pp. 56763–56783, 2024, doi: 10.1007/s11042-023-16968-5. |
 | Đơn vị | ĐH CNTT, ĐHQG TP.HCM (nhóm UIT-NLP) |
 | Loại | Tạp chí (Springer, SCIE), 21 trang |
-| File | `[9] DataAugmentation-BERTology-VN-HSD-luu2024.pdf` |
+| File | `sources/papers/09_2024_DataAugmentation-BERTology-VN-HSD.pdf` |
 
 ## 2. Bài toán và câu hỏi nghiên cứu
 1. Các bước tiền xử lý tiếng Việt phổ biến (tách từ, bỏ stopword, chữ thường, bỏ emoji, hashtag, URL) **có còn giúp** mô hình BERTology không?

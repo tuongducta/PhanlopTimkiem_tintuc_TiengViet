@@ -1,0 +1,165 @@
+--- contexte/handoff/ui-theme-tokens/logs/theme.before_b2.py	2026-10-26 11:18:20
++++ src/system/app/theme.py	2026-10-26 11:35:20
+@@ -2,6 +2,7 @@
+ 
+ # Bảng màu được tách khỏi khung CSS để một nguồn duy nhất quyết định màu giao diện.
+ DARK_CYAN = {
++        'light': False,
+         'bg': '#07090E',
+         'surface-rgb': '12 15 23',
+         'surface-2': '#111622',
+@@ -102,7 +103,61 @@
+         'shadow-sm': '0 10px 15px -3px rgba(0,0,0,.4)',
+         'shadow-inset': 'inset 0 2px 4px rgba(0,0,0,.3)',
+ }
+-PALETTES = {"Tối cyan": DARK_CYAN}
++# Các bảng tối chỉ thay token khác để Tối cyan tiếp tục giữ nguyên giao diện B1.
++DARK_GREEN = {**DARK_CYAN,
++    'bg': '#060D0B', 'surface-rgb': '12 24 20', 'surface-2': '#151D1B', 'track-rgb': '21 29 27', 'grid': '#242C29',
++    'faint': '#94A3B8', 'a1': '#34D399', 'a1-text': '#6EE7B7', 'a1-500': '#10B981', 'a1-deep-rgb': '2 44 34',
++    'neon': '#5AF0B3', 'a2': '#2DD4BF', 'a2-600': '#0D9488', 'a2-700': '#0F766E', 'a2-text': '#5EEAD4', 'a2-deep-rgb': '4 47 46',
++    'bg-glow': 'radial-gradient(at 0% 0%, rgb(var(--t2v-ok-500-rgb) / .12) 0, transparent 50%), radial-gradient(at 100% 0%, rgb(20 184 166 / .09) 0, transparent 40%), radial-gradient(at 50% 100%, rgb(5 150 105 / .08) 0, transparent 60%)',
++    'btn-primary-bg': 'linear-gradient(90deg, #34D399, #2DD4BF)', 'btn-primary-fg': '#060D0B',
++    'heat': ['#151D1B', '#0F766E', '#34D399'], 'heat-stroke': '#060D0B', 'heat-text-hi': '#060D0B',
++}
++DARK_ORANGE = {**DARK_CYAN,
++    'bg': '#0B090E', 'surface-rgb': '24 18 32', 'surface-2': '#151219', 'track-rgb': '34 30 38', 'grid': '#2C2830',
++    'a1': '#FB923C', 'a1-text': '#FDBA74', 'a1-500': '#F97316', 'a1-deep-rgb': '67 20 7', 'neon': '#FFB690',
++    'a2': '#FFB783', 'a2-600': '#EA580C', 'a2-700': '#C2410C', 'a2-text': '#FED7AA', 'a2-deep-rgb': '67 20 7',
++    'note-fg': '#38BDF8', 'note-text': '#7DD3FC', 'note-soft-rgb': '186 230 253', 'note-500-rgb': '14 165 233',
++    'mark-fg': '#FDBA74', 'mark-rgb': '249 115 22', 'score-fg': '#FDBA74', 'score-text': '#FED7AA',
++    'score-500-rgb': '251 146 60', 'score-deep-rgb': '67 20 7',
++    'bg-glow': 'radial-gradient(at 0% 0%, rgba(249,115,22,.12) 0, transparent 50%), radial-gradient(at 100% 0%, rgba(225,29,72,.09) 0, transparent 40%), radial-gradient(at 50% 100%, rgba(194,65,12,.08) 0, transparent 60%)',
++    'logo-bg': 'linear-gradient(45deg, #C2410C, #EA580C, #FB923C)',
++    'btn-primary-bg': 'linear-gradient(90deg, #FB923C, #FFB783)', 'btn-primary-fg': '#0B090E',
++    'heat': ['#151219', '#C2410C', '#FB923C'], 'heat-stroke': '#0B090E', 'heat-text-hi': '#0B090E',
++}
++LIGHT = {
++    'light': True, 'bg': '#F8FAFC', 'surface-rgb': '255 255 255', 'surface-2': '#F1F5F9', 'track-rgb': '226 232 240', 'ink-rgb': '15 23 42',
++    'grid': '#E2E8F0', 'text-strong': '#0F172A', 'text-input': '#0F172A', 'text-em': '#1E293B', 'text': '#334155', 'text-2': '#475569',
++    'faint': '#64748B', 'sep': '#64748B', 'selection-fg': '#FFFFFF', 'logo-fg': '#FFFFFF',
++    'a1': '#0E7490', 'a1-text': '#0E7490', 'a1-500': '#06B6D4', 'a1-deep-rgb': '207 250 254', 'neon': '#0891B2',
++    'a2': '#6366F1', 'a2-600': '#4F46E5', 'a2-700': '#4338CA', 'a2-text': '#4338CA', 'a2-deep-rgb': '224 231 255',
++    'ok': '#047857', 'ok-text': '#047857', 'ok-500-rgb': '16 185 129', 'ok-deep-rgb': '209 250 229',
++    'warn': '#B45309', 'warn-text': '#92400E', 'warn-500-rgb': '245 158 11', 'warn-deep-rgb': '254 243 199',
++    'bad': '#BE123C', 'bad-text': '#9F1239', 'bad-500-rgb': '244 63 94',
++    'note-fg': '#0369A1', 'note-text': '#075985', 'note-soft-rgb': '12 74 110', 'note-500-rgb': '14 165 233',
++    'mark-fg': '#92400E', 'mark-rgb': '251 191 36', 'score-fg': '#B45309', 'score-text': '#B45309', 'score-500-rgb': '245 158 11', 'score-deep-rgb': '254 243 199',
++    'bg-glow': 'radial-gradient(at 0% 0%, rgb(99 102 241 / .06) 0, transparent 50%), radial-gradient(at 100% 0%, rgb(var(--t2v-a1-500-rgb) / .05) 0, transparent 40%), radial-gradient(at 50% 100%, rgb(139 92 246 / .04) 0, transparent 60%)',
++    'nav-active-bg': 'linear-gradient(90deg, rgb(var(--t2v-a2-600-rgb) / .12), rgb(var(--t2v-a2-rgb) / .06) 55%, transparent)',
++    'logo-bg': 'linear-gradient(45deg, #4F46E5, #6366F1, #22D3EE)', 'emo-bg': 'linear-gradient(45deg, var(--t2v-a2-600), var(--t2v-a2), var(--t2v-a1-500))',
++    'bar-fill': 'linear-gradient(90deg, var(--t2v-a2), var(--t2v-a1))',
++    'btn-primary-bg': 'linear-gradient(90deg, #0E7490, #4F46E5 60%, #4338CA)', 'btn-primary-fg': '#FFFFFF',
++    'btn-primary-bd': 'rgba(255,255,255,.2)', 'btn-primary-bd-hover': 'rgba(255,255,255,.35)',
++    'btn-primary-shadow': '0 10px 15px -3px rgba(6,182,212,.10)', 'btn-primary-shadow-hover': '0 10px 20px -3px rgba(6,182,212,.12)',
++    'seg-active-bg': 'linear-gradient(90deg, rgba(79,70,229,.10), rgba(6,182,212,.10))',
++    'shadow-lg': '0 25px 50px -12px rgba(15,23,42,.12)', 'shadow-md': '0 20px 25px -5px rgba(15,23,42,.08)',
++    'shadow-sm': '0 10px 15px -3px rgba(15,23,42,.06)', 'shadow-inset': 'inset 0 2px 4px rgba(15,23,42,.06)',
++    'heat': ['#F1F5F9', '#6366F1', '#0E7490'], 'heat-stroke': '#F8FAFC', 'heat-text-hi': '#FFFFFF', 'heat-text-lo': '#0F172A',
++}
++# Nhãn chuyên mục sáng dùng nền nhạt và chữ bậc 800 để tách được từng loại trên thẻ trắng.
++_LIGHT_CATS = {
++    'cyan': ('#155E75', '#ECFEFF', '#A5F3FC'), 'sky': ('#075985', '#F0F9FF', '#BAE6FD'), 'violet': ('#5B21B6', '#F5F3FF', '#DDD6FE'),
++    'amber': ('#92400E', '#FFFBEB', '#FDE68A'), 'rose': ('#9F1239', '#FFF1F2', '#FECDD3'), 'emerald': ('#065F46', '#ECFDF5', '#A7F3D0'),
++    'indigo': ('#3730A3', '#EEF2FF', '#C7D2FE'), 'lime': ('#3F6212', '#F7FEE7', '#D9F99D'), 'pink': ('#9D174D', '#FDF2F8', '#FBCFE8'),
++    'blue': ('#1E40AF', '#EFF6FF', '#BFDBFE'), 'gray': ('#334155', '#F8FAFC', '#E2E8F0'),
++}
++for _tone, (_fg, _bg, _bd) in _LIGHT_CATS.items():
++    LIGHT.update({'cat-' + _tone + '-fg': _fg, 'cat-' + _tone + '-bg': _bg, 'cat-' + _tone + '-bd': _bd})
++
++PALETTES = {"Tối cyan": DARK_CYAN, "Tối xanh lục": DARK_GREEN, "Tối cam": DARK_ORANGE, "Sáng": LIGHT}
+ DEFAULT = "Tối cyan"
+ FONTS_IMPORT = (
+     "\n@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');\n"
+@@ -418,7 +473,36 @@
+ .t2v-ntitle a:hover { color: var(--t2v-a1-text); }
+ .t2v-nsum { font-size: 12px; color: var(--t2v-text-2); font-weight: 300; margin-top: 4px; line-height: 1.55;
+   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
++
++"""
++
++# Ghi đè riêng cho giao diện sáng. Bộ chọn L1–L15, S1, S2 chưa xác minh trên DOM thật vì frontend đóng gói minified; tester cần kiểm tra, nhất là DOM progress/alert/listbox.
++LIGHT_CSS = """
++.stApp, [data-testid="stMarkdownContainer"], [data-testid="stSidebar"] { color: var(--t2v-text); }
++[data-testid="stTextArea"] textarea::placeholder, [data-testid="stTextInput"] input::placeholder { color: var(--t2v-text-2); opacity: 1; }
++[data-baseweb="select"] > div, [data-baseweb="select"] input { color: var(--t2v-text-input); }
++[data-baseweb="select"] svg { color: var(--t2v-text-2); fill: currentColor; }
++/* :has() giới hạn khung listbox để tooltip help không bị sáng. */
++[data-baseweb="popover"]:has(ul[role="listbox"]) > div, ul[role="listbox"] { background: rgb(var(--t2v-surface-rgb) / 1); border: 1px solid rgb(var(--t2v-ink-rgb) / .1); box-shadow: var(--t2v-shadow-sm); }
++ul[role="listbox"] li[role="option"] { color: var(--t2v-text); }
++ul[role="listbox"] li[role="option"]:hover, ul[role="listbox"] li[role="option"][aria-selected="true"]:not([data-selected="true"]) { background: rgb(var(--t2v-ink-rgb) / .05); }
++ul[role="listbox"] li[role="option"][aria-selected="true"] { background: rgb(var(--t2v-a1-deep-rgb) / .6); color: var(--t2v-a1-text); }
++[data-testid="stExpander"] summary svg, [data-testid="stExpander"] summary [data-testid="stIconMaterial"] { color: var(--t2v-text-2); }
++[data-testid="stSpinner"], [data-testid="stSpinner"] p { color: var(--t2v-text); }
++[data-testid="stProgress"] p { color: var(--t2v-text); }
++/* Chưa xác minh DOM của thanh rãnh progress trên Streamlit hiện hành. */
++[data-testid="stProgress"] > div > div { background: rgb(var(--t2v-ink-rgb) / .08); }
++[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) { background: rgb(var(--t2v-note-500-rgb) / .08); border-color: rgb(var(--t2v-note-500-rgb) / .3); color: var(--t2v-note-text); }
++[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) [data-testid="stAlertContentInfo"], [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) svg { color: var(--t2v-note-fg); }
++[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) { background: rgb(var(--t2v-warn-500-rgb) / .10); border-color: rgb(var(--t2v-warn-500-rgb) / .3); color: var(--t2v-warn-text); }
++[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) svg { color: var(--t2v-warn); }
++[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"], [data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] { color: var(--t2v-text-2); }
++"""
+ 
++# Hai điểm Streamlit/BaseWeb vẫn lấy màu cyan từ config nếu không được đồng bộ với bảng.
++SHARED_B2 = """
++[data-testid="stProgress"] [role="progressbar"] > div { background: var(--t2v-a1); }
++[data-baseweb="select"] > div:focus-within { border-color: var(--t2v-a1) !important; }
+ """
+ 
+ def _root(palette):
+@@ -437,7 +521,9 @@
+ 
+ def css(name):
+     """Ghép CSS bằng nối chuỗi để dấu ngoặc CSS được giữ nguyên và font nạp trước quy tắc."""
+-    return "<style>" + FONTS_IMPORT + _root(_palette(name)) + SKELETON + "</style>"
++    palette = _palette(name)
++    light_css = LIGHT_CSS if palette.get("light") is True else ""
++    return "<style>" + FONTS_IMPORT + _root(palette) + SKELETON + SHARED_B2 + light_css + "</style>"
+ 
+ 
+ def _palette(name):
+@@ -461,3 +547,7 @@
+     """Trả màu heatmap từ palette để dải và chữ theo bảng màu; các giá trị chỉ dùng trong Python."""
+     palette = _palette(name)
+     return {"range": palette["heat"], "stroke": palette["heat-stroke"], "text_hi": palette["heat-text-hi"], "text_lo": palette["heat-text-lo"]}
++
++# Bảo vệ thứ tự menu và tính tương thích của token giữa các bảng.
++assert list(PALETTES) == ["Tối cyan", "Tối xanh lục", "Tối cam", "Sáng"]
++assert all(set(palette) == set(DARK_CYAN) for palette in PALETTES.values())
+--- contexte/handoff/ui-theme-tokens/logs/streamlit_app.before_b2.py	2026-10-26 11:18:20
++++ src/system/app/streamlit_app.py	2026-10-26 11:31:09
+@@ -43,7 +43,8 @@
+ st.set_page_config(page_title="Trans2Vec News", layout="wide")
+ 
+ # Khung CSS và token màu được quản lý tập trung trong theme.py.
+-st.html(theme.css(theme.DEFAULT))
++name = st.session_state.get("t2v_palette", theme.DEFAULT)
++st.html(theme.css(name))
+ 
+ 
+ # ===================================================================== tiện ích HTML
+@@ -559,7 +560,7 @@
+         cm = cms[cms.kind == kind].copy()
+         cm["tỉ lệ"] = cm["n"] / cm.groupby("true_code")["n"].transform("sum")
+         base = alt.Chart(cm).encode(x=alt.X("pred_code:N", title="Dự đoán"), y=alt.Y("true_code:N", title="Thực tế"))
+-        heat_colors = theme.heat(theme.DEFAULT)
++        heat_colors = theme.heat(name)
+         heat = base.mark_rect(stroke=heat_colors["stroke"], strokeWidth=2, cornerRadius=3).encode(
+             color=alt.Color("tỉ lệ:Q", scale=alt.Scale(range=heat_colors["range"]),
+                             legend=alt.Legend(format=".0%")),
+@@ -567,7 +568,7 @@
+         # ô đường chéo nền sáng → chữ tối; ô lỗi nền tối → chữ sáng, ẩn ô < 20 bài cho đỡ rối
+         text = base.transform_filter("datum.n >= 20").mark_text(font="JetBrains Mono", fontSize=10).encode(
+             text="n:Q", color=alt.condition("datum['tỉ lệ'] > 0.5", alt.value(heat_colors["text_hi"]), alt.value(heat_colors["text_lo"])))
+-        st.altair_chart(theme.chart((heat + text).properties(height=380), theme.DEFAULT), width="stretch", theme=None)
++        st.altair_chart(theme.chart((heat + text).properties(height=380), name), width="stretch", theme=None)
+     with b.container(key="card_perclass"):
+         cat = clf.cat_name
+         if kind not in pcs:  # lần chạy chưa có dòng prediction
+@@ -767,4 +768,5 @@
+         f'<div class="it"><div><b>{a}</b><span class="t2v-tag {c}">{t}</span></div><p>{d}</p></div>' for a, t, c, d in
+         [("MariaDB 11.8", "SQL", "", "Nguồn dữ liệu gốc, vector"), ("Manticore Search", "Search", "",
+          "Chỉ mục BM25 và HNSW"), ("Python", "NLP", "i", "pyvi · gensim · LR · Streamlit")]) + "</div>")
++    st.selectbox("Bảng màu", list(theme.PALETTES), key="t2v_palette")
+ PAGES[page][0]()

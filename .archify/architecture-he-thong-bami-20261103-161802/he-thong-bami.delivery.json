@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9d590c14-f3bf-4d90-80b7-98303bfcf65f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/.archify/architecture-he-thong-bami-20261103-161802/candidate.json",
+  "output": "/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/.archify/architecture-he-thong-bami-20261103-161802/he-thong-bami.html",
+  "specification": {
+    "sha256": "2c29c627d0f652b0f98aaa23695b299da83f59a4bfd62f23f81341333f5952f7",
+    "bytes": 14094
+  },
+  "artifact": {
+    "sha256": "952fb56d0d1926f9b81ea04ff6f4b2776981f20fa8654188f08ab9e2fd251834",
+    "bytes": 856552
+  }
+}

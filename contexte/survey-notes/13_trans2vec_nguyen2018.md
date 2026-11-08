@@ -9,7 +9,7 @@
 | **IEEE** | D. Nguyen, T. D. Nguyen, W. Luo, and S. Venkatesh, "Trans2Vec: Learning transaction embedding via items and frequent itemsets," in *Advances in Knowledge Discovery and Data Mining (PAKDD 2018)*, LNAI vol. 10939. Cham: Springer, 2018, pp. 361–372, doi: 10.1007/978-3-319-93040-4_29. |
 | Đơn vị | Center for Pattern Recognition and Data Analytics (PRaDA), Deakin University, Úc |
 | Loại | Hội nghị KDD hạng tốt (PAKDD), bài 12 trang |
-| File | `sources/papers/[13] Tran2Vec-nguyen2018.pdf` |
+| File | `sources/papers/13_2018_Trans2Vec.pdf` |
 
 ## 2. Bài toán và động lực
 

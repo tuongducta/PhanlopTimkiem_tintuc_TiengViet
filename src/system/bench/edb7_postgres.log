@@ -1,0 +1,63 @@
+Chép dữ liệu sang PostgreSQL
+  category: 10 dòng, 0 s
+  category: xong 10 dòng
+  article: xong 84,132 dòng
+  item: xong 135,546 dòng
+  article_item: 500,000 dòng, 17 s
+  article_item: 1,000,000 dòng, 19 s
+  article_item: 1,500,000 dòng, 20 s
+  article_item: 2,000,000 dòng, 22 s
+  article_item: 2,500,000 dòng, 23 s
+  article_item: 3,000,000 dòng, 24 s
+  article_item: 3,500,000 dòng, 26 s
+  article_item: 4,000,000 dòng, 28 s
+  article_item: xong 4,146,151 dòng
+{'load_s': 49.43587923049927, 'index_s': 1.7653088569641113}
+SELECT 1 mariadb: p50=0.231 ms
+SELECT 1 postgres: p50=0.227 ms
+Q1 vòng 1 mariadb: p50=0.28 ms
+Q1 vòng 1 postgres: p50=0.27 ms
+Q1 vòng 2 mariadb: p50=0.27 ms
+Q1 vòng 2 postgres: p50=0.26 ms
+Q1 vòng 3 mariadb: p50=0.27 ms
+Q1 vòng 3 postgres: p50=0.26 ms
+Q2 vòng 1 mariadb: p50=0.46 ms
+Q2 vòng 1 postgres: p50=0.39 ms
+Q2 vòng 2 mariadb: p50=0.49 ms
+Q2 vòng 2 postgres: p50=0.38 ms
+Q2 vòng 3 mariadb: p50=0.47 ms
+Q2 vòng 3 postgres: p50=0.36 ms
+Q3 vòng 1 mariadb: p50=0.39 ms
+Q3 vòng 1 postgres: p50=0.28 ms
+Q3 vòng 2 mariadb: p50=0.27 ms
+Q3 vòng 2 postgres: p50=0.26 ms
+Q3 vòng 3 mariadb: p50=0.27 ms
+Q3 vòng 3 postgres: p50=0.25 ms
+Q4 vòng 1 mariadb: p50=18221.88 ms
+Q4 vòng 1 postgres: p50=887.03 ms
+Q4 vòng 2 mariadb: p50=18287.58 ms
+Q4 vòng 2 postgres: p50=931.22 ms
+Q4 vòng 3 mariadb: p50=18196.23 ms
+Q4 vòng 3 postgres: p50=899.40 ms
+Q5 vòng 1 mariadb: p50=616.79 ms
+Q5 vòng 1 postgres: p50=80.84 ms
+Q5 vòng 2 mariadb: p50=616.95 ms
+Q5 vòng 2 postgres: p50=83.14 ms
+Q5 vòng 3 mariadb: p50=598.86 ms
+Q5 vòng 3 postgres: p50=78.26 ms
+Q1: kết quả hai engine giống nhau
+Q2: kết quả hai engine giống nhau
+Q3: kết quả hai engine giống nhau
+Q4: kết quả hai engine giống nhau
+Q5: kết quả hai engine giống nhau
+→ system/bench/results/edb6_postgres.json
+Q1 mariadb   n=3000  p50=      0.27 p95=      0.38 same=True
+Q1 postgres  n=3000  p50=      0.26 p95=      0.34 same=True
+Q2 mariadb   n=3000  p50=      0.48 p95=      0.54 same=True
+Q2 postgres  n=3000  p50=      0.38 p95=      0.47 same=True
+Q3 mariadb   n=3000  p50=      0.27 p95=      0.54 same=True
+Q3 postgres  n=3000  p50=      0.26 p95=      0.38 same=True
+Q4 mariadb   n=9     p50=  18221.88 p95=  18361.23 same=True
+Q4 postgres  n=9     p50=    899.40 p95=   1180.28 same=True
+Q5 mariadb   n=9     p50=    602.32 p95=   1560.95 same=True
+Q5 postgres  n=9     p50=     80.84 p95=    136.02 same=True

@@ -21,7 +21,9 @@ tell application "Microsoft Word"
 		set t to t + 1
 	end repeat
 	set d to active document
-	update (table of contents 1 of d)
+	repeat with i from 1 to (count of tables of contents of d)
+		update (table of contents i of d)
+	end repeat
 	save as d file name "$W/$N.pdf" file format format PDF
 	close d saving no
 end tell

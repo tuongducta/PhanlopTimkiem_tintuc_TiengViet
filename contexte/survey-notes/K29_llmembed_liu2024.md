@@ -8,7 +8,7 @@
 | **IEEE** | C. Liu, H. Zhang, K. Zhao, X. Ju, and L. Yang, "LLMEmbed: Rethinking lightweight LLM's genuine function in text classification," in *Proc. 62nd Annu. Meeting Assoc. Comput. Linguistics (ACL) (Volume 1: Long Papers)*, Bangkok, Thailand, Aug. 2024, pp. 7994–8004. *(DOI ACL Anthology cần tra ở GĐ11.)* |
 | Đơn vị | Systems Engineering Institute, AMS, Bắc Kinh; State Key Lab of Mathematical Engineering and Advanced Computing |
 | Mã nguồn | github.com/ChunLiu-cs/LLMEmbed-ACL2024 |
-| File | `sources/papers/Paper_KDD_Data/29.pdf` |
+| File | `sources/papers/20_2024_LLMEmbed.pdf` |
 
 ## 2. Bài toán và động lực
 - Phân loại văn bản bằng **prompt** (ICL, CoT, CARP) tốt với LLM rất lớn (GPT-3 175B), nhưng **kém và rất tốn kém** với LLM nhẹ có thể triển khai cục bộ (LLaMA2-7B). Chúng còn chạy tuần tự và dễ ảo giác.

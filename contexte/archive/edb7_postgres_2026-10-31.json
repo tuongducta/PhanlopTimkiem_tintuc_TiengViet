@@ -1,0 +1,235 @@
+{
+ "rows": [
+  {
+   "query": "Q1",
+   "engine": "mariadb",
+   "n": 3000,
+   "same_result": true,
+   "p50_ms": 0.2722910139709711,
+   "p95_ms": 0.38284843321889633,
+   "mean_ms": 0.29323195580703515,
+   "qps_1thread": 3410.2695159802506
+  },
+  {
+   "query": "Q1",
+   "engine": "postgres",
+   "n": 3000,
+   "same_result": true,
+   "p50_ms": 0.26299990713596344,
+   "p95_ms": 0.3393897088244557,
+   "mean_ms": 0.2794932492543012,
+   "qps_1thread": 3577.9039481920895
+  },
+  {
+   "query": "Q2",
+   "engine": "mariadb",
+   "n": 3000,
+   "same_result": true,
+   "p50_ms": 0.47504156827926636,
+   "p95_ms": 0.5361659452319145,
+   "mean_ms": 0.4633457671540479,
+   "qps_1thread": 2158.215464321985
+  },
+  {
+   "query": "Q2",
+   "engine": "postgres",
+   "n": 3000,
+   "same_result": true,
+   "p50_ms": 0.3766670124605298,
+   "p95_ms": 0.47355021815747017,
+   "mean_ms": 0.3972138593283792,
+   "qps_1thread": 2517.5355202631376
+  },
+  {
+   "query": "Q3",
+   "engine": "mariadb",
+   "n": 3000,
+   "same_result": true,
+   "p50_ms": 0.2742710057646036,
+   "p95_ms": 0.5389367230236529,
+   "mean_ms": 0.3244013298923771,
+   "qps_1thread": 3082.601419457061
+  },
+  {
+   "query": "Q3",
+   "engine": "postgres",
+   "n": 3000,
+   "same_result": true,
+   "p50_ms": 0.2616045530885458,
+   "p95_ms": 0.37953123683109863,
+   "mean_ms": 0.28169348160736263,
+   "qps_1thread": 3549.9578985425233
+  },
+  {
+   "query": "Q4",
+   "engine": "mariadb",
+   "n": 9,
+   "same_result": true,
+   "p50_ms": 18221.88129206188,
+   "p95_ms": 18361.226716684178,
+   "mean_ms": 18243.24306514528,
+   "qps_1thread": 0.05481481534993934
+  },
+  {
+   "query": "Q4",
+   "engine": "postgres",
+   "n": 9,
+   "same_result": true,
+   "p50_ms": 899.395750137046,
+   "p95_ms": 1180.2768501453102,
+   "mean_ms": 983.9279257381955,
+   "qps_1thread": 1.0163346052504265
+  },
+  {
+   "query": "Q5",
+   "engine": "mariadb",
+   "n": 9,
+   "same_result": true,
+   "p50_ms": 602.3244999814779,
+   "p95_ms": 1560.9511917922641,
+   "mean_ms": 783.6981712995718,
+   "qps_1thread": 1.2760014462477878
+  },
+  {
+   "query": "Q5",
+   "engine": "postgres",
+   "n": 9,
+   "same_result": true,
+   "p50_ms": 80.83854196593165,
+   "p95_ms": 136.0221499111503,
+   "mean_ms": 90.74990288354456,
+   "qps_1thread": 11.019295538897236
+  }
+ ],
+ "baseline_select1": {
+  "mariadb": {
+   "p50_ms": 0.23129151668399572,
+   "p95_ms": 0.30028749024495466,
+   "mean_ms": 0.2574429955566302,
+   "qps_1thread": 3884.35505047574
+  },
+  "postgres": {
+   "p50_ms": 0.22683350834995508,
+   "p95_ms": 0.2554682898335159,
+   "mean_ms": 0.23290927906055003,
+   "qps_1thread": 4293.517218521926
+  }
+ },
+ "build": {
+  "load_s": 49.43587923049927,
+  "index_s": 1.7653088569641113
+ },
+ "sizes": {
+  "mariadb_bytes": {
+   "article": 1495859200,
+   "article_item": 316063744,
+   "item": 10518528,
+   "category": 32768
+  },
+  "postgres_bytes": {
+   "category": 73728,
+   "article": 459595776,
+   "item": 15015936,
+   "article_item": 405389312
+  }
+ },
+ "plans": {
+  "Q1": {
+   "postgres": [
+    "Index Scan using article_pkey on article  (cost=0.29..8.31 rows=1 width=115)",
+    "  Index Cond: (id = 42997)"
+   ],
+   "mariadb": [
+    "(1, 'SIMPLE', 'article', 'const', 'PRIMARY', 'PRIMARY', '4', 'const', '1', '')"
+   ]
+  },
+  "Q2": {
+   "postgres": [
+    "Sort  (cost=485.98..486.10 rows=49 width=13)",
+    "  Sort Key: ai.rnk",
+    "  ->  Nested Loop  (cost=0.72..484.60 rows=49 width=13)",
+    "        ->  Index Scan using article_item_pkey on article_item ai  (cost=0.43..93.29 rows=49 width=6)",
+    "              Index Cond: (article_id = 42997)",
+    "        ->  Index Scan using item_pkey on item i  (cost=0.29..7.99 rows=1 width=15)",
+    "              Index Cond: (id = ai.item_id)"
+   ],
+   "mariadb": [
+    "(1, 'SIMPLE', 'ai', 'ref', 'PRIMARY,ix_item_article', 'PRIMARY', '4', 'const', '50', 'Using where; Using filesort')",
+    "(1, 'SIMPLE', 'i', 'eq_ref', 'PRIMARY', 'PRIMARY', '3', 'trans2vec.ai.item_id', '1', '')"
+   ]
+  },
+  "Q3": {
+   "postgres": [
+    "Aggregate  (cost=13.77..13.78 rows=1 width=8)",
+    "  ->  Index Only Scan using ix_item_article on article_item  (cost=0.43..13.10 rows=267 width=0)",
+    "        Index Cond: (item_id = '17311'::smallint)"
+   ],
+   "mariadb": [
+    "(1, 'SIMPLE', 'article_item', 'ref', 'ix_item_article', 'ix_item_article', '3', 'const', '323', 'Using index')"
+   ]
+  },
+  "Q4": {
+   "postgres": [
+    "Sort  (cost=729495.72..732884.37 rows=1355460 width=30)",
+    "  Sort Key: t.code, t.rk",
+    "  ->  Subquery Scan on t  (cost=482525.31..526577.74 rows=1355460 width=30)",
+    "        ->  WindowAgg  (cost=482525.31..513023.14 rows=1355460 width=36)",
+    "              Run Condition: (row_number() OVER (?) <= 20)",
+    "              ->  Sort  (cost=482525.29..485913.94 rows=1355460 width=28)",
+    "                    Sort Key: c.id, (count(*)) DESC, i.token COLLATE \"C\"",
+    "                    ->  HashAggregate  (cost=246569.00..279607.31 rows=1355460 width=28)",
+    "                          Group Key: c.id, i.id",
+    "                          Planned Partitions: 32",
+    "                          ->  Hash Join  (cost=19920.19..122912.38 rows=1662610 width=20)",
+    "                                Hash Cond: (a.category_id = c.id)",
+    "                                ->  Hash Join  (cost=19918.96..116697.15 rows=1662610 width=17)",
+    "                                      Hash Cond: (ai.item_id = i.id)",
+    "                                      ->  Hash Join  (cost=15263.18..94024.88 rows=1662610 width=6)",
+    "                                            Hash Cond: (ai.article_id = a.id)",
+    "                                            ->  Seq Scan on article_item ai  (cost=0.00..67877.51 rows=4146151 width=8)",
+    "                                            ->  Hash  (cost=14841.47..14841.47 rows=33737 width=6)",
+    "                                                  ->  Bitmap Heap Scan on article a  (cost=381.75..14841.47 rows=33737 width=6)",
+    "                                                        Recheck Cond: (split = 'train'::text)",
+    "                                                        ->  Bitmap Index Scan on ix_split_cat  (cost=0.00..373.32 rows=33737 width=0)",
+    "                                                              Index Cond: (split = 'train'::text)",
+    "                                      ->  Hash  (cost=2299.46..2299.46 rows=135546 width=15)",
+    "                                            ->  Seq Scan on item i  (cost=0.00..2299.46 rows=135546 width=15)",
+    "                                ->  Hash  (cost=1.10..1.10 rows=10 width=5)",
+    "                                      ->  Seq Scan on category c  (cost=0.00..1.10 rows=10 width=5)",
+    "JIT:",
+    "  Functions: 37",
+    "  Options: Inlining true, Optimization true, Expressions true, Deforming true"
+   ],
+   "mariadb": [
+    "(1, 'PRIMARY', '<derived2>', 'ALL', None, None, None, None, '1141210', 'Using where; Using filesort')",
+    "(2, 'DERIVED', 'c', 'index', 'PRIMARY', 'code', '8', None, '10', 'Using index; Using temporary; Using filesort')",
+    "(2, 'DERIVED', 'a', 'ref', 'PRIMARY,ix_split_cat,fk_article_cat', 'ix_split_cat', '2', 'const,trans2vec.c.id', '2329', 'Using where; Using index')",
+    "(2, 'DERIVED', 'ai', 'ref', 'PRIMARY,ix_item_article', 'PRIMARY', '4', 'trans2vec.a.id', '49', '')",
+    "(2, 'DERIVED', 'i', 'eq_ref', 'PRIMARY', 'PRIMARY', '3', 'trans2vec.ai.item_id', '1', '')"
+   ]
+  },
+  "Q5": {
+   "postgres": [
+    "Aggregate  (cost=95548.22..95548.23 rows=1 width=8)",
+    "  ->  Nested Loop  (cost=0.72..93948.46 rows=639902 width=4)",
+    "        ->  Index Scan using article_pkey on article te  (cost=0.29..16536.05 rows=50395 width=21)",
+    "              Filter: (split = 'test'::text)",
+    "        ->  Memoize  (cost=0.43..1.59 rows=1 width=17)",
+    "              Cache Key: te.body_md5",
+    "              Cache Mode: logical",
+    "              ->  Index Scan using ix_body_md5 on article tr  (cost=0.42..1.58 rows=1 width=17)",
+    "                    Index Cond: (body_md5 = te.body_md5)",
+    "                    Filter: (split = 'train'::text)"
+   ],
+   "mariadb": [
+    "(1, 'SIMPLE', 'te', 'ref', 'ix_split_cat,ix_body_md5', 'ix_split_cat', '1', 'const', '44251', 'Using index condition; Using where')",
+    "(1, 'SIMPLE', 'tr', 'ref', 'ix_split_cat,ix_body_md5', 'ix_body_md5', '17', 'trans2vec.te.body_md5', '1', 'Using where')"
+   ]
+  }
+ },
+ "versions": {
+  "mariadb": "11.8.9-MariaDB-ubu2404",
+  "postgres": "PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+ },
+ "rounds": 3
+}

@@ -1,0 +1,102 @@
+09:33:59 finetune arm64 thiết_bị=mps torch=2.15.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 7748.95it/s]
+[1mRobertaForSequenceClassification LOAD REPORT[0m from: Qualcomm-AI-Research/BamiBERT
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.decoder.bias       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+09:35:48 epoch 1 bước 100/3798 loss=0.8884 đã chạy 2 phút
+09:37:27 epoch 1 bước 200/3798 loss=0.4873 đã chạy 3 phút
+09:39:06 epoch 1 bước 300/3798 loss=0.2262 đã chạy 5 phút
+09:40:44 epoch 1 bước 400/3798 loss=0.2377 đã chạy 7 phút
+09:42:22 epoch 1 bước 500/3798 loss=0.5263 đã chạy 8 phút
+09:44:01 epoch 1 bước 600/3798 loss=0.3971 đã chạy 10 phút
+09:45:41 epoch 1 bước 700/3798 loss=0.0518 đã chạy 12 phút
+09:47:23 epoch 1 bước 800/3798 loss=0.0571 đã chạy 13 phút
+09:49:02 epoch 1 bước 900/3798 loss=0.8959 đã chạy 15 phút
+09:50:45 epoch 1 bước 1000/3798 loss=0.5983 đã chạy 17 phút
+09:52:27 epoch 1 bước 1100/3798 loss=0.5103 đã chạy 18 phút
+09:55:31 epoch 1 bước 1200/3798 loss=0.0226 đã chạy 21 phút
+09:57:58 epoch 1 bước 1300/3798 loss=0.0653 đã chạy 24 phút
+10:00:28 epoch 1 bước 1400/3798 loss=0.0324 đã chạy 26 phút
+10:02:10 epoch 1 bước 1500/3798 loss=0.0167 đã chạy 28 phút
+10:03:47 epoch 1 bước 1600/3798 loss=0.0369 đã chạy 30 phút
+10:05:24 epoch 1 bước 1700/3798 loss=0.2241 đã chạy 31 phút
+10:07:02 epoch 1 bước 1800/3798 loss=0.0208 đã chạy 33 phút
+10:08:52 epoch 1 bước 1900/3798 loss=0.0116 đã chạy 35 phút
+10:10:30 epoch 1 bước 2000/3798 loss=0.2751 đã chạy 36 phút
+10:12:07 epoch 1 bước 2100/3798 loss=0.4214 đã chạy 38 phút
+10:13:45 epoch 1 bước 2200/3798 loss=0.0146 đã chạy 40 phút
+10:15:22 epoch 1 bước 2300/3798 loss=0.4196 đã chạy 41 phút
+10:17:18 epoch 1 bước 2400/3798 loss=0.8398 đã chạy 43 phút
+10:19:56 epoch 1 bước 2500/3798 loss=0.5190 đã chạy 46 phút
+10:21:40 epoch 1 bước 2600/3798 loss=0.1359 đã chạy 48 phút
+10:23:30 epoch 1 bước 2700/3798 loss=0.0093 đã chạy 49 phút
+10:25:24 epoch 1 bước 2800/3798 loss=0.5887 đã chạy 51 phút
+10:27:04 epoch 1 bước 2900/3798 loss=1.0643 đã chạy 53 phút
+10:28:40 epoch 1 bước 3000/3798 loss=0.5355 đã chạy 55 phút
+10:30:18 epoch 1 bước 3100/3798 loss=0.0079 đã chạy 56 phút
+10:31:59 epoch 1 bước 3200/3798 loss=0.7678 đã chạy 58 phút
+10:33:42 epoch 1 bước 3300/3798 loss=0.0076 đã chạy 60 phút
+10:35:29 epoch 1 bước 3400/3798 loss=0.3058 đã chạy 61 phút
+10:37:06 epoch 1 bước 3500/3798 loss=0.7629 đã chạy 63 phút
+10:38:42 epoch 1 bước 3600/3798 loss=0.8293 đã chạy 65 phút
+10:40:22 epoch 1 bước 3700/3798 loss=0.0095 đã chạy 66 phút
+10:43:22 {'epoch': 1, 'val_macro_f1': 0.917981762780391, 'elapsed_s': 4156.0881152153015}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.43it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.41it/s]
+10:45:09 epoch 2 bước 100/3798 loss=0.0080 đã chạy 71 phút
+10:46:48 epoch 2 bước 200/3798 loss=0.0247 đã chạy 73 phút
+10:48:26 epoch 2 bước 300/3798 loss=0.0041 đã chạy 74 phút
+10:50:03 epoch 2 bước 400/3798 loss=0.0080 đã chạy 76 phút
+10:51:39 epoch 2 bước 500/3798 loss=0.0072 đã chạy 78 phút
+10:53:15 epoch 2 bước 600/3798 loss=0.0096 đã chạy 79 phút
+10:54:55 epoch 2 bước 700/3798 loss=0.0473 đã chạy 81 phút
+10:56:35 epoch 2 bước 800/3798 loss=0.0174 đã chạy 82 phút
+10:58:12 epoch 2 bước 900/3798 loss=0.7627 đã chạy 84 phút
+10:59:49 epoch 2 bước 1000/3798 loss=0.0033 đã chạy 86 phút
+11:01:27 epoch 2 bước 1100/3798 loss=0.6327 đã chạy 87 phút
+11:03:03 epoch 2 bước 1200/3798 loss=0.3028 đã chạy 89 phút
+11:04:41 epoch 2 bước 1300/3798 loss=0.0043 đã chạy 91 phút
+11:06:17 epoch 2 bước 1400/3798 loss=0.4772 đã chạy 92 phút
+11:07:53 epoch 2 bước 1500/3798 loss=0.4619 đã chạy 94 phút
+11:09:30 epoch 2 bước 1600/3798 loss=0.0065 đã chạy 95 phút
+11:11:06 epoch 2 bước 1700/3798 loss=0.7755 đã chạy 97 phút
+11:12:43 epoch 2 bước 1800/3798 loss=0.1344 đã chạy 99 phút
+11:14:19 epoch 2 bước 1900/3798 loss=0.0050 đã chạy 100 phút
+11:15:56 epoch 2 bước 2000/3798 loss=0.0450 đã chạy 102 phút
+11:17:34 epoch 2 bước 2100/3798 loss=0.1875 đã chạy 103 phút
+11:19:10 epoch 2 bước 2200/3798 loss=0.2300 đã chạy 105 phút
+11:20:46 epoch 2 bước 2300/3798 loss=0.0105 đã chạy 107 phút
+11:22:22 epoch 2 bước 2400/3798 loss=0.0037 đã chạy 108 phút
+11:23:59 epoch 2 bước 2500/3798 loss=0.0033 đã chạy 110 phút
+11:25:35 epoch 2 bước 2600/3798 loss=0.2602 đã chạy 111 phút
+11:27:11 epoch 2 bước 2700/3798 loss=0.0051 đã chạy 113 phút
+11:28:47 epoch 2 bước 2800/3798 loss=0.0032 đã chạy 115 phút
+11:30:24 epoch 2 bước 2900/3798 loss=0.8887 đã chạy 116 phút
+11:32:01 epoch 2 bước 3000/3798 loss=0.0042 đã chạy 118 phút
+11:33:39 epoch 2 bước 3100/3798 loss=0.0036 đã chạy 120 phút
+11:35:17 epoch 2 bước 3200/3798 loss=0.0136 đã chạy 121 phút
+11:36:55 epoch 2 bước 3300/3798 loss=0.3267 đã chạy 123 phút
+11:38:35 epoch 2 bước 3400/3798 loss=0.0801 đã chạy 124 phút
+11:40:14 epoch 2 bước 3500/3798 loss=0.0295 đã chạy 126 phút
+11:42:23 epoch 2 bước 3600/3798 loss=0.8983 đã chạy 128 phút
+11:59:41 epoch 2 bước 3700/3798 loss=0.0038 đã chạy 146 phút
+12:12:40 {'epoch': 2, 'val_macro_f1': 0.9327720987192427, 'elapsed_s': 9514.518482208252}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.54it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.51it/s]
+12:31:39 epoch 3 bước 100/3798 loss=0.0018 đã chạy 178 phút
+12:33:59 epoch 3 bước 200/3798 loss=0.2685 đã chạy 180 phút
+12:51:44 epoch 3 bước 300/3798 loss=0.0036 đã chạy 198 phút
+12:53:42 epoch 3 bước 400/3798 loss=0.7121 đã chạy 200 phút

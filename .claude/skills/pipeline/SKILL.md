@@ -15,7 +15,9 @@ Bạn là **phiên điều phối**. Bạn không tự làm việc của các ag
 **Vòng sửa:** đưa phát hiện của reviewer vào phiếu developer; con số tự ước lượng (độ rộng, ngưỡng) phải nêu rõ trong phiếu là "chưa kiểm". Tester ghi số đo bố cục ngay từ vòng đầu để có mốc so.
 
 ## 1. Vòng lặp cho mỗi bước
-Trước **mỗi** agent, trình phiếu duyệt rồi hỏi bằng AskUserQuestion (lựa chọn: Duyệt · Sửa phạm vi · Bỏ qua bước · Dừng):
+**Khi nào hỏi duyệt (người dùng chốt 26/10):** chỉ hỏi khi thay đổi lớn: lượt developer sửa nhiều file hoặc phần lớn một file nguồn, đổi DDL/CSDL, thay đổi khó hoàn tác, tải mạng, cài thư viện. Architect, spec-writer, code-reviewer, tester, vòng sửa nhỏ (vài dòng) và cập nhật tài liệu thì **chạy luôn**. Vẫn ghi phiếu vào log (cột "Người duyệt" ghi "tự chạy theo quy tắc 26/10") và báo kết quả sau mỗi bước. Cổng 0 vẫn hỏi một lần để chốt các bước.
+
+Khi cần hỏi, trình phiếu duyệt rồi hỏi bằng AskUserQuestion (lựa chọn: Duyệt · Sửa phạm vi · Bỏ qua bước · Dừng):
 
 ```
 ── Phiếu duyệt · Bước <i>/<n> · <agent> ──

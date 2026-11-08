@@ -8,7 +8,7 @@
 | **IEEE** | T. H. Huong, D. T. C. Lai, K. Tran-Trung, and V. T. Hoang, "Sentiment analysis based on word vector representation for short comments in Vietnamese language," in *Proc. 9th NAFOSTED Conf. Information and Computer Science (NICS)*, Ho Chi Minh City, Vietnam, 2022, pp. 165–169, doi: 10.1109/NICS56915.2022.10013426. |
 | Đơn vị | ĐH Mở TP.HCM (cùng nhóm Vinh Truong Hoang với [4]); Universiti Brunei Darussalam |
 | Ghi chú tên | Tác giả đầu ghi "Thien Ho Huong" (thứ tự kiểu phương Tây). Họ cần xác minh khi trích dẫn |
-| File | `[8] WordVector-VN-Sentiment-huong2022.pdf` |
+| File | `sources/papers/08_2022_WordVector-VN-Sentiment.pdf` |
 
 ## 2. Bài toán
 - Phân loại cảm xúc (tích cực/tiêu cực) bình luận ẩm thực tiếng Việt.

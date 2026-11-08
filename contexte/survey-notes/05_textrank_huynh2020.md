@@ -7,7 +7,7 @@
 |---|---|
 | **IEEE** | H. T. Huynh, N. Duong-Trung, X. S. Ha, N. Q. T. Tang, H. X. Huynh, and D. Q. Truong, "Automatic keywords-based classification of Vietnamese texts," in *Proc. 2020 RIVF Int. Conf. Computing and Communication Technologies (RIVF)*, 2020, pp. 1–3, doi: 10.1109/RIVF48685.2020.9140761. *(Đã xác minh qua Crossref, 08/10/2026. Bài mời; bản mở rộng: "Vietnamese text classification with TextRank and Jaccard similarity coefficient," ASTESJ, vol. 5, no. 6, pp. 363–369, 2020, doi: 10.25046/aj050644.)* |
 | Đơn vị | ĐH Cần Thơ, ĐH FPT Cần Thơ, NTUST (Đài Loan) |
-| File | `[5] VN-KeywordsClassification-TextRank-huynh2020.pdf` (3 trang) |
+| File | `sources/papers/05_2020_VN-KeywordsClassification-TextRank.pdf` (3 trang) |
 
 ## 2. Động lực
 - Con người phân loại tài liệu bằng cách **lướt các từ quan trọng**, không đọc toàn văn. Vì vậy chỉ cần trích từ khóa đại diện là đủ để xác định chủ đề.

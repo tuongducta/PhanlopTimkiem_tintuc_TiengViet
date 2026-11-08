@@ -7,7 +7,7 @@
 |---|---|
 | **APA/IEEE** | T. D. Nguyen, D. M. Nguyen, H. M. Nguyen, and T. Q. G. Nguyen, "Topic classification of Vietnamese product reviews in e-commerce using PhoBERT," *Journal of Marketing Analytics*, vol. 13, pp. 371–385, 2025, doi: 10.1057/s41270-025-00402-w. |
 | Loại | Tạp chí Springer Nature (thiên về marketing), 15 trang |
-| File | `[10] PhoBERT-TopicClassification-Shopee-nguyen2025.pdf` |
+| File | `sources/papers/10_2025_PhoBERT-TopicClassification-Shopee.pdf` |
 
 ## 2. Bài toán
 - Phân loại chủ đề review sản phẩm Shopee để doanh nghiệp xác định vấn đề của khách hàng.

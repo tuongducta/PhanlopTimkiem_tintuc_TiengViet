@@ -1,0 +1,3 @@
+Chưa hoàn tất yêu cầu: `b1_equiv_check.py` vẫn chưa đạt `GIỐNG HỆT: True`, nên không thể báo cáo các kiểm tra như đã qua. Tôi đã xác định được nhiều quy tắc còn lệch do ánh xạ sai biến RGB, nhưng chưa sửa xong hai file trong phạm vi.
+
+Các thay đổi sẵn có trong workspace gồm [theme.py](/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/src/system/app/theme.py) và [streamlit_app.py](/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/src/system/app/streamlit_app.py); tôi không hoàn tất việc sửa chúng trong lượt này.

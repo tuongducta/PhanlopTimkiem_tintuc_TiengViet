@@ -7,7 +7,7 @@
 |---|---|
 | **IEEE** | V. C. D. Hoang, D. Dinh, N. L. Nguyen, and H. Q. Ngo, "A comparative study on Vietnamese text classification methods," in *Proc. IEEE Int. Conf. Research, Innovation and Vision for the Future (RIVF)*, Hanoi, Vietnam, 2007, pp. 267–273. |
 | Đơn vị | ĐH KHTN và ĐH CNTT, ĐHQG TP.HCM |
-| File | `[1] VN-TextClassification-Comparative-hoang2007.pdf` (bản scan có lớp OCR, nhiều hình bị lỗi chữ) |
+| File | `sources/papers/01_2007_VN-TextClassification-Comparative.pdf` (bản scan có lớp OCR, nhiều hình bị lỗi chữ) |
 
 ## 2. Bài toán và động lực
 - Năm 2007, nghiên cứu phân loại văn bản tiếng Việt còn ít; thường dùng **tập dữ liệu nhỏ (50–100 file mỗi chủ đề) và không công khai**, nên không có "gold standard" để so sánh.

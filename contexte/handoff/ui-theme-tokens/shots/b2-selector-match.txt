@@ -1,0 +1,31 @@
+0  KHÔNG KHỚP [data-testid="stProgress"] [role="progressbar"] > div
+0  KHÔNG KHỚP [data-baseweb="select"] > div:focus-within
+1   .stApp
+22  [data-testid="stMarkdownContainer"]
+1   [data-testid="stSidebar"]
+1   [data-testid="stTextArea"] textarea::placeholder
+1   [data-testid="stTextInput"] input::placeholder
+0  KHÔNG KHỚP [data-baseweb="select"] > div
+0  KHÔNG KHỚP [data-baseweb="select"] input
+0  KHÔNG KHỚP [data-baseweb="select"] svg
+0  KHÔNG KHỚP /* :has() giới hạn khung listbox để tooltip help không bị sáng. */
+[data-baseweb="popover"]:has(ul[role="listbox"]) > div
+0  KHÔNG KHỚP ul[role="listbox"]
+0  KHÔNG KHỚP ul[role="listbox"] li[role="option"]
+0  KHÔNG KHỚP ul[role="listbox"] li[role="option"]:hover
+0  KHÔNG KHỚP ul[role="listbox"] li[role="option"][aria-selected="true"]:not([data-selected="true"])
+0  KHÔNG KHỚP ul[role="listbox"] li[role="option"][aria-selected="true"]
+0  KHÔNG KHỚP [data-testid="stExpander"] summary svg
+1   [data-testid="stExpander"] summary [data-testid="stIconMaterial"]
+0  KHÔNG KHỚP [data-testid="stSpinner"]
+0  KHÔNG KHỚP [data-testid="stSpinner"] p
+0  KHÔNG KHỚP [data-testid="stProgress"] p
+0  KHÔNG KHỚP /* Chưa xác minh DOM của thanh rãnh progress trên Streamlit hiện hành. */
+[data-testid="stProgress"] > div > div
+1   [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"])
+1   [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) [data-testid="stAlertContentInfo"]
+0  KHÔNG KHỚP [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) svg
+1   [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"])
+0  KHÔNG KHỚP [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) svg
+1   [data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"]
+0  KHÔNG KHỚP [data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"]

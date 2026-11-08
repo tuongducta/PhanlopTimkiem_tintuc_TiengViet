@@ -1,0 +1,25 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+14:01:41 thiết bị mps; nhãn ['B-AGE', 'B-DATE', 'B-GENDER', 'B-JOB', 'B-LOCATION', 'B-NAME', 'B-ORGANIZATION', 'B-PATIENT_ID', 'B-SYMPTOM_AND_DISEASE', 'B-TRANSPORTATION', 'I-AGE', 'I-DATE', 'I-GENDER', 'I-JOB', 'I-LOCATION', 'I-NAME', 'I-ORGANIZATION', 'I-PATIENT_ID', 'I-SYMPTOM_AND_DISEASE', 'I-TRANSPORTATION', 'O']; câu [5027, 2000, 3000]; mảnh BPE/câu train: trung bình 47.7, max 264; câu bị cắt {'train': 0, 'dev': 0, 'test': 0}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9776.70it/s]
+[1mRobertaForTokenClassification LOAD REPORT[0m from: Qualcomm-AI-Research/BamiBERT
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.decoder.bias      | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+classifier.weight         | MISSING    | 
+classifier.bias           | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+14:04:29 lr=1e-05 epoch 1/30: loss=0.8526 devF1=0.6636 (test 0.6607) 167s; best dev ở epoch 1
+14:09:11 lr=1e-05 epoch 2/30: loss=0.2488 devF1=0.8607 (test 0.8505) 282s; best dev ở epoch 2
+14:12:50 lr=1e-05 epoch 3/30: loss=0.1451 devF1=0.8860 (test 0.8851) 219s; best dev ở epoch 3
+14:18:02 lr=1e-05 epoch 4/30: loss=0.1084 devF1=0.9050 (test 0.9016) 312s; best dev ở epoch 4
+14:22:14 lr=1e-05 epoch 5/30: loss=0.0823 devF1=0.9157 (test 0.9052) 252s; best dev ở epoch 5
+14:25:08 lr=1e-05 epoch 6/30: loss=0.0651 devF1=0.9265 (test 0.9178) 174s; best dev ở epoch 6
+14:29:59 lr=1e-05 epoch 7/30: loss=0.0566 devF1=0.9280 (test 0.9213) 291s; best dev ở epoch 7

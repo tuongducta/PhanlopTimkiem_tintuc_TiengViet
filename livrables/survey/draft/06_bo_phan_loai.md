@@ -49,11 +49,11 @@ Thiếu số liệu chi phí cho Trans2Vec (H7) là một khoảng trống thự
 - **Khai phá FI:** phụ thuộc mạnh vào δ và độ dài transaction (H2). Theo [@trasierras2024], chi phí này không phải hằng số mà là hàm của δ và hồ sơ dữ liệu.
 - **Huấn luyện PV-DBOW:** tuyến tính theo tổng số mẫu.
 
-Đề tài đã đo cả hai trên VNTC-10 (Mục 9.5). Với cấu hình chính, toàn bộ chạy trên CPU: khai phá FI 3 giây, huấn luyện 16 giây, suy luận vector cho 50.373 bài kiểm tra 42 giây. Nếu suy luận lại cả vector huấn luyện theo giao thức ở Mục 7.3, phần huấn luyện cộng suy luận mất khoảng 98 giây (Bảng 9.9). Hạ δ từ 0,535% xuống 0,2% làm số FI tăng 12 lần và thời gian huấn luyện cộng suy luận tăng gấp đôi. Trên trục chi phí, Trans2Vec nằm giữa TF-IDF và các mô hình cần GPU (PhoBERT tinh chỉnh, LLM đóng băng).
+Đề tài đã đo cả hai trên VNTC-10 (Mục 9.5). Với cấu hình chính, toàn bộ chạy trên CPU: khai phá FI 3 giây, huấn luyện 16 giây, suy luận vector cho 50.373 bài kiểm tra 42 giây. Nếu suy luận lại cả vector huấn luyện theo giao thức ở Mục 7.3, phần huấn luyện cộng suy luận mất khoảng 98 giây (Bảng 9.9). Hạ δ từ 0,535% xuống 0,2% làm số FI tăng 12 lần và thời gian huấn luyện cộng suy luận tăng gấp đôi. Trên trục chi phí, Trans2Vec nằm giữa TF-IDF và các mô hình cần GPU (PhoBERT tinh chỉnh, LLM đóng băng). Đề tài cũng đo phía GPU với BamiBERT trên cùng corpus: chỉ riêng việc trích vector cho 84.132 bài đã mất 34 phút trên GPU của MacBook M3 Pro, và tinh chỉnh hai epoch mất 2,6 giờ (Bảng 9.10).
 
 ### 6.3 Trả lời RQ4
 
 - SVM là chuẩn so sánh; LR là lựa chọn triển khai, và trên embedding còn tốt hơn SVM.
 - Biểu diễn dày giúp các bộ phân loại đơn giản và nhanh (LR, tìm kiếm cosine) đạt hiệu năng cao. Biểu diễn thưa cần bộ phân loại mạnh hơn (SVM với hàm nhân) và đắt hơn.
 - Nối nhiều embedding có lợi nhưng nhỏ: ghép thêm BERT, RoBERTa và gộp đồng xuất hiện vào LLaMA2 chỉ thêm khoảng 0,3 điểm [@liu2024]; nối ba vector Trans2Vec thêm 0,8 điểm Macro-F1 (Mục 9.5).
-- Mức chi phí của PhoBERT và của LLM đóng băng chỉ hợp lý khi xử lý theo lô hoặc khi có GPU [@nguyen2025; @liu2024]. Trans2Vec là lựa chọn khi cần chạy trên CPU và cần giải thích được.
+- Mức chi phí của PhoBERT và của LLM đóng băng chỉ hợp lý khi xử lý theo lô hoặc khi có GPU [@nguyen2025; @liu2024]. Trên VNTC-10, BamiBERT với cùng bộ phân loại LR chỉ hơn Trans2Vec-CAT 0,014 Macro-F1, đổi lại cần GPU (Mục 9.5). Trans2Vec là lựa chọn khi cần chạy trên CPU và cần giải thích được.

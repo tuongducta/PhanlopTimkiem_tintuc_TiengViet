@@ -1,0 +1,13 @@
+initial select value Tối cyan
+options ["Tối cyan","Tối xanh lục","Tối cam","Sáng"]
+palette Tối cam bg #0B090E styles 1
+sec style ["rgb(148, 163, 184)","11px"]
+btn bg ["linear-gradient(90deg, rgb(251, 146, 60), rgb(255, 183, 131))","rgb(11, 9, 14)"]
+hover filter brightness(1.1)
+hover color rgb(11, 9, 14)
+cfoot ["rgb(148, 163, 184)","11px"]
+focus color rgb(11, 9, 14)
+fl/sc3 [[".t2v-table .fl","rgb(148, 163, 184)","11px",14],[".t2v-sc3 small","rgb(148, 163, 184)","11px",14]]
+data cfoot 3
+news {"nan":false,"tb":false}
+errs []

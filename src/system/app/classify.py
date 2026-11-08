@@ -42,7 +42,7 @@ class Classifier:
 
         self.s = searcher
         self.models = []
-        with self.s.lock, self.s.db.cursor() as c:
+        with self.s.cursor() as c:
             c.execute("SELECT code, name FROM category")
             self.cat_name = dict(c.fetchall())
             c.execute("SELECT code, id FROM category")
@@ -111,7 +111,7 @@ class Classifier:
         ms = (time.perf_counter() - t0) * 1000
         joi = next((o for o in out if o["kind"] == "trans2vec-joi"), None)
         if log and joi and joi["proba"]:
-            with self.s.lock, self.s.db.cursor() as c:
+            with self.s.cursor() as c:
                 c.execute("INSERT INTO classify_log (text_hash, run_id, pred_category_id, latency_ms) VALUES (%s,%s,%s,%s)",
                           (hashlib.sha256(text.encode()).digest(), joi["run"], self.cat_id[joi["proba"][0][0]], ms))
         tf = Counter(t for t in words if t in self.s.idf)

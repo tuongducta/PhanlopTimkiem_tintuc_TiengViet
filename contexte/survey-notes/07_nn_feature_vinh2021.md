@@ -8,7 +8,7 @@
 | **IEEE** | T. N. P. Vinh and H. H. Kha, "Feature extraction using neural networks for Vietnamese text classification," in *Proc. Int. Symp. Electrical and Electronics Engineering (ISEE)*, Ho Chi Minh City, Vietnam, 2021, pp. 120–124, doi: 10.1109/ISEE51682.2021.9418674. |
 | Đơn vị | ĐH Bách khoa TP.HCM, ĐHQG TP.HCM |
 | Ghi chú tên | Tên đầy đủ là **Tô Nguyễn Phước Vinh** (họ Tô). Tên file dùng "vinh2021" theo cách bài báo tự trích dẫn ("Vinh et al."). Cần thống nhất khi chọn chuẩn trích dẫn |
-| File | `[7] NN-FeatureExtraction-VN-TC-vinh2021.pdf` |
+| File | `sources/papers/07_2021_NN-FeatureExtraction-VN-TC.pdf` |
 
 ## 2. Bài toán và động lực
 - Vector TF-IDF có số chiều rất lớn. Các phương pháp **chọn đặc trưng** truyền thống (MI, IG, CHI, OR, DFS, OCFS) phức tạp mà hiệu quả hạn chế.

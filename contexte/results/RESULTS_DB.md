@@ -192,3 +192,53 @@ Trên `news_fold`, `bạn` vẫn khác các từ còn lại, có vẻ do `non_cj
 2. **Vector:** chỉ mục vector của MariaDB 11.8 cho recall cao hơn Manticore ở cùng tham số, độ trễ của cả hai dưới 1 ms. Thời gian infer của mô hình mới là nút cổ chai.
 3. **Hybrid:** RRF với k=60, d=100 cho top-10 tốt nhất. Lợi ích rõ nhất ở truy vấn ngắn; đổi lại MAP@100 thấp hơn so với chỉ dùng vector.
 4. **Tiếng Việt:** giữ dấu là cấu hình mặc định đúng cho truy vấn có dấu. Truy vấn không dấu cần một nhánh gộp dấu riêng; nhánh này đã có (trường `body_fold`, nDCG@10 0,615 so với 0,394).
+
+---
+
+## E-DB7: MariaDB 11.8.9 so với PostgreSQL 17.11 (đo lại 07/11/2026; lần đầu 31/10/2026)
+
+Script `src/system/bench/edb7_postgres.py`. PostgreSQL chạy riêng bằng `bench/compare/docker-compose.yml`, không thuộc hệ thống. Chép nguyên `category`, `article`, `item`, `article_item`, cùng chỉ mục, cùng bộ đệm 1 GB. Hai engine chạy xen kẽ 3 vòng. Kết quả của hai bên được so khớp và giống nhau ở cả 5 truy vấn.
+
+| Truy vấn | n | MariaDB p50 (ms) | PostgreSQL p50 (ms) | MariaDB p95 (ms) | PostgreSQL p95 (ms) |
+|---|---|---|---|---|---|
+| Q1 tra bài theo khóa chính | 3.000 | 0,28 | 0,28 | 0,35 | 0,36 |
+| Q2 transaction của một bài | 3.000 | 0,93 | 0,51 | 1,46 | 0,94 |
+| Q3 đếm số bài chứa một từ | 3.000 | 0,31 | 0,30 | 0,43 | 0,41 |
+| Q4 top từ theo chuyên mục | 9 | 18.437,3 | 849,3 | 20.495,4 | 999,2 |
+| Q5 bài test trùng bài train | 9 | 578,3 | 76,9 | 628,2 | 84,5 |
+
+Lần đo đầu (31/10, cùng script, bản sao JSON cũ ở `contexte/archive/edb7_postgres_2026-10-31.json`): p50 Q1 0,27 / 0,26; Q2 0,48 / 0,38; Q3 0,27 / 0,26; Q4 18.221,9 / 899,4; Q5 602,3 / 80,8 ms (MariaDB / PostgreSQL). Q2 của MariaDB lần này chậm gần gấp đôi, các truy vấn khác lệch dưới 10%; nguyên nhân chưa tách riêng.
+
+- **Mốc `SELECT 1`:** 0,238 ms (MariaDB) và 0,231 ms (PostgreSQL); lần đầu 0,231 và 0,227 ms. Q1 và Q3 chủ yếu là chi phí khứ hồi, nên coi như ngang nhau.
+- **Q2:** pymysql thuần Python, còn psycopg dùng libpq viết bằng C. Phần chênh của Q2 có thể do client, chưa tách riêng.
+- **Q4 khi tăng bộ nhớ** (`results/edb7_q4_more_memory.json`, đo 31/10, chưa đo lại; trung vị 5 lần): MariaDB với `tmp_table_size` = `max_heap_table_size` = 1 GB, `sort_buffer_size` = 256 MB còn 1.977,8 ms. PostgreSQL với `work_mem` = 1 GB còn 734,0 ms. Chênh lệch giảm từ khoảng 20 lần (22 lần theo lần đo lại) xuống 2,7 lần.
+- **Dung lượng 4 bảng:** MariaDB 1,82 GB, PostgreSQL 0,88 GB. Khác biệt chủ yếu ở `article` (1.496 MB so với 460 MB), có lẽ do PostgreSQL tự nén văn bản dài (TOAST); chưa kiểm chứng riêng.
+
+## E-DB8: Manticore 29.9.0 so với Elasticsearch 8.19.5 (31/10/2026)
+
+Script `src/system/bench/edb8_elastic.py`. Giao thức như E-DB1 và E-DB2. Elasticsearch: heap 2 GB, 1 shard, tách theo khoảng trắng, k1=1,2, b=0,75, gộp về 1 segment. Elasticsearch chỉ có HTTP nên so sánh chính cũng qua HTTP; Manticore đo thêm qua cổng SQL mà hệ thống đang dùng.
+
+| Truy vấn | Engine | nDCG@10 | p50 (ms) | p95 (ms) | QPS (4 luồng) |
+|---|---|---|---|---|---|
+| kw | Manticore SQL | 0,655 | 1,00 | 1,73 | 2.596 |
+| kw | Manticore HTTP | 0,655 | 2,56 | 4,15 | 1.366 |
+| kw | Elasticsearch HTTP | 0,679 | 3,58 | 5,23 | 851 |
+| doc | Manticore SQL | 0,739 | 9,86 | 15,27 | 258 |
+| doc | Manticore HTTP | 0,739 | 11,05 | 16,41 | 252 |
+| doc | Elasticsearch HTTP | 0,808 | 6,30 | 9,35 | 401 |
+
+| ef / num_candidates | Manticore recall@10 · p50 | Elasticsearch recall@10 · p50 |
+|---|---|---|
+| 10 | 0,929 · 2,67 ms | 0,877 · 2,30 ms |
+| 40 | 0,940 · 2,06 ms | 0,987 · 2,91 ms |
+| 100 | 0,966 · 1,25 ms | 0,998 · 3,19 ms |
+| 200 | 0,987 · 2,98 ms | 1,000 · 3,20 ms |
+| 400 | 0,998 · 2,69 ms | 1,000 · 3,59 ms |
+
+- **Chỉ mục toàn văn:** Manticore 19,8 s, 113 MB; Elasticsearch 17,9 s, 202 MB.
+- **Bộ nhớ:** container Elasticsearch dùng 2,56 GiB. Không so trực tiếp với Manticore (842 MiB), vì container đó còn giữ các bảng khác của hệ thống.
+- **Chưa rõ nguyên nhân:** nDCG@10 của Elasticsearch cao hơn dù cùng k1, b. Hai bên khác nhau ở công thức idf và cách tính; Manticore dùng `idf='plain,tfidf_unnormalized'`. Chưa thử cấu hình idf khác.
+- **Không dùng:** dung lượng chỉ mục vector của Elasticsearch đo được 13,5 MB, nhỏ hơn dữ liệu vector thô (17 MB), nên con số này không đáng tin và không được đưa vào so sánh.
+- **Độ trễ vector** dao động không đều theo ef, vì chi phí HTTP và JSON lấn át phần tìm kiếm. Không nên kết luận engine nào nhanh hơn từ các số này. `ef` và `num_candidates` cũng không hoàn toàn cùng nghĩa.
+
+**Giới hạn chung của E-DB7, E-DB8:** một máy, Docker trên macOS, không tinh chỉnh sâu. Kết quả chỉ đúng cho dữ liệu và cấu hình này.
