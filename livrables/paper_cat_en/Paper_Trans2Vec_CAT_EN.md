@@ -100,7 +100,7 @@ A common practice takes the training vectors directly from the trained model but
 | Life (DS) | 3,159 | 2,036 |
 | **Total** | **33,759** | **50,373** |
 
-**Preprocessing and FI mining.** Text is normalised to Unicode NFC, lower-cased, stripped of digits and punctuation, and word-segmented with pyvi. Stop words are the 78 words that occur in more than 30% of training articles; words that occur in fewer than 3 articles are also removed. Each article keeps its $k=50$ words with the highest TF-IDF weight. The elbow method gives $\delta=0.535\%$, i.e. at least 181 articles. Mining yields 3,586 FIs (2,102 single words, 1,069 pairs and 415 triples) in 2.4 seconds. The vocabulary, IDF weights, stop words, $\delta$, the FI set and the embedding models are learned on the training set only; the test set takes no part in any step before scoring.
+**Preprocessing and FI mining.** Text is normalised to Unicode NFC, lower-cased, stripped of digits and punctuation, and word-segmented with pyvi. Stop words are the 78 words that occur in more than 30% of training articles; words that occur in fewer than 3 articles are also removed. Each article keeps its $k=50$ words with the highest TF-IDF weight. The elbow method gives $\delta=0.535\%$, i.e. at least 181 articles. Mining yields 3,586 FIs (2,102 single words, 1,069 pairs and 415 triples) in 2.4 seconds. The vocabulary, IDF weights, stop words, $\delta$, the FI set and the embedding models are learned on the training set only; the test set takes no part in any step before scoring (except in the transductive original Trans2Vec baseline, see Baselines).
 
 **Training.** The three component models IT, FI and JOI are Doc2Vec PV-DBOW models in gensim with $d=128$, $K=5$ negative samples and 20 epochs. Every configuration is run with 10 seeds (1–10); seed 1 is the run used for the detailed analyses in Section 4. Training and test vectors are both inferred as described in Section 2.4 (20 inference epochs). The classifier is logistic regression with C = 1. The concatenated Trans2Vec-CAT vector has $3d=384$ dimensions.
 
@@ -148,7 +148,7 @@ Table 3 reports classification results on the 50,373 test articles.
 | TRANS-IT | 128 | 0.873 ± 0.001 | 0.850 | 0.846 | 0.847 ± 0.001 | 86 s |
 | Trans2Vec-JOI | 128 | 0.875 ± 0.001 | 0.851 | 0.848 | 0.849 ± 0.001 | 94 s |
 | **Trans2Vec-CAT** | 384 | **0.882 ± 0.001** | **0.859** | **0.855** | **0.857 ± 0.001** | **226 s** |
-| *Full-text PV-DBOW (reference)* | 128 | 0.885 | 0.866 | 0.859 | 0.862 ± 0.001 | 263 s |
+| *Full-text PV-DBOW (reference)* | 128 | 0.885 | 0.866 | 0.859 | 0.862 ± 0.001 | 258 s |
 
 
 CAT is the best Trans2Vec model on all four metrics. Averaged over 10 seeds, it beats the original Trans2Vec by 0.034 Macro-F1 (0.8569 vs. 0.8227; it wins on every seed, by 0.032–0.037) and the best single variant, JOI, by 0.008 (0.8569 vs. 0.8490; 10/10 wins, by 0.007–0.009 per seed). For seed 1 the gain over JOI is also significant with respect to the test sample: the 95% CI is [0.006, 0.010], and McNemar counts 1,066 articles that CAT gets right and JOI gets wrong against 703 the other way round ($p<10^{-17}$). The test ranking of the five candidates matches the CV ranking in Table 2, so choosing CAT among them does not depend on the test set. Precision and recall differ by less than 0.01 for every model.
@@ -226,7 +226,7 @@ To isolate the effect of how training vectors are produced, we keep the trained 
 
 **Inference epochs.** For JOI ($d=128$, seed 1), more inference epochs move the inferred vector further from the learned one (cosine 0.981 → 0.938 → 0.847 for 5, 20 and 50 epochs), and the gap grows with it (+0.013 → +0.034 → +0.078). For full-text PV-DBOW the gap hardly changes (+0.012, +0.011, +0.013). Under the inconsistent protocol, results therefore depend on a hyperparameter that papers rarely report.
 
-**Consequence for hyperparameter selection.** The inconsistent protocol breaks CV on the training set. For JOI ($d=128$) with training vectors from `model.dv`, CV Macro-F1 (seed 1) rises steadily with C (0.837, 0.858, 0.869, 0.870 for C = 0.1, 1, 10, 100), so CV picks C = 100 for all 3 seeds. Test Macro-F1 falls steadily at the same time (0.823, 0.815, 0.773, 0.733). CV picks the worst setting on the test set: the classifier fits the `model.dv` distribution very well and does not transfer to inferred vectors. Under the consistent protocol, CV picks C = 10 for all 3 seeds and test Macro-F1 reaches 0.852 ± 0.001. Our early experiments with the inconsistent protocol also showed "gains from FIs" of up to 4 points; these almost vanish under consistent evaluation.
+**Consequence for hyperparameter selection.** The inconsistent protocol breaks CV on the training set. For JOI ($d=128$) with training vectors from `model.dv`, CV Macro-F1 (seed 1) rises steadily with C (0.837, 0.858, 0.869, 0.870 for C = 0.1, 1, 10, 100), so CV picks C = 100 for all 3 seeds. Test Macro-F1 falls steadily at the same time (0.823, 0.815, 0.773, 0.733). CV picks the worst setting on the test set: the classifier fits the `model.dv` distribution very well and does not transfer to inferred vectors. Under the consistent protocol, CV picks C = 10 for all 3 seeds and test Macro-F1 reaches 0.852 ± 0.002. Our early experiments with the inconsistent protocol also showed "gains from FIs" of up to 4 points; these almost vanish under consistent evaluation.
 
 **Comparison with transductive training.** The original Trans2Vec avoids the mismatch by learning test vectors together with training vectors. We retrained JOI this way on train + test (without labels) and used the same logistic regression: Macro-F1 is 0.850, level with the inductive consistent protocol (0.849). The consistent protocol thus matches transductive training without seeing test documents in advance, so it can be used on a live news stream.
 
@@ -240,7 +240,7 @@ To isolate the effect of how training vectors are produced, we keep the trained 
 
 Table 6 shows that the two models find the same categories easy or hard. Sports (TT) has the highest F1 thanks to its distinctive vocabulary. Life (DS) and Science (KH) are the hardest. They are the two smallest test categories and their content overlaps with several others. They are also where Trans2Vec-CAT improves most over the original model (+0.063 and +0.052 F1).
 
-**Table 6.** Per-category F1 on the test set.
+**Table 6.** Per-category F1 on the test set (seed 1).
 
 | Category | Original Trans2Vec | CAT | Gain |
 |---|---|---|---|
@@ -265,7 +265,7 @@ $$s_a-s_b=\sum_{k\in\{\mathrm{IT},\mathrm{FI},\mathrm{JOI}\}}\big(\mathbf{w}^{k}
 
 We use this decomposition at three levels: the whole test set, one article, and each category.
 
-**Whole test set.** With $a$ the predicted category and $b$ the runner-up, the FI block accounts on average for 24.5% of the total magnitude of the three block terms (IT 37.8%, JOI 37.7%). For 4,111 articles (8.2% of the test set) the FI block is **decisive**: removing its term reverses the order of $a$ and $b$. These are hard articles (CAT is right on 61.9% of them, against 88.2% overall). Against IT+JOI retrained without FIs, CAT gets 689 more articles right and 555 more wrong (McNemar $p=0.0002$), consistent with the +0.003 gain in Section 3.3.
+**Whole test set.** With $a$ the predicted category and $b$ the runner-up, the FI block accounts on average for 24.5% of the total magnitude of the three block terms (IT 37.8%, JOI 37.7%). For 4,111 articles (8.2% of the test set) the FI block is **decisive**: removing its term reverses the order of $a$ and $b$. These are hard articles (CAT is right on 61.9% of them, against 88.2% overall). Against IT+JOI retrained without FIs, CAT gets 689 more articles right and 555 more wrong (McNemar $p=0.0002$), consistent with the +0.002 gain in Section 3.3.
 
 **One article.** To avoid cherry-picking, we fixed the selection rule in advance: among test articles that CAT gets right and IT+JOI gets wrong, where the FI block is decisive and the article has at least 3 multi-word FIs (222 articles), take the one with the largest FI-block contribution. The contribution of a single FI is measured by removing it from the article, re-inferring the FI and JOI vectors (mean of 10 inferences with fixed seeds), and recording how much the score difference drops. Table 7 shows the second article under this rule. The first one ("Request for documents on Linkton electronic meters") ends with a score difference of only 0.002, i.e. the two categories are nearly tied, so it illustrates little.
 
@@ -296,15 +296,15 @@ The article is an interview with the chief inspector of the Ministry of Educatio
 | DS | {bạn, hãy} (62%); {món, ăn} (77%); {bạn, đừng} (77%) |
 | KD | {doanh_nghiệp, đầu_tư} (70%); {công_ty, doanh_nghiệp} (57%); {công_ty, đầu_tư} (53%) |
 | TG | {vụ, điều_tra} (9%); {cảnh_sát, vụ} (41%); {iraq, mỹ} (95%) |
-| KH | {bạn, hãy} (7%); {bạn, ấy} (8%); {phụ_nữ, đàn_ông} (26%) |
+| KH | {bạn, hãy} (8%); {bạn, ấy} (8%); {phụ_nữ, đàn_ông} (26%) |
 
-For eight categories, the top FIs are readable, characteristic phrases, and most articles containing them belong to the category (e.g. {giải, vô_địch} "tournament, champion" for Sports; {bệnh, thuốc} "disease, medicine" for Health). TG and KH are different. Most articles containing the top KH FIs are not in KH (only 7–8%; {bạn, hãy} "you, let's" is 62% DS), and the top TG FI, {vụ, điều_tra} "case, investigation", is only 9% TG. A high weight here means the FI helps **separate** the category from its neighbours in vector space, not that the FI is typical of it. These are the two categories where FI explanations convince least, and KH is among the hardest categories in Table 6.
+For eight categories, the top FIs are readable, characteristic phrases, and most articles containing them belong to the category (e.g. {giải, vô_địch} "tournament, champion" for Sports; {bệnh, thuốc} "disease, medicine" for Health). TG and KH are different. Most articles containing the top KH FIs are not in KH (only 8%; {bạn, hãy} "you, let's" is 62% DS), and the top TG FI, {vụ, điều_tra} "case, investigation", is only 9% TG. A high weight here means the FI helps **separate** the category from its neighbours in vector space, not that the FI is typical of it. These are the two categories where FI explanations convince least, and KH is among the hardest categories in Table 6.
 
 **Cost and reliability of probabilities.** The whole Trans2Vec-CAT pipeline, from FI mining through training three embedding spaces, inferring vectors for 84,132 documents and training the classifier, takes 226 seconds on CPU. Its probabilities are useful for triage: if articles are labelled automatically only when the top probability is at least 0.9, 62.1% of articles are handled automatically with accuracy 0.983. Among misclassified articles, the correct label is ranked second in 71.9% of cases.
 
 ### 4.4 Summary
 
-Our three questions have the following answers.
+The results come down to three points.
 
 - **The consistent inference protocol** is the most robust finding of the paper. It helps for every variant, dimension, seed and classifier we tried, on long news articles and short titles alike, and it matches transductive training while still handling new documents. The size of the effect depends on the representation, from 1–2 points for full-text PV-DBOW to 3–9 points for token-set representations.
 - **Concatenating the three views** gives the best Trans2Vec model, stable over 10 seeds. Most of the gain, however, is not specific to the three views: three JOI models trained with different seeds, or one 384-dimensional model with CV-tuned C, do as well or better. The FI contribution on its own is small (+0.002) and significant only at C = 1.

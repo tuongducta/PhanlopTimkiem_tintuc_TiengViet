@@ -20,7 +20,7 @@
 | Life (DS) | 3,159 | 2,036 |
 | **Total** | **33,759** | **50,373** |
 
-**Preprocessing and FI mining.** Text is normalised to Unicode NFC, lower-cased, stripped of digits and punctuation, and word-segmented with pyvi. Stop words are the 78 words that occur in more than 30% of training articles; words that occur in fewer than 3 articles are also removed. Each article keeps its $k=50$ words with the highest TF-IDF weight. The elbow method gives $\delta=0.535\%$, i.e. at least 181 articles. Mining yields 3,586 FIs (2,102 single words, 1,069 pairs and 415 triples) in 2.4 seconds. The vocabulary, IDF weights, stop words, $\delta$, the FI set and the embedding models are learned on the training set only; the test set takes no part in any step before scoring.
+**Preprocessing and FI mining.** Text is normalised to Unicode NFC, lower-cased, stripped of digits and punctuation, and word-segmented with pyvi. Stop words are the 78 words that occur in more than 30% of training articles; words that occur in fewer than 3 articles are also removed. Each article keeps its $k=50$ words with the highest TF-IDF weight. The elbow method gives $\delta=0.535\%$, i.e. at least 181 articles. Mining yields 3,586 FIs (2,102 single words, 1,069 pairs and 415 triples) in 2.4 seconds. The vocabulary, IDF weights, stop words, $\delta$, the FI set and the embedding models are learned on the training set only; the test set takes no part in any step before scoring (except in the transductive original Trans2Vec baseline, see Baselines).
 
 **Training.** The three component models IT, FI and JOI are Doc2Vec PV-DBOW models in gensim with $d=128$, $K=5$ negative samples and 20 epochs. Every configuration is run with 10 seeds (1–10); seed 1 is the run used for the detailed analyses in Section 4. Training and test vectors are both inferred as described in Section 2.4 (20 inference epochs). The classifier is logistic regression with C = 1. The concatenated Trans2Vec-CAT vector has $3d=384$ dimensions.
 
@@ -69,7 +69,7 @@ Table 3 reports classification results on the 50,373 test articles.
 | TRANS-IT | 128 | 0.873 ± 0.001 | 0.850 | 0.846 | 0.847 ± 0.001 | 86 s |
 | Trans2Vec-JOI | 128 | 0.875 ± 0.001 | 0.851 | 0.848 | 0.849 ± 0.001 | 94 s |
 | **Trans2Vec-CAT** | 384 | **0.882 ± 0.001** | **0.859** | **0.855** | **0.857 ± 0.001** | **226 s** |
-| *Full-text PV-DBOW (reference)* | 128 | 0.885 | 0.866 | 0.859 | 0.862 ± 0.001 | 263 s |
+| *Full-text PV-DBOW (reference)* | 128 | 0.885 | 0.866 | 0.859 | 0.862 ± 0.001 | 258 s |
 
 <!-- docx:section-end cols=1 -->
 

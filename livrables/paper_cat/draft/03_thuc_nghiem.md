@@ -20,7 +20,7 @@
 | Đời sống (DS) | 3.159 | 2.036 |
 | **Tổng** | **33.759** | **50.373** |
 
-**Tiền xử lý và khai phá FI.** Văn bản được chuẩn hóa bảng mã Unicode NFC, chuyển về chữ thường, loại bỏ chữ số cùng dấu câu, sau đó tách từ bằng công cụ pyvi. Danh sách từ dừng (stop words) gồm 78 từ xuất hiện trong hơn 30% tổng số bài train; đồng thời các từ xuất hiện trong ít hơn 3 văn bản cũng bị loại bỏ. Mỗi bài báo giữ lại $k=50$ từ có trọng số TF-IDF cao nhất. Phương pháp elbow xác định ngưỡng hỗ trợ $\delta=0{,}535\%$, tương ứng với ngưỡng xuất hiện tối thiểu trong 181 bài báo. Quá trình khai phá thu được tổng cộng 3.586 FI, bao gồm 2.102 FI một từ, 1.069 FI hai từ và 415 FI ba từ, với thời gian thực thi chỉ mất 2,4 giây. Từ điển, trọng số IDF, từ dừng, ngưỡng $\delta$, tập FI và các mô hình embedding chỉ học trên tập train; tập test không tham gia bất kỳ bước nào trước khi chấm.
+**Tiền xử lý và khai phá FI.** Văn bản được chuẩn hóa bảng mã Unicode NFC, chuyển về chữ thường, loại bỏ chữ số cùng dấu câu, sau đó tách từ bằng công cụ pyvi. Danh sách từ dừng (stop words) gồm 78 từ xuất hiện trong hơn 30% tổng số bài train; đồng thời các từ xuất hiện trong ít hơn 3 văn bản cũng bị loại bỏ. Mỗi bài báo giữ lại $k=50$ từ có trọng số TF-IDF cao nhất. Phương pháp elbow xác định ngưỡng hỗ trợ $\delta=0{,}535\%$, tương ứng với ngưỡng xuất hiện tối thiểu trong 181 bài báo. Quá trình khai phá thu được tổng cộng 3.586 FI, bao gồm 2.102 FI một từ, 1.069 FI hai từ và 415 FI ba từ, với thời gian thực thi chỉ mất 2,4 giây. Từ điển, trọng số IDF, từ dừng, ngưỡng $\delta$, tập FI và các mô hình embedding chỉ học trên tập train; tập test không tham gia bất kỳ bước nào trước khi chấm (trừ mốc Trans2Vec gốc học transductive, xem phần Mô hình đối chứng).
 
 **Huấn luyện.** Ba mô hình thành phần IT, FI và JOI được huấn luyện bằng kiến trúc Doc2Vec PV-DBOW trong thư viện gensim với các tham số: số chiều $d=128$, số mẫu âm $K=5$, huấn luyện trong 20 epoch. Mỗi cấu hình được chạy với 10 seed (1–10); seed 1 là lần chạy dùng cho các phân tích chi tiết ở Mục 4. Cả vector train và vector test đều được suy luận nhất quán theo quy trình ở Mục 2.4 (20 epoch suy luận). Bộ phân loại sử dụng hồi quy logistic với tham số điều chuẩn C = 1. Sau khi ghép nối, vector biểu diễn của Trans2Vec-CAT có kích thước $3d=384$ chiều.
 
@@ -47,7 +47,7 @@ Hai cách cho cùng thứ hạng, và CAT đứng đầu ở cả hai. Khi học
 
 $$\text{Macro-F1}=\frac{1}{C}\sum_{c=1}^{C}\frac{2\,P_c R_c}{P_c+R_c}.$$
 
-Bên cạnh đó, chúng tôi cũng báo cáo thêm các chỉ số Accuracy, Precision (macro) và Recall (macro) để có cái nhìn toàn diện.
+Chúng tôi cũng báo cáo Accuracy, Precision (macro) và Recall (macro).
 
 **Độ ổn định và kiểm định thống kê.** Bảng 3 và Bảng 4 báo trung bình ± độ lệch chuẩn qua 10 seed; phân tích giao thức ở Mục 4.1 dùng 3 seed. Hai loại dao động được kiểm định riêng. Dao động do seed: với mỗi cặp mô hình, chúng tôi đếm số seed mô hình này thắng và dùng kiểm định Wilcoxon ghép cặp theo seed (thắng 10/10 tương ứng $p=0{,}002$). Dao động do mẫu test (seed 1): bootstrap ghép cặp 1.000 lần cho khoảng tin cậy 95% của chênh Macro-F1 (ký hiệu CI), và McNemar dạng chính xác cho số bài đúng/sai. Mã nguồn, nhật ký chạy có dấu thời gian và toàn bộ kết quả trung gian được lưu lại để có thể kiểm chứng.
 
@@ -69,11 +69,11 @@ Bảng 3 tổng hợp hiệu năng phân loại của các mô hình trên tập
 | TRANS-IT | 128 | 0,873 ± 0,001 | 0,850 | 0,846 | 0,847 ± 0,001 | 86 s |
 | Trans2Vec-JOI | 128 | 0,875 ± 0,001 | 0,851 | 0,848 | 0,849 ± 0,001 | 94 s |
 | **Trans2Vec-CAT** | 384 | **0,882 ± 0,001** | **0,859** | **0,855** | **0,857 ± 0,001** | **226 s** |
-| *PV-DBOW toàn văn (tham chiếu)* | 128 | 0,885 | 0,866 | 0,859 | 0,862 ± 0,001 | 263 s |
+| *PV-DBOW toàn văn (tham chiếu)* | 128 | 0,885 | 0,866 | 0,859 | 0,862 ± 0,001 | 258 s |
 
 <!-- docx:section-end cols=1 -->
 
-CAT đạt kết quả cao nhất trong họ Trans2Vec trên cả bốn độ đo. Trung bình qua 10 seed, CAT hơn Trans2Vec gốc 0,034 Macro-F1 (0,8569 so với 0,8227; thắng ở cả 10 seed, chênh từng seed 0,032–0,037) và hơn biến thể đơn tốt nhất là JOI 0,008 (0,8569 so với 0,8490; thắng 10/10, chênh từng seed 0,007–0,009). Ở seed 1, mức hơn JOI cũng có ý nghĩa xét theo mẫu test: CI 95% là [0,006; 0,010], McNemar cho 1.066 bài CAT đúng mà JOI sai so với 703 bài ngược lại ($p<10^{-17}$). Thứ hạng của năm ứng viên trên tập test trùng khớp với kết quả kiểm định chéo ở Bảng 2, nên việc chọn CAT trong năm ứng viên này không phụ thuộc vào tập kiểm thử. Ngoài ra, độ chênh lệch giữa Precision và Recall trên các mô hình đều nhỏ hơn 0,01, phản ánh sự cân bằng tốt giữa độ chính xác và độ phủ.
+CAT đạt kết quả cao nhất trong họ Trans2Vec trên cả bốn độ đo. Trung bình qua 10 seed, CAT hơn Trans2Vec gốc 0,034 Macro-F1 (0,8569 so với 0,8227; thắng ở cả 10 seed, chênh từng seed 0,032–0,037) và hơn biến thể đơn tốt nhất là JOI 0,008 (0,8569 so với 0,8490; thắng 10/10, chênh từng seed 0,007–0,009). Ở seed 1, mức hơn JOI cũng có ý nghĩa xét theo mẫu test: CI 95% là [0,006; 0,010], McNemar cho 1.066 bài CAT đúng mà JOI sai so với 703 bài ngược lại ($p<10^{-17}$). Thứ hạng của năm ứng viên trên tập test trùng khớp với kết quả kiểm định chéo ở Bảng 2, nên việc chọn CAT trong năm ứng viên này không phụ thuộc vào tập kiểm thử. Ở mọi mô hình, Precision và Recall chênh nhau dưới 0,01.
 
 Mốc tham chiếu PV-DBOW trên toàn văn đạt 0,862 ± 0,001, cao hơn CAT khoảng 0,005. Mốc này dùng thông tin mà cả họ Trans2Vec bỏ đi khi biến bài báo thành tập 50 item: thứ tự và tần suất từ. Chúng tôi báo cáo mốc này để định vị đúng phạm vi của kết quả: CAT là biến thể tốt nhất **trong họ biểu diễn dựa trên tập item và FI**, chứ không phải biểu diễn tốt nhất cho VNTC-10.
 
