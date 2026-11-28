@@ -1,0 +1,740 @@
+{
+  "smoke": {
+    "M0": {
+      "model": "google-bert/bert-base-multilingual-cased",
+      "label": "mBERT (BERT gốc)",
+      "max_len": 512,
+      "batch": 16,
+      "n": 300,
+      "load_s": 41.196444272994995,
+      "docs_per_s": 35.90711603373095,
+      "estimated_extract_min": 39.05075525093079,
+      "median_tokens": 520.0,
+      "truncated_ratio": 0.5066666666666667,
+      "dim": 768,
+      "params_m": 177.85344,
+      "nan": false,
+      "sample_tokens": [
+        "G",
+        "##iá",
+        "vàng",
+        "đột",
+        "ng",
+        "##ột",
+        "giảm",
+        "mạnh",
+        "Đ",
+        "##êm",
+        "qua",
+        ",",
+        "thị",
+        "trường",
+        "vàng",
+        "thế",
+        "giới",
+        "bất",
+        "ngờ",
+        "s"
+      ]
+    },
+    "M1": {
+      "model": "distilbert/distilbert-base-multilingual-cased",
+      "label": "DistilmBERT",
+      "max_len": 512,
+      "batch": 16,
+      "n": 300,
+      "load_s": 46.312317848205566,
+      "docs_per_s": 79.96185596432366,
+      "estimated_extract_min": 17.53586110639572,
+      "median_tokens": 520.0,
+      "truncated_ratio": 0.5066666666666667,
+      "dim": 768,
+      "params_m": 134.73408,
+      "nan": false,
+      "sample_tokens": [
+        "G",
+        "##iá",
+        "vàng",
+        "đột",
+        "ng",
+        "##ột",
+        "giảm",
+        "mạnh",
+        "Đ",
+        "##êm",
+        "qua",
+        ",",
+        "thị",
+        "trường",
+        "vàng",
+        "thế",
+        "giới",
+        "bất",
+        "ngờ",
+        "s"
+      ]
+    },
+    "M2": {
+      "model": "FacebookAI/xlm-roberta-base",
+      "label": "XLM-R base",
+      "max_len": 512,
+      "batch": 16,
+      "n": 300,
+      "load_s": 41.34821009635925,
+      "docs_per_s": 40.54702224298299,
+      "estimated_extract_min": 34.58207094955445,
+      "median_tokens": 488.5,
+      "truncated_ratio": 0.4633333333333333,
+      "dim": 768,
+      "params_m": 278.043648,
+      "nan": false,
+      "sample_tokens": [
+        "▁Giá",
+        "▁vàng",
+        "▁đột",
+        "▁ngộ",
+        "t",
+        "▁giảm",
+        "▁mạnh",
+        "▁Đ",
+        "êm",
+        "▁qua",
+        ",",
+        "▁thị",
+        "▁trường",
+        "▁vàng",
+        "▁thế",
+        "▁giới",
+        "▁bất",
+        "▁ngờ",
+        "▁sôi",
+        "▁động"
+      ]
+    },
+    "M4": {
+      "model": "FPTAI/vibert-base-cased",
+      "label": "viBERT",
+      "max_len": 512,
+      "batch": 16,
+      "n": 300,
+      "load_s": 4.819472312927246,
+      "docs_per_s": 37.122330454894374,
+      "estimated_extract_min": 37.772413068294526,
+      "median_tokens": 520.0,
+      "truncated_ratio": 0.5066666666666667,
+      "dim": 768,
+      "params_m": 115.354368,
+      "nan": false,
+      "sample_tokens": [
+        "G",
+        "##iá",
+        "vàng",
+        "đột",
+        "ng",
+        "##ột",
+        "giảm",
+        "mạnh",
+        "Đ",
+        "##êm",
+        "qua",
+        ",",
+        "thị",
+        "trường",
+        "vàng",
+        "thế",
+        "giới",
+        "bất",
+        "ngờ",
+        "s"
+      ]
+    },
+    "M5": {
+      "model": "FPTAI/velectra-base-discriminator-cased",
+      "label": "vELECTRA",
+      "max_len": 512,
+      "batch": 16,
+      "n": 300,
+      "load_s": 4.01680588722229,
+      "docs_per_s": 38.703240741623624,
+      "estimated_extract_min": 36.229524275779724,
+      "median_tokens": 466.5,
+      "truncated_ratio": 0.44666666666666666,
+      "dim": 768,
+      "params_m": 110.068224,
+      "nan": false,
+      "sample_tokens": [
+        "Giá",
+        "vàng",
+        "đột",
+        "ngột",
+        "giảm",
+        "mạnh",
+        "Đêm",
+        "qua",
+        ",",
+        "thị",
+        "trường",
+        "vàng",
+        "thế",
+        "giới",
+        "bất",
+        "ngờ",
+        "sôi",
+        "động",
+        "khi",
+        "hãng"
+      ]
+    },
+    "M6": {
+      "model": "Fsoft-AIC/videberta-base",
+      "label": "ViDeBERTa-base",
+      "max_len": 512,
+      "batch": 16,
+      "n": 300,
+      "load_s": 43.50947093963623,
+      "docs_per_s": 9.868453140797365,
+      "estimated_extract_min": 142.0891379828453,
+      "median_tokens": 486.0,
+      "truncated_ratio": 0.4666666666666667,
+      "dim": 768,
+      "params_m": 183.754752,
+      "nan": false,
+      "sample_tokens": [
+        "▁Giá",
+        "▁vàng",
+        "▁đột",
+        "▁",
+        "ngột",
+        "▁giảm",
+        "▁mạnh",
+        "▁Đêm",
+        "▁qua",
+        ",",
+        "▁thị",
+        "▁trường",
+        "▁vàng",
+        "▁thế",
+        "▁giới",
+        "▁bất",
+        "▁ngờ",
+        "▁sôi",
+        "▁động",
+        "▁khi"
+      ]
+    },
+    "M3": {
+      "model": "vinai/phobert-base-v2",
+      "label": "PhoBERT-base-v2",
+      "max_len": 256,
+      "batch": 16,
+      "n": 300,
+      "load_s": 34.3951849937439,
+      "docs_per_s": 65.13346500913961,
+      "estimated_extract_min": 21.52810386800766,
+      "median_tokens": 375.5,
+      "truncated_ratio": 0.67,
+      "dim": 768,
+      "params_m": 134.998272,
+      "nan": false,
+      "sample_tokens": [
+        "Giá",
+        "vàng",
+        "đột_ngột",
+        "giảm",
+        "mạnh",
+        "Đêm",
+        "qua",
+        ",",
+        "thị_trường",
+        "vàng",
+        "thế_giới",
+        "bất_ngờ",
+        "sôi_động",
+        "khi",
+        "hãng",
+        "Inte@@",
+        "fax",
+        "(",
+        "Nga",
+        ")"
+      ]
+    }
+  },
+  "extract": {
+    "M0": {
+      "model": "google-bert/bert-base-multilingual-cased",
+      "label": "mBERT (BERT gốc)",
+      "device": "mps",
+      "max_len": 512,
+      "batch": 16,
+      "docs": 84132,
+      "encode_s": 2078.860743999481,
+      "truncated": 40425,
+      "truncated_ratio": 0.48049493652831265
+    },
+    "M1": {
+      "model": "distilbert/distilbert-base-multilingual-cased",
+      "label": "DistilmBERT",
+      "device": "mps",
+      "max_len": 512,
+      "batch": 16,
+      "docs": 84132,
+      "encode_s": 1078.1046452522278,
+      "truncated": 40425,
+      "truncated_ratio": 0.48049493652831265
+    },
+    "M2": {
+      "model": "FacebookAI/xlm-roberta-base",
+      "label": "XLM-R base",
+      "device": "mps",
+      "max_len": 512,
+      "batch": 16,
+      "docs": 84132,
+      "encode_s": 2018.9778800010681,
+      "truncated": 37753,
+      "truncated_ratio": 0.4487353206865402
+    },
+    "M3": {
+      "model": "vinai/phobert-base-v2",
+      "label": "PhoBERT-base-v2",
+      "device": "mps",
+      "max_len": 256,
+      "batch": 16,
+      "docs": 84132,
+      "encode_s": 52723.02291584015,
+      "truncated": 58259,
+      "truncated_ratio": 0.6924713545381068
+    },
+    "M4": {
+      "model": "FPTAI/vibert-base-cased",
+      "label": "viBERT",
+      "device": "mps",
+      "max_len": 512,
+      "batch": 16,
+      "docs": 84132,
+      "encode_s": 2082.620939016342,
+      "truncated": 40429,
+      "truncated_ratio": 0.4805424808634051
+    },
+    "M5": {
+      "model": "FPTAI/velectra-base-discriminator-cased",
+      "label": "vELECTRA",
+      "device": "mps",
+      "max_len": 512,
+      "batch": 16,
+      "docs": 84132,
+      "encode_s": 1984.1221849918365,
+      "truncated": 35916,
+      "truncated_ratio": 0.4269005847953216
+    },
+    "M6": {
+      "model": "Fsoft-AIC/videberta-base",
+      "label": "ViDeBERTa-base",
+      "device": "mps",
+      "max_len": 512,
+      "batch": 16,
+      "docs": 84132,
+      "encode_s": 9027.306314945221,
+      "truncated": 37428,
+      "truncated_ratio": 0.4448723434602767
+    },
+    "M3ht": {
+      "model": "vinai/phobert-base-v2",
+      "label": "PhoBERT-base-v2 đầu+đuôi",
+      "device": "mps",
+      "max_len": 256,
+      "batch": 16,
+      "docs": 84132,
+      "encode_s": 1816.4790122509003,
+      "truncated": 58259,
+      "truncated_ratio": 0.6924713545381068
+    },
+    "M4ht": {
+      "model": "FPTAI/vibert-base-cased",
+      "label": "viBERT đầu+đuôi",
+      "device": "mps",
+      "max_len": 512,
+      "batch": 16,
+      "docs": 84132,
+      "encode_s": 2049.486626148224,
+      "truncated": 40429,
+      "truncated_ratio": 0.4805424808634051
+    }
+  },
+  "evaluate": {
+    "M0": {
+      "label": "mBERT (BERT gốc)",
+      "cv": {
+        "0.1": 0.8141076765469447,
+        "1.0": 0.8632605107716335,
+        "10.0": 0.8840491222983431,
+        "100.0": 0.8877969541000716
+      },
+      "best_c": 100.0,
+      "cv_s": 11.703743934631348,
+      "lr_c1": {
+        "acc": 0.872312548389018,
+        "precision": 0.8525278482015383,
+        "recall": 0.844174609801193,
+        "macro_f1": 0.8474053147189877
+      },
+      "lr_cv": {
+        "acc": 0.887697774601473,
+        "precision": 0.8651110542919058,
+        "recall": 0.8574871167542705,
+        "macro_f1": 0.8606580326950308
+      },
+      "retrieval": {
+        "p@10": 0.788,
+        "map@100": 0.6171063458131163,
+        "ndcg@10": 0.7949268880079584
+      }
+    },
+    "M1": {
+      "label": "DistilmBERT",
+      "cv": {
+        "0.1": 0.6841089440241844,
+        "1.0": 0.818697583059545,
+        "10.0": 0.8489721473662571,
+        "100.0": 0.8604686527949469
+      },
+      "best_c": 100.0,
+      "cv_s": 10.620735168457031,
+      "lr_c1": {
+        "acc": 0.8308220673773649,
+        "precision": 0.8134541671308334,
+        "recall": 0.8038966871298762,
+        "macro_f1": 0.8041933109715176
+      },
+      "lr_cv": {
+        "acc": 0.8697318007662835,
+        "precision": 0.8444510202384258,
+        "recall": 0.8413459421160164,
+        "macro_f1": 0.8424954848236949
+      },
+      "retrieval": {
+        "p@10": 0.7325,
+        "map@100": 0.5303233667359931,
+        "ndcg@10": 0.7438003806753727
+      }
+    },
+    "M2": {
+      "label": "XLM-R base",
+      "cv": {
+        "0.1": 0.0880114843718422,
+        "1.0": 0.5218615222592141,
+        "10.0": 0.8252278064414621,
+        "100.0": 0.871184609493314
+      },
+      "best_c": 100.0,
+      "cv_s": 6.187855005264282,
+      "lr_c1": {
+        "acc": 0.6830047843090544,
+        "precision": 0.6782896149825236,
+        "recall": 0.6302268370850863,
+        "macro_f1": 0.6090087136267475
+      },
+      "lr_cv": {
+        "acc": 0.868342167430965,
+        "precision": 0.8482206702182967,
+        "recall": 0.8361524039661731,
+        "macro_f1": 0.8411406491965046
+      },
+      "retrieval": {
+        "p@10": 0.7996,
+        "map@100": 0.6351887516892448,
+        "ndcg@10": 0.8065382518924591
+      }
+    },
+    "M3": {
+      "label": "PhoBERT-base-v2",
+      "cv": {
+        "0.1": 0.8561474098640307,
+        "1.0": 0.8953850445492831,
+        "10.0": 0.9117908975242436,
+        "100.0": 0.9117306781891773
+      },
+      "best_c": 10.0,
+      "cv_s": 8.22700309753418,
+      "lr_c1": {
+        "acc": 0.8983979512834257,
+        "precision": 0.8786268484332433,
+        "recall": 0.8678223251765764,
+        "macro_f1": 0.87255709437788
+      },
+      "lr_cv": {
+        "acc": 0.9075496793917376,
+        "precision": 0.8894836759765191,
+        "recall": 0.8773471841682421,
+        "macro_f1": 0.8819637976197257
+      },
+      "retrieval": {
+        "p@10": 0.8159,
+        "map@100": 0.6796829770791383,
+        "ndcg@10": 0.8201162798753732
+      }
+    },
+    "M4": {
+      "label": "viBERT",
+      "cv": {
+        "0.1": 0.8606700428451081,
+        "1.0": 0.8905275982825285,
+        "10.0": 0.9032085691491125,
+        "100.0": 0.8999647563904368
+      },
+      "best_c": 10.0,
+      "cv_s": 7.782754182815552,
+      "lr_c1": {
+        "acc": 0.8928989736565224,
+        "precision": 0.8721625827703281,
+        "recall": 0.862025750940653,
+        "macro_f1": 0.8661895918949725
+      },
+      "lr_cv": {
+        "acc": 0.9018918865265122,
+        "precision": 0.8834341095415201,
+        "recall": 0.8719973968826243,
+        "macro_f1": 0.8761668404383134
+      },
+      "retrieval": {
+        "p@10": 0.814,
+        "map@100": 0.6789974446087883,
+        "ndcg@10": 0.8191211821945515
+      }
+    },
+    "M5": {
+      "label": "vELECTRA",
+      "cv": {
+        "0.1": 0.5272562826263821,
+        "1.0": 0.765320663485621,
+        "10.0": 0.8408451057473663,
+        "100.0": 0.8749720232047022
+      },
+      "best_c": 100.0,
+      "cv_s": 12.68937087059021,
+      "lr_c1": {
+        "acc": 0.773370654914339,
+        "precision": 0.7446355089179489,
+        "recall": 0.7416363615430773,
+        "macro_f1": 0.7402392914822984
+      },
+      "lr_cv": {
+        "acc": 0.8741389236297222,
+        "precision": 0.852454392158916,
+        "recall": 0.8426726093775996,
+        "macro_f1": 0.8461288916471806
+      },
+      "retrieval": {
+        "p@10": 0.6018,
+        "map@100": 0.3574327414750022,
+        "ndcg@10": 0.6145011657236553
+      }
+    },
+    "M7": {
+      "label": "BamiBERT (vector E10)",
+      "cv": {
+        "0.1": 0.8388481724062707,
+        "1.0": 0.8876065198248356,
+        "10.0": 0.9079160245395532,
+        "100.0": 0.9123966951384958
+      },
+      "best_c": 100.0,
+      "cv_s": 7.263610124588013,
+      "lr_c1": {
+        "acc": 0.8945466817541143,
+        "precision": 0.8757419968669377,
+        "recall": 0.8655196371877942,
+        "macro_f1": 0.8700359954459053
+      },
+      "lr_cv": {
+        "acc": 0.9055247851031306,
+        "precision": 0.8859827424420477,
+        "recall": 0.8752912237940794,
+        "macro_f1": 0.8789584252296654
+      },
+      "retrieval": {
+        "p@10": 0.8172,
+        "map@100": 0.6698562119889002,
+        "ndcg@10": 0.8194945444809489
+      }
+    },
+    "M6": {
+      "label": "ViDeBERTa-base",
+      "cv": {
+        "0.1": 0.08719483247700377,
+        "1.0": 0.1832075752492814,
+        "10.0": 0.2825308436477327,
+        "100.0": 0.36879400119681494
+      },
+      "best_c": 100.0,
+      "cv_s": 16.313481092453003,
+      "lr_c1": {
+        "acc": 0.23715085462450122,
+        "precision": 0.26845570795822365,
+        "recall": 0.20732614129070406,
+        "macro_f1": 0.17382546628448597
+      },
+      "lr_cv": {
+        "acc": 0.40555456296031606,
+        "precision": 0.3999845430200971,
+        "recall": 0.37547244583440487,
+        "macro_f1": 0.36952261628090066
+      },
+      "retrieval": {
+        "p@10": 0.1696,
+        "map@100": 0.042775562887610266,
+        "ndcg@10": 0.17464723294123352
+      }
+    },
+    "M3ht": {
+      "label": "PhoBERT-base-v2 đầu+đuôi",
+      "cv": {
+        "0.1": 0.8587311363961803,
+        "1.0": 0.8967721466384703,
+        "10.0": 0.914189111071547,
+        "100.0": 0.9135669988422688
+      },
+      "best_c": 10.0,
+      "cv_s": 10.42081093788147,
+      "lr_c1": {
+        "acc": 0.9007007722390964,
+        "precision": 0.8821547150395486,
+        "recall": 0.8688221748007499,
+        "macro_f1": 0.8744426283994946
+      },
+      "lr_cv": {
+        "acc": 0.9105870208246482,
+        "precision": 0.8927244805588718,
+        "recall": 0.8797429532400617,
+        "macro_f1": 0.8843463895811594
+      },
+      "retrieval": {
+        "p@10": 0.8278,
+        "map@100": 0.6850775048614007,
+        "ndcg@10": 0.8324431889915475
+      }
+    },
+    "M4ht": {
+      "label": "viBERT đầu+đuôi",
+      "cv": {
+        "0.1": 0.8629889204448046,
+        "1.0": 0.8927740427668853,
+        "10.0": 0.9059966961562783,
+        "100.0": 0.904205103404465
+      },
+      "best_c": 10.0,
+      "cv_s": 7.973902940750122,
+      "lr_c1": {
+        "acc": 0.8954797212792568,
+        "precision": 0.8743160977517028,
+        "recall": 0.8638523500114281,
+        "macro_f1": 0.8678930458300836
+      },
+      "lr_cv": {
+        "acc": 0.9042741151013439,
+        "precision": 0.8850040139554224,
+        "recall": 0.8744369254655219,
+        "macro_f1": 0.8780266828597189
+      },
+      "retrieval": {
+        "p@10": 0.8182,
+        "map@100": 0.6815080714716837,
+        "ndcg@10": 0.8246332156613724
+      }
+    }
+  },
+  "vs_M0": {
+    "M1": {
+      "diff": -0.018162547871335977,
+      "ci95": [
+        -0.02169174796084996,
+        -0.015123033662896244
+      ],
+      "share_le_0": 1.0
+    },
+    "M2": {
+      "diff": -0.019517383498526275,
+      "ci95": [
+        -0.022665034031135185,
+        -0.015778766635599392
+      ],
+      "share_le_0": 1.0
+    },
+    "M3": {
+      "diff": 0.021305764924694826,
+      "ci95": [
+        0.01794101456443243,
+        0.024519158390891894
+      ],
+      "share_le_0": 0.0
+    },
+    "M4": {
+      "diff": 0.01550880774328256,
+      "ci95": [
+        0.01237101138259324,
+        0.018664586176741077
+      ],
+      "share_le_0": 0.0
+    },
+    "M5": {
+      "diff": -0.014529141047850191,
+      "ci95": [
+        -0.018063403617816453,
+        -0.011125645860026697
+      ],
+      "share_le_0": 1.0
+    },
+    "M7": {
+      "diff": 0.018300392534634558,
+      "ci95": [
+        0.015096769012492045,
+        0.02160229794671527
+      ],
+      "share_le_0": 0.0
+    },
+    "M6": {
+      "diff": -0.49113541641413017,
+      "ci95": [
+        -0.4963134236752378,
+        -0.4859724708524887
+      ],
+      "share_le_0": 1.0
+    },
+    "M3ht": {
+      "diff": 0.02368835688612858,
+      "ci95": [
+        0.02024228451400908,
+        0.02727665733863351
+      ],
+      "share_le_0": 0.0
+    },
+    "M4ht": {
+      "diff": 0.017368650164688026,
+      "ci95": [
+        0.013854452889177624,
+        0.020779551540967545
+      ],
+      "share_le_0": 0.0
+    }
+  },
+  "extract_M6_fp16_invalid": {
+    "model": "Fsoft-AIC/videberta-base",
+    "label": "ViDeBERTa-base",
+    "device": "mps",
+    "max_len": 512,
+    "batch": 16,
+    "docs": 84132,
+    "encode_s": 7718.2232031822205,
+    "truncated": 37428,
+    "truncated_ratio": 0.4448723434602767,
+    "note": "fp16 do checkpoint lưu fp16; 29 bài NaN; không dùng"
+  },
+  "c1_codes": [
+    "M3ht",
+    "M4ht"
+  ],
+  "M6_invalid": {
+    "reason": "Checkpoint Fsoft-AIC/videberta-base không dùng được làm bộ trích đặc trưng với transformers 5.5.0: fp32 cho Macro-F1 0,370 trên test; thử trên mẫu 1.000/1.000 bài: weight 0,116, weight + _weight (GDES) 0,095, mBERT cùng mẫu 0,814. Checkpoint có hai khóa word_embeddings.weight và word_embeddings._weight; transformers chỉ nạp khóa đầu. Không đưa vào bảng so sánh.",
+    "date": "2026-11-12"
+  }
+}

@@ -20,6 +20,9 @@
 | **`livrables/`** | **Sản phẩm nộp** |
 | `livrables/survey/` | `Survey_Trans2Vec_VN_News.docx/.md` (build), `draft/` (nguồn + `refs.tsv` + `build.py` + `docx/`), `figures/` |
 | `livrables/report_db/` | `BaoCao_CSDL_Trans2Vec.docx/.md` (build), `draft/`, `figures/`, `make_figures.py`, `build.py` |
+| `livrables/survey_bert/` | Survey các biến thể BERT (E13): `Survey_BERT_VN_News.docx/.md` (build), `draft/` (nguồn + `refs.tsv` + `build.py`) |
+| `livrables/paper_cat/` | Bài báo Trans2Vec-CAT tiếng Việt (E14, E15): `Paper_Trans2Vec_CAT.docx/.md` (build), `draft/` |
+| `livrables/paper_cat_en/` | Bản tiếng Anh của bài Trans2Vec-CAT (E15): `Paper_Trans2Vec_CAT_EN.docx/.md` (build), `draft/` |
 | **`src/`** | **Mã nguồn** |
 | `src/experiments/` | Thực nghiệm Trans2Vec (`t2v.py`, `prepare.py`, `run_*.py`, `make_report.py`), kết quả ở `results/` |
 | `src/system/` | Hệ thống MariaDB + Manticore: `docker-compose.yml`, `db/` (DDL), `pipeline/` (nạp, huấn luyện, đồng bộ, RSS), `app/` (Streamlit), `bench/` (E-DB*), `models/` (mô hình đã huấn luyện), `README.md` |

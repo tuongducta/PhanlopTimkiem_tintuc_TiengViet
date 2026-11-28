@@ -1,0 +1,98 @@
+16:01:26 smoke M0,M1,M2,M4,M5,M6 thiết bị mps torch 2.15.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 15926.62it/s]
+[1mBertModel LOAD REPORT[0m from: google-bert/bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Token indices sequence length is longer than the specified maximum sequence length for this model (1046 > 512). Running this sequence through the model will result in indexing errors
+16:02:20 M0 {"model": "google-bert/bert-base-multilingual-cased", "label": "mBERT (BERT gốc)", "max_len": 512, "batch": 16, "n": 300, "load_s": 41.196444272994995, "docs_per_s": 35.90711603373095, "estimated_extract_min": 39.05075525093079, "median_tokens": 520.0, "truncated_ratio": 0.5066666666666667, "dim": 768, "params_m": 177.85344, "nan": false}
+16:02:20 M0 token mẫu: ['G', '##iá', 'vàng', 'đột', 'ng', '##ột', 'giảm', 'mạnh', 'Đ', '##êm', 'qua', ',', 'thị', 'trường', 'vàng', 'thế', 'giới', 'bất', 'ngờ', 's']
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 21030.41it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert/distilbert-base-multilingual-cased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Token indices sequence length is longer than the specified maximum sequence length for this model (1046 > 512). Running this sequence through the model will result in indexing errors
+16:03:10 M1 {"model": "distilbert/distilbert-base-multilingual-cased", "label": "DistilmBERT", "max_len": 512, "batch": 16, "n": 300, "load_s": 46.312317848205566, "docs_per_s": 79.96185596432366, "estimated_extract_min": 17.53586110639572, "median_tokens": 520.0, "truncated_ratio": 0.5066666666666667, "dim": 768, "params_m": 134.73408, "nan": false}
+16:03:10 M1 token mẫu: ['G', '##iá', 'vàng', 'đột', 'ng', '##ột', 'giảm', 'mạnh', 'Đ', '##êm', 'qua', ',', 'thị', 'trường', 'vàng', 'thế', 'giới', 'bất', 'ngờ', 's']
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 19613.83it/s]
+[1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Token indices sequence length is longer than the specified maximum sequence length for this model (984 > 512). Running this sequence through the model will result in indexing errors
+16:03:59 M2 {"model": "FacebookAI/xlm-roberta-base", "label": "XLM-R base", "max_len": 512, "batch": 16, "n": 300, "load_s": 41.34821009635925, "docs_per_s": 40.54702224298299, "estimated_extract_min": 34.58207094955445, "median_tokens": 488.5, "truncated_ratio": 0.4633333333333333, "dim": 768, "params_m": 278.043648, "nan": false}
+16:03:59 M2 token mẫu: ['▁Giá', '▁vàng', '▁đột', '▁ngộ', 't', '▁giảm', '▁mạnh', '▁Đ', 'êm', '▁qua', ',', '▁thị', '▁trường', '▁vàng', '▁thế', '▁giới', '▁bất', '▁ngờ', '▁sôi', '▁động']
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 78965.61it/s]
+[1mBertModel LOAD REPORT[0m from: FPTAI/vibert-base-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.decoder.weight             | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.decoder.bias               | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+16:04:45 M4 {"model": "FPTAI/vibert-base-cased", "label": "viBERT", "max_len": 512, "batch": 16, "n": 300, "load_s": 37.781250953674316, "docs_per_s": 38.095601403204356, "estimated_extract_min": 36.8073989739418, "median_tokens": 638.5, "truncated_ratio": 0.5866666666666667, "dim": 768, "params_m": 115.354368, "nan": false}
+16:04:45 M4 token mẫu: ['gia', 'van', '##g', 'đo', '##t', 'ng', '##ot', 'gia', '##m', 'man', '##h', 'đem', 'qua', ',', 'thi', 'tr', '##uo', '##ng', 'van', '##g']
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 78335.03it/s]
+[1mElectraModel LOAD REPORT[0m from: FPTAI/velectra-base-discriminator-cased
+Key                                               | Status     |  | 
+--------------------------------------------------+------------+--+-
+discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+16:05:51 M5 {"model": "FPTAI/velectra-base-discriminator-cased", "label": "vELECTRA", "max_len": 512, "batch": 16, "n": 300, "load_s": 58.7611129283905, "docs_per_s": 41.44025369002961, "estimated_extract_min": 33.83666544342041, "median_tokens": 501.0, "truncated_ratio": 0.49333333333333335, "dim": 768, "params_m": 110.068224, "nan": false}
+16:05:51 M5 token mẫu: ['gia', 'vang', 'đo', '##t', 'ngo', '##t', 'giam', 'manh', 'đe', '##m', 'qua', ',', 'thi', 'truong', 'vang', 'the', 'gioi', 'bat', 'ngo', 'soi']
+/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/.venv-bert/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 57643.66it/s]
+[1mDebertaV2Model LOAD REPORT[0m from: Fsoft-AIC/videberta-base
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+mask_predictions.LayerNorm.weight          | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED |  | 
+mask_predictions.classifier.bias           | UNEXPECTED |  | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED |  | 
+mask_predictions.dense.weight              | UNEXPECTED |  | 
+mask_predictions.dense.bias                | UNEXPECTED |  | 
+mask_predictions.classifier.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+16:07:05 M6 {"model": "Fsoft-AIC/videberta-base", "label": "ViDeBERTa-base", "max_len": 512, "batch": 16, "n": 300, "load_s": 43.50947093963623, "docs_per_s": 9.868453140797365, "estimated_extract_min": 142.0891379828453, "median_tokens": 486.0, "truncated_ratio": 0.4666666666666667, "dim": 768, "params_m": 183.754752, "nan": false}
+16:07:05 M6 token mẫu: ['▁Giá', '▁vàng', '▁đột', '▁', 'ngột', '▁giảm', '▁mạnh', '▁Đêm', '▁qua', ',', '▁thị', '▁trường', '▁vàng', '▁thế', '▁giới', '▁bất', '▁ngờ', '▁sôi', '▁động', '▁khi']

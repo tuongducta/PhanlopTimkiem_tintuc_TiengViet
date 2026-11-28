@@ -1,0 +1,814 @@
+{
+  "c1": {
+    "cat_metrics": {
+      "acc": 0.8823774641176821,
+      "precision": 0.8587480137232726,
+      "recall": 0.8550711823804648,
+      "macro_f1": 0.8565125585332304
+    },
+    "mean_abs_share": {
+      "IT": 0.37770217657089233,
+      "FI": 0.2451452910900116,
+      "JOI": 0.3771525025367737
+    },
+    "zero_IT": {
+      "right_to_wrong": 5005,
+      "wrong_to_right": 1454,
+      "macro_f1": 0.7804406266328111
+    },
+    "decisive_IT": {
+      "n": 6324,
+      "share_of_test": 0.1255434458936335,
+      "accuracy_among": 0.6848513598987982
+    },
+    "zero_FI": {
+      "right_to_wrong": 3028,
+      "wrong_to_right": 1166,
+      "macro_f1": 0.8076311194680441
+    },
+    "decisive_FI": {
+      "n": 4111,
+      "share_of_test": 0.08161118059277787,
+      "accuracy_among": 0.6193140355144734
+    },
+    "zero_JOI": {
+      "right_to_wrong": 5667,
+      "wrong_to_right": 1398,
+      "macro_f1": 0.7553294922098065
+    },
+    "decisive_JOI": {
+      "n": 6863,
+      "share_of_test": 0.13624362257558612,
+      "accuracy_among": 0.717179076205741
+    },
+    "it_joi_metrics": {
+      "acc": 0.8797173088757866,
+      "precision": 0.8560930988024641,
+      "recall": 0.851697616118457,
+      "macro_f1": 0.8533852082489914
+    },
+    "mcnemar_cat_vs_it_joi": {
+      "a_right_b_wrong": 689,
+      "a_wrong_b_right": 555,
+      "p_value": 0.00016050767951412078
+    },
+    "mcnemar_cat_vs_IT": {
+      "a_right_b_wrong": 1244,
+      "a_wrong_b_right": 803,
+      "p_value": 1.6264865466164997e-22
+    },
+    "mcnemar_cat_vs_JOI": {
+      "a_right_b_wrong": 1066,
+      "a_wrong_b_right": 703,
+      "p_value": 5.77366905115258e-18
+    }
+  },
+  "c2_examples": [
+    {
+      "article_id": 1669,
+      "source_file": "Test_Full/Chinh tri Xa hoi/XH_TT_T_ (9796).txt",
+      "title": "Đề nghị cung cấp hồ sơ điện kế điện tử Linkton",
+      "true": "XH",
+      "cat_pred": "XH",
+      "it_joi_pred": "PL",
+      "cat_prob_true": 0.4860299825668335,
+      "cat_prob_it_joi_class": 0.4849261939525604,
+      "n_fi": 54,
+      "n_fi_multi": 9,
+      "margin_true_vs_itjoi_class": 0.0022735595703125,
+      "block_terms": {
+        "IT": -2.219034194946289,
+        "FI": 3.148125648498535,
+        "JOI": -1.9793645143508911
+      },
+      "top_positive": [
+        {
+          "fi": "khu_vực",
+          "len": 1,
+          "support": 1009,
+          "delta_margin": 0.30773258209228516
+        },
+        {
+          "fi": "khách_hàng",
+          "len": 1,
+          "support": 784,
+          "delta_margin": 0.16109323501586914
+        },
+        {
+          "fi": "tính",
+          "len": 1,
+          "support": 508,
+          "delta_margin": 0.15920209884643555
+        },
+        {
+          "fi": "tổ_chức",
+          "len": 1,
+          "support": 1393,
+          "delta_margin": 0.1516580581665039
+        },
+        {
+          "fi": "tổ_chức vn",
+          "len": 2,
+          "support": 183,
+          "delta_margin": 0.13127851486206055
+        }
+      ],
+      "top_negative": [
+        {
+          "fi": "loại",
+          "len": 1,
+          "support": 1501,
+          "delta_margin": -0.21097898483276367
+        },
+        {
+          "fi": "sự_việc",
+          "len": 1,
+          "support": 281,
+          "delta_margin": -0.13329505920410156
+        },
+        {
+          "fi": "hiện_trường",
+          "len": 1,
+          "support": 303,
+          "delta_margin": -0.12901592254638672
+        }
+      ],
+      "items": [
+        "báo_chí",
+        "báo_cáo",
+        "bắt_đầu_từ",
+        "chi_cục",
+        "chất_lượng",
+        "cung_cấp",
+        "công_nghiệp",
+        "công_ty",
+        "công_văn",
+        "dự_kiến",
+        "hiện_trường",
+        "hồ_sơ",
+        "khu_vực",
+        "khách_hàng",
+        "khách_quan",
+        "kiểm_tra",
+        "kéo_dài",
+        "kỹ_thuật",
+        "linkton",
+        "liên_quan",
+        "loại",
+        "làm_việc",
+        "lắp_đặt",
+        "một_số",
+        "mời",
+        "pha",
+        "phản_ánh",
+        "phối_hợp",
+        "sở",
+        "sử_dụng",
+        "sự_việc",
+        "tham_gia",
+        "thuộc",
+        "tiêu_chuẩn",
+        "tiến_hành",
+        "tp",
+        "trung_tâm",
+        "tài_liệu",
+        "tính",
+        "tổ_chức",
+        "tổng_cục",
+        "ubnd",
+        "vn",
+        "văn_phòng",
+        "điện_kế",
+        "điện_lực",
+        "điện_tử",
+        "đo_lường",
+        "đảm_bảo",
+        "đề_nghị"
+      ]
+    },
+    {
+      "article_id": 3958,
+      "source_file": "Test_Full/Chinh tri Xa hoi/XH_VNE_T_ (3754).txt",
+      "title": "Tiếp tục phanh phui các sinh viên 'rởm'",
+      "true": "XH",
+      "cat_pred": "XH",
+      "it_joi_pred": "PL",
+      "cat_prob_true": 0.7134117484092712,
+      "cat_prob_it_joi_class": 0.25831669569015503,
+      "n_fi": 34,
+      "n_fi_multi": 8,
+      "margin_true_vs_itjoi_class": 1.0158724784851074,
+      "block_terms": {
+        "IT": -2.003948211669922,
+        "FI": 3.454195261001587,
+        "JOI": -1.4869208335876465
+      },
+      "top_positive": [
+        {
+          "fi": "mùa",
+          "len": 1,
+          "support": 1059,
+          "delta_margin": 0.20564007759094238
+        },
+        {
+          "fi": "ưu_tiên",
+          "len": 1,
+          "support": 210,
+          "delta_margin": 0.19366836547851562
+        },
+        {
+          "fi": "dễ_dàng",
+          "len": 1,
+          "support": 225,
+          "delta_margin": 0.18961024284362793
+        },
+        {
+          "fi": "thi",
+          "len": 1,
+          "support": 921,
+          "delta_margin": 0.0861506462097168
+        },
+        {
+          "fi": "công_tác",
+          "len": 1,
+          "support": 690,
+          "delta_margin": 0.06447267532348633
+        }
+      ],
+      "top_negative": [
+        {
+          "fi": "giả",
+          "len": 1,
+          "support": 482,
+          "delta_margin": -0.22522544860839844
+        },
+        {
+          "fi": "phát_hiện",
+          "len": 1,
+          "support": 989,
+          "delta_margin": -0.14282989501953125
+        },
+        {
+          "fi": "sinh_viên",
+          "len": 1,
+          "support": 681,
+          "delta_margin": -0.0698540210723877
+        }
+      ],
+      "items": [
+        "bộ",
+        "chứng_nhận",
+        "chữ_viết",
+        "công_tác",
+        "dân_lập",
+        "dễ_dàng",
+        "dự",
+        "gdđt",
+        "gian_dối",
+        "gian_lận",
+        "giả",
+        "giấy",
+        "hậu",
+        "kiểm",
+        "kiểm_tra",
+        "kết_quả",
+        "lê_quán",
+        "mùa",
+        "nguyện_vọng",
+        "nhập_học",
+        "nhờ",
+        "phanh_phui",
+        "phát_hiện",
+        "rà_soát",
+        "rởm",
+        "sinh_viên",
+        "sính",
+        "sư_phạm",
+        "thi",
+        "thpt",
+        "thí",
+        "thí_sinh",
+        "thủ_đoạn",
+        "tinh_vi",
+        "trúng_tuyển",
+        "trường",
+        "trường_hợp",
+        "tuyển_sinh",
+        "tại_sao",
+        "tần",
+        "tẩy",
+        "tốt_nghiệp",
+        "ví_dụ",
+        "yêu_cầu",
+        "đh",
+        "điểm",
+        "điểm_cao",
+        "đại_học",
+        "đối_chiếu",
+        "ưu_tiên"
+      ]
+    }
+  ],
+  "c3_top_fi": {
+    "DS": [
+      {
+        "fi": "bạn hãy",
+        "score": 6.707564353942871,
+        "support": 560,
+        "train_share_in_class": 0.6232142857142857
+      },
+      {
+        "fi": "món ăn",
+        "score": 3.631040334701538,
+        "support": 351,
+        "train_share_in_class": 0.7720797720797721
+      },
+      {
+        "fi": "bạn đừng",
+        "score": 2.5915579795837402,
+        "support": 279,
+        "train_share_in_class": 0.7706093189964157
+      },
+      {
+        "fi": "bạn nhau",
+        "score": 2.587405204772949,
+        "support": 226,
+        "train_share_in_class": 0.7256637168141593
+      },
+      {
+        "fi": "hãy đừng",
+        "score": 2.4362425804138184,
+        "support": 270,
+        "train_share_in_class": 0.825925925925926
+      },
+      {
+        "fi": "bạn gia_đình",
+        "score": 2.432880401611328,
+        "support": 195,
+        "train_share_in_class": 0.7794871794871795
+      },
+      {
+        "fi": "thịt ăn",
+        "score": 2.1992175579071045,
+        "support": 299,
+        "train_share_in_class": 0.5418060200668896
+      },
+      {
+        "fi": "chúng con",
+        "score": 1.777763843536377,
+        "support": 248,
+        "train_share_in_class": 0.22580645161290322
+      }
+    ],
+    "KD": [
+      {
+        "fi": "doanh_nghiệp đầu_tư",
+        "score": 22.254467010498047,
+        "support": 295,
+        "train_share_in_class": 0.7016949152542373
+      },
+      {
+        "fi": "công_ty doanh_nghiệp",
+        "score": 22.09280776977539,
+        "support": 378,
+        "train_share_in_class": 0.5661375661375662
+      },
+      {
+        "fi": "công_ty đầu_tư",
+        "score": 21.108325958251953,
+        "support": 366,
+        "train_share_in_class": 0.5327868852459017
+      },
+      {
+        "fi": "doanh_nghiệp kinh_doanh",
+        "score": 20.965660095214844,
+        "support": 249,
+        "train_share_in_class": 0.6104417670682731
+      },
+      {
+        "fi": "dự_án đầu_tư",
+        "score": 20.364301681518555,
+        "support": 465,
+        "train_share_in_class": 0.36989247311827955
+      },
+      {
+        "fi": "vốn đầu_tư",
+        "score": 20.33511734008789,
+        "support": 367,
+        "train_share_in_class": 0.5449591280653951
+      },
+      {
+        "fi": "doanh_nghiệp thị_trường",
+        "score": 19.814306259155273,
+        "support": 337,
+        "train_share_in_class": 0.7833827893175074
+      },
+      {
+        "fi": "doanh_nghiệp việt_nam",
+        "score": 19.631153106689453,
+        "support": 298,
+        "train_share_in_class": 0.7046979865771812
+      }
+    ],
+    "KH": [
+      {
+        "fi": "bạn hãy",
+        "score": 20.71419906616211,
+        "support": 560,
+        "train_share_in_class": 0.075
+      },
+      {
+        "fi": "bạn ấy",
+        "score": 18.25713348388672,
+        "support": 486,
+        "train_share_in_class": 0.07613168724279835
+      },
+      {
+        "fi": "phụ_nữ đàn_ông",
+        "score": 18.13380241394043,
+        "support": 276,
+        "train_share_in_class": 0.2608695652173913
+      },
+      {
+        "fi": "bạn đừng",
+        "score": 17.1361141204834,
+        "support": 279,
+        "train_share_in_class": 0.05017921146953405
+      },
+      {
+        "fi": "bạn nó",
+        "score": 16.519460678100586,
+        "support": 183,
+        "train_share_in_class": 0.23497267759562843
+      },
+      {
+        "fi": "bạn yêu",
+        "score": 16.491352081298828,
+        "support": 338,
+        "train_share_in_class": 0.047337278106508875
+      },
+      {
+        "fi": "bạn đàn_ông",
+        "score": 16.20106315612793,
+        "support": 221,
+        "train_share_in_class": 0.09954751131221719
+      },
+      {
+        "fi": "hãy ấy",
+        "score": 16.15774917602539,
+        "support": 378,
+        "train_share_in_class": 0.0291005291005291
+      }
+    ],
+    "PL": [
+      {
+        "fi": "vụ án",
+        "score": 31.37429428100586,
+        "support": 738,
+        "train_share_in_class": 0.9132791327913279
+      },
+      {
+        "fi": "công_an vụ",
+        "score": 30.319889068603516,
+        "support": 498,
+        "train_share_in_class": 0.9397590361445783
+      },
+      {
+        "fi": "công_an điều_tra",
+        "score": 30.318756103515625,
+        "support": 685,
+        "train_share_in_class": 0.9328467153284672
+      },
+      {
+        "fi": "án điều_tra",
+        "score": 30.238040924072266,
+        "support": 445,
+        "train_share_in_class": 0.9168539325842696
+      },
+      {
+        "fi": "công_an án",
+        "score": 30.13150405883789,
+        "support": 391,
+        "train_share_in_class": 0.9411764705882353
+      },
+      {
+        "fi": "vụ án điều_tra",
+        "score": 29.608686447143555,
+        "support": 350,
+        "train_share_in_class": 0.9257142857142857
+      },
+      {
+        "fi": "vụ điều_tra",
+        "score": 29.081104278564453,
+        "support": 608,
+        "train_share_in_class": 0.8075657894736842
+      },
+      {
+        "fi": "công_an vụ án",
+        "score": 28.799314498901367,
+        "support": 277,
+        "train_share_in_class": 0.9422382671480144
+      }
+    ],
+    "SK": [
+      {
+        "fi": "bệnh thuốc",
+        "score": 18.349960327148438,
+        "support": 425,
+        "train_share_in_class": 0.9270588235294117
+      },
+      {
+        "fi": "bệnh điều_trị",
+        "score": 17.454479217529297,
+        "support": 517,
+        "train_share_in_class": 0.941972920696325
+      },
+      {
+        "fi": "dùng thuốc",
+        "score": 17.429645538330078,
+        "support": 274,
+        "train_share_in_class": 0.948905109489051
+      },
+      {
+        "fi": "thuốc uống",
+        "score": 17.290306091308594,
+        "support": 265,
+        "train_share_in_class": 0.9169811320754717
+      },
+      {
+        "fi": "bệnh gây",
+        "score": 17.06420135498047,
+        "support": 287,
+        "train_share_in_class": 0.9581881533101045
+      },
+      {
+        "fi": "bệnh bệnh_nhân",
+        "score": 16.75125503540039,
+        "support": 468,
+        "train_share_in_class": 0.9294871794871795
+      },
+      {
+        "fi": "bệnh_nhân thuốc",
+        "score": 15.693411827087402,
+        "support": 266,
+        "train_share_in_class": 0.9548872180451128
+      },
+      {
+        "fi": "bệnh chữa",
+        "score": 15.574049949645996,
+        "support": 239,
+        "train_share_in_class": 0.8075313807531381
+      }
+    ],
+    "TG": [
+      {
+        "fi": "vụ điều_tra",
+        "score": 20.269638061523438,
+        "support": 608,
+        "train_share_in_class": 0.08881578947368421
+      },
+      {
+        "fi": "cảnh_sát vụ",
+        "score": 19.410560607910156,
+        "support": 312,
+        "train_share_in_class": 0.41346153846153844
+      },
+      {
+        "fi": "iraq mỹ",
+        "score": 19.000587463378906,
+        "support": 361,
+        "train_share_in_class": 0.9529085872576177
+      },
+      {
+        "fi": "chết vụ",
+        "score": 17.72997283935547,
+        "support": 244,
+        "train_share_in_class": 0.48360655737704916
+      },
+      {
+        "fi": "bị_thương vụ",
+        "score": 17.5026912689209,
+        "support": 244,
+        "train_share_in_class": 0.6270491803278688
+      },
+      {
+        "fi": "tỉnh vụ",
+        "score": 17.163387298583984,
+        "support": 309,
+        "train_share_in_class": 0.11650485436893204
+      },
+      {
+        "fi": "vụ xảy",
+        "score": 17.09701919555664,
+        "support": 230,
+        "train_share_in_class": 0.36086956521739133
+      },
+      {
+        "fi": "bầu_cử tổng_thống",
+        "score": 16.98656463623047,
+        "support": 237,
+        "train_share_in_class": 0.9156118143459916
+      }
+    ],
+    "TT": [
+      {
+        "fi": "giải đội",
+        "score": 36.5167350769043,
+        "support": 535,
+        "train_share_in_class": 0.9869158878504672
+      },
+      {
+        "fi": "giải vô_địch",
+        "score": 35.49604034423828,
+        "support": 419,
+        "train_share_in_class": 0.9928400954653938
+      },
+      {
+        "fi": "vô_địch đội",
+        "score": 34.792842864990234,
+        "support": 434,
+        "train_share_in_class": 0.9930875576036866
+      },
+      {
+        "fi": "thi_đấu đội",
+        "score": 34.65677261352539,
+        "support": 514,
+        "train_share_in_class": 0.9922178988326849
+      },
+      {
+        "fi": "giải thi_đấu",
+        "score": 33.81541061401367,
+        "support": 329,
+        "train_share_in_class": 0.9665653495440729
+      },
+      {
+        "fi": "bóng_đá đội",
+        "score": 33.42264175415039,
+        "support": 401,
+        "train_share_in_class": 0.9800498753117207
+      },
+      {
+        "fi": "cầu_thủ giải",
+        "score": 32.854454040527344,
+        "support": 313,
+        "train_share_in_class": 0.9968051118210862
+      },
+      {
+        "fi": "giải trận đội",
+        "score": 32.59257888793945,
+        "support": 262,
+        "train_share_in_class": 0.9961832061068703
+      }
+    ],
+    "VH": [
+      {
+        "fi": "khán_giả tôi",
+        "score": 31.168180465698242,
+        "support": 353,
+        "train_share_in_class": 0.9575070821529745
+      },
+      {
+        "fi": "ca_sĩ hát",
+        "score": 29.26219940185547,
+        "support": 398,
+        "train_share_in_class": 0.9597989949748744
+      },
+      {
+        "fi": "hát tôi",
+        "score": 28.319721221923828,
+        "support": 368,
+        "train_share_in_class": 0.9538043478260869
+      },
+      {
+        "fi": "hát khán_giả",
+        "score": 27.87264633178711,
+        "support": 241,
+        "train_share_in_class": 0.991701244813278
+      },
+      {
+        "fi": "ca_sĩ tôi",
+        "score": 27.43248748779297,
+        "support": 333,
+        "train_share_in_class": 0.9819819819819819
+      },
+      {
+        "fi": "ca_sĩ nhạc",
+        "score": 27.362506866455078,
+        "support": 304,
+        "train_share_in_class": 0.9572368421052632
+      },
+      {
+        "fi": "ca_sĩ khán_giả",
+        "score": 27.00909423828125,
+        "support": 237,
+        "train_share_in_class": 1.0
+      },
+      {
+        "fi": "hát nhạc",
+        "score": 26.87896156311035,
+        "support": 354,
+        "train_share_in_class": 0.8870056497175142
+      }
+    ],
+    "VT": [
+      {
+        "fi": "dịch_vụ mạng",
+        "score": 21.814939498901367,
+        "support": 243,
+        "train_share_in_class": 0.8436213991769548
+      },
+      {
+        "fi": "cung_cấp dịch_vụ",
+        "score": 21.6888427734375,
+        "support": 263,
+        "train_share_in_class": 0.7832699619771863
+      },
+      {
+        "fi": "dịch_vụ internet",
+        "score": 20.6517333984375,
+        "support": 201,
+        "train_share_in_class": 0.8606965174129353
+      },
+      {
+        "fi": "internet mạng",
+        "score": 19.78842544555664,
+        "support": 224,
+        "train_share_in_class": 0.78125
+      },
+      {
+        "fi": "máy_tính phần_mềm",
+        "score": 19.54119873046875,
+        "support": 185,
+        "train_share_in_class": 0.918918918918919
+      },
+      {
+        "fi": "máy máy_tính",
+        "score": 18.810943603515625,
+        "support": 190,
+        "train_share_in_class": 0.9052631578947369
+      },
+      {
+        "fi": "dịch_vụ khách_hàng",
+        "score": 18.27503204345703,
+        "support": 244,
+        "train_share_in_class": 0.6762295081967213
+      },
+      {
+        "fi": "dịch_vụ sử_dụng",
+        "score": 18.2105712890625,
+        "support": 194,
+        "train_share_in_class": 0.8195876288659794
+      }
+    ],
+    "XH": [
+      {
+        "fi": "gd đt",
+        "score": 4.012496471405029,
+        "support": 257,
+        "train_share_in_class": 0.9571984435797666
+      },
+      {
+        "fi": "thi thí_sinh",
+        "score": 3.9318957328796387,
+        "support": 294,
+        "train_share_in_class": 0.6122448979591837
+      },
+      {
+        "fi": "thi đh",
+        "score": 3.514495372772217,
+        "support": 227,
+        "train_share_in_class": 0.8810572687224669
+      },
+      {
+        "fi": "thi trường",
+        "score": 3.4674947261810303,
+        "support": 328,
+        "train_share_in_class": 0.8536585365853658
+      },
+      {
+        "fi": "trường đt",
+        "score": 3.1242599487304688,
+        "support": 216,
+        "train_share_in_class": 0.9722222222222222
+      },
+      {
+        "fi": "học_sinh thi",
+        "score": 2.945387125015259,
+        "support": 210,
+        "train_share_in_class": 0.9523809523809523
+      },
+      {
+        "fi": "gd trường",
+        "score": 2.848167896270752,
+        "support": 192,
+        "train_share_in_class": 0.9791666666666666
+      },
+      {
+        "fi": "nlđ tphcm",
+        "score": 2.674044370651245,
+        "support": 502,
+        "train_share_in_class": 0.33266932270916333
+      }
+    ]
+  }
+}

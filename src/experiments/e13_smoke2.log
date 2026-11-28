@@ -1,0 +1,51 @@
+16:11:16 smoke M3,M4,M5 thiết bị mps torch 2.15.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 39346.57it/s]
+[1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                             | Status     | 
+--------------------------------+------------+-
+lm_head.layer_norm.bias         | UNEXPECTED | 
+lm_head.dense.weight            | UNEXPECTED | 
+lm_head.dense.bias              | UNEXPECTED | 
+roberta.embeddings.position_ids | UNEXPECTED | 
+lm_head.bias                    | UNEXPECTED | 
+lm_head.layer_norm.weight       | UNEXPECTED | 
+pooler.dense.weight             | MISSING    | 
+pooler.dense.bias               | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+16:12:00 M3 {"model": "vinai/phobert-base-v2", "label": "PhoBERT-base-v2", "max_len": 256, "batch": 16, "n": 300, "load_s": 34.3951849937439, "docs_per_s": 65.13346500913961, "estimated_extract_min": 21.52810386800766, "median_tokens": 375.5, "truncated_ratio": 0.67, "dim": 768, "params_m": 134.998272, "nan": false}
+16:12:00 M3 token mẫu: ['Giá', 'vàng', 'đột_ngột', 'giảm', 'mạnh', 'Đêm', 'qua', ',', 'thị_trường', 'vàng', 'thế_giới', 'bất_ngờ', 'sôi_động', 'khi', 'hãng', 'Inte@@', 'fax', '(', 'Nga', ')']
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 79476.91it/s]
+[1mBertModel LOAD REPORT[0m from: FPTAI/vibert-base-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.decoder.bias               | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.decoder.weight             | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+16:12:13 M4 {"model": "FPTAI/vibert-base-cased", "label": "viBERT", "max_len": 512, "batch": 16, "n": 300, "load_s": 4.819472312927246, "docs_per_s": 37.122330454894374, "estimated_extract_min": 37.772413068294526, "median_tokens": 520.0, "truncated_ratio": 0.5066666666666667, "dim": 768, "params_m": 115.354368, "nan": false}
+16:12:13 M4 token mẫu: ['G', '##iá', 'vàng', 'đột', 'ng', '##ột', 'giảm', 'mạnh', 'Đ', '##êm', 'qua', ',', 'thị', 'trường', 'vàng', 'thế', 'giới', 'bất', 'ngờ', 's']
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 50670.13it/s]
+[1mElectraModel LOAD REPORT[0m from: FPTAI/velectra-base-discriminator-cased
+Key                                               | Status     |  | 
+--------------------------------------------------+------------+--+-
+discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+16:12:25 M5 {"model": "FPTAI/velectra-base-discriminator-cased", "label": "vELECTRA", "max_len": 512, "batch": 16, "n": 300, "load_s": 4.01680588722229, "docs_per_s": 38.703240741623624, "estimated_extract_min": 36.229524275779724, "median_tokens": 466.5, "truncated_ratio": 0.44666666666666666, "dim": 768, "params_m": 110.068224, "nan": false}
+16:12:25 M5 token mẫu: ['Giá', 'vàng', 'đột', 'ngột', 'giảm', 'mạnh', 'Đêm', 'qua', ',', 'thị', 'trường', 'vàng', 'thế', 'giới', 'bất', 'ngờ', 'sôi', 'động', 'khi', 'hãng']

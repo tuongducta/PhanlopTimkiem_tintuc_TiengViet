@@ -1,0 +1,246 @@
+16:15:42 extract M0,M1,M2,M3,M4,M5 thiết bị mps torch 2.15.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8099.39it/s]
+[1mBertModel LOAD REPORT[0m from: google-bert/bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+16:15:49 M0 mBERT (BERT gốc) còn 84132/84132 bài, max_len 512, batch 16
+Token indices sequence length is longer than the specified maximum sequence length for this model (606 > 512). Running this sequence through the model will result in indexing errors
+16:16:06 M0 800/84132, 45.3 bài/s, còn ~31 phút
+16:17:32 M0 4800/84132, 46.4 bài/s, còn ~29 phút
+16:19:17 M0 8800/84132, 42.3 bài/s, còn ~30 phút
+16:20:57 M0 12800/84132, 41.6 bài/s, còn ~29 phút
+16:22:23 M0 16800/84132, 42.6 bài/s, còn ~26 phút
+16:24:01 M0 20800/84132, 42.3 bài/s, còn ~25 phút
+16:25:39 M0 24800/84132, 42.0 bài/s, còn ~24 phút
+16:27:20 M0 28800/84132, 41.7 bài/s, còn ~22 phút
+16:28:54 M0 32800/84132, 41.8 bài/s, còn ~20 phút
+16:30:25 M0 36800/84132, 42.0 bài/s, còn ~19 phút
+16:32:08 M0 40800/84132, 41.7 bài/s, còn ~17 phút
+16:33:55 M0 44800/84132, 41.2 bài/s, còn ~16 phút
+16:35:33 M0 48800/84132, 41.2 bài/s, còn ~14 phút
+16:37:09 M0 52800/84132, 41.2 bài/s, còn ~13 phút
+16:38:48 M0 56800/84132, 41.2 bài/s, còn ~11 phút
+16:40:32 M0 60800/84132, 41.0 bài/s, còn ~9 phút
+16:42:09 M0 64800/84132, 41.0 bài/s, còn ~8 phút
+16:43:51 M0 68800/84132, 40.9 bài/s, còn ~6 phút
+16:45:43 M0 72800/84132, 40.6 bài/s, còn ~5 phút
+16:47:26 M0 76800/84132, 40.5 bài/s, còn ~3 phút
+16:49:05 M0 80800/84132, 40.5 bài/s, còn ~1 phút
+16:50:28 M0 84132/84132, 40.5 bài/s, còn ~0 phút
+16:50:28 M0 XONG {'model': 'google-bert/bert-base-multilingual-cased', 'label': 'mBERT (BERT gốc)', 'device': 'mps', 'max_len': 512, 'batch': 16, 'docs': 84132, 'encode_s': 2078.860743999481, 'truncated': 40425, 'truncated_ratio': 0.48049493652831265}
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 8360.52it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert/distilbert-base-multilingual-cased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+16:50:30 M1 DistilmBERT còn 84132/84132 bài, max_len 512, batch 16
+Token indices sequence length is longer than the specified maximum sequence length for this model (606 > 512). Running this sequence through the model will result in indexing errors
+16:50:39 M1 800/84132, 88.6 bài/s, còn ~16 phút
+16:51:24 M1 4800/84132, 89.4 bài/s, còn ~15 phút
+16:52:18 M1 8800/84132, 81.9 bài/s, còn ~15 phút
+16:53:09 M1 12800/84132, 80.9 bài/s, còn ~15 phút
+16:53:55 M1 16800/84132, 82.1 bài/s, còn ~14 phút
+16:54:48 M1 20800/84132, 80.6 bài/s, còn ~13 phút
+16:55:39 M1 24800/84132, 80.3 bài/s, còn ~12 phút
+16:56:31 M1 28800/84132, 79.8 bài/s, còn ~12 phút
+16:57:19 M1 32800/84132, 80.2 bài/s, còn ~11 phút
+16:58:06 M1 36800/84132, 80.8 bài/s, còn ~10 phút
+16:58:57 M1 40800/84132, 80.5 bài/s, còn ~9 phút
+16:59:52 M1 44800/84132, 79.7 bài/s, còn ~8 phút
+17:00:43 M1 48800/84132, 79.7 bài/s, còn ~7 phút
+17:01:33 M1 52800/84132, 79.7 bài/s, còn ~7 phút
+17:02:23 M1 56800/84132, 79.7 bài/s, còn ~6 phút
+17:03:17 M1 60800/84132, 79.3 bài/s, còn ~5 phút
+17:04:07 M1 64800/84132, 79.3 bài/s, còn ~4 phút
+17:05:00 M1 68800/84132, 79.1 bài/s, còn ~3 phút
+17:05:58 M1 72800/84132, 78.5 bài/s, còn ~2 phút
+17:06:52 M1 76800/84132, 78.2 bài/s, còn ~2 phút
+17:07:46 M1 80800/84132, 78.0 bài/s, còn ~1 phút
+17:08:28 M1 84132/84132, 78.0 bài/s, còn ~0 phút
+17:08:28 M1 XONG {'model': 'distilbert/distilbert-base-multilingual-cased', 'label': 'DistilmBERT', 'device': 'mps', 'max_len': 512, 'batch': 16, 'docs': 84132, 'encode_s': 1078.1046452522278, 'truncated': 40425, 'truncated_ratio': 0.48049493652831265}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7933.41it/s]
+[1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+17:08:33 M2 XLM-R base còn 84132/84132 bài, max_len 512, batch 16
+Token indices sequence length is longer than the specified maximum sequence length for this model (541 > 512). Running this sequence through the model will result in indexing errors
+17:08:50 M2 800/84132, 47.6 bài/s, còn ~29 phút
+17:10:13 M2 4800/84132, 48.0 bài/s, còn ~28 phút
+17:11:54 M2 8800/84132, 43.8 bài/s, còn ~29 phút
+17:13:29 M2 12800/84132, 43.3 bài/s, còn ~27 phút
+17:14:54 M2 16800/84132, 44.2 bài/s, còn ~25 phút
+17:16:29 M2 20800/84132, 43.7 bài/s, còn ~24 phút
+17:18:05 M2 24800/84132, 43.4 bài/s, còn ~23 phút
+17:19:44 M2 28800/84132, 43.0 bài/s, còn ~21 phút
+17:21:15 M2 32800/84132, 43.0 bài/s, còn ~20 phút
+17:22:45 M2 36800/84132, 43.2 bài/s, còn ~18 phút
+17:24:25 M2 40800/84132, 42.9 bài/s, còn ~17 phút
+17:26:09 M2 44800/84132, 42.4 bài/s, còn ~15 phút
+17:27:44 M2 48800/84132, 42.4 bài/s, còn ~14 phút
+17:29:16 M2 52800/84132, 42.5 bài/s, còn ~12 phút
+17:30:51 M2 56800/84132, 42.4 bài/s, còn ~11 phút
+17:32:31 M2 60800/84132, 42.3 bài/s, còn ~9 phút
+17:34:05 M2 64800/84132, 42.3 bài/s, còn ~8 phút
+17:35:44 M2 68800/84132, 42.2 bài/s, còn ~6 phút
+17:37:34 M2 72800/84132, 41.8 bài/s, còn ~5 phút
+17:39:16 M2 76800/84132, 41.7 bài/s, còn ~3 phút
+17:40:54 M2 80800/84132, 41.6 bài/s, còn ~1 phút
+17:42:12 M2 84132/84132, 41.7 bài/s, còn ~0 phút
+17:42:12 M2 XONG {'model': 'FacebookAI/xlm-roberta-base', 'label': 'XLM-R base', 'device': 'mps', 'max_len': 512, 'batch': 16, 'docs': 84132, 'encode_s': 2018.9778800010681, 'truncated': 37753, 'truncated_ratio': 0.4487353206865402}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 57316.72it/s]
+[1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                             | Status     | 
+--------------------------------+------------+-
+lm_head.layer_norm.bias         | UNEXPECTED | 
+roberta.embeddings.position_ids | UNEXPECTED | 
+lm_head.dense.bias              | UNEXPECTED | 
+lm_head.bias                    | UNEXPECTED | 
+lm_head.layer_norm.weight       | UNEXPECTED | 
+lm_head.dense.weight            | UNEXPECTED | 
+pooler.dense.weight             | MISSING    | 
+pooler.dense.bias               | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+17:42:16 M3 PhoBERT-base-v2 còn 84132/84132 bài, max_len 256, batch 16
+17:42:28 M3 800/84132, 70.9 bài/s, còn ~20 phút
+17:43:22 M3 4800/84132, 72.7 bài/s, còn ~18 phút
+17:44:26 M3 8800/84132, 67.8 bài/s, còn ~19 phút
+17:45:26 M3 12800/84132, 67.4 bài/s, còn ~18 phút
+17:46:21 M3 16800/84132, 68.7 bài/s, còn ~16 phút
+17:47:20 M3 20800/84132, 68.4 bài/s, còn ~15 phút
+17:48:22 M3 24800/84132, 67.9 bài/s, còn ~15 phút
+17:49:25 M3 28800/84132, 67.2 bài/s, còn ~14 phút
+17:50:24 M3 32800/84132, 67.2 bài/s, còn ~13 phút
+17:51:21 M3 36800/84132, 67.5 bài/s, còn ~12 phút
+17:58:06 M3 40800/84132, 43.0 bài/s, còn ~17 phút
+20:54:21 M3 44800/84132, 3.9 bài/s, còn ~169 phút
+23:59:01 M3 48800/84132, 2.2 bài/s, còn ~273 phút
+02:41:28 M3 52800/84132, 1.6 bài/s, còn ~320 phút
+05:58:33 M3 56800/84132, 1.3 bài/s, còn ~354 phút
+08:14:27 M3 60800/84132, 1.2 bài/s, còn ~335 phút
+08:15:31 M3 64800/84132, 1.2 bài/s, còn ~261 phút
+08:16:37 M3 68800/84132, 1.3 bài/s, còn ~195 phút
+08:17:48 M3 72800/84132, 1.4 bài/s, còn ~136 phút
+08:18:57 M3 76800/84132, 1.5 bài/s, còn ~84 phút
+08:20:04 M3 80800/84132, 1.5 bài/s, còn ~36 phút
+08:20:59 M3 84132/84132, 1.6 bài/s, còn ~0 phút
+08:20:59 M3 XONG {'model': 'vinai/phobert-base-v2', 'label': 'PhoBERT-base-v2', 'device': 'mps', 'max_len': 256, 'batch': 16, 'docs': 84132, 'encode_s': 52723.02291584015, 'truncated': 58259, 'truncated_ratio': 0.6924713545381068}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 44821.53it/s]
+[1mBertModel LOAD REPORT[0m from: FPTAI/vibert-base-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.weight             | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.decoder.bias               | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+08:21:04 M4 viBERT còn 84132/84132 bài, max_len 512, batch 16
+08:21:21 M4 800/84132, 45.2 bài/s, còn ~31 phút
+08:22:50 M4 4800/84132, 44.9 bài/s, còn ~29 phút
+08:24:36 M4 8800/84132, 41.5 bài/s, còn ~30 phút
+08:26:13 M4 12800/84132, 41.3 bài/s, còn ~29 phút
+08:27:39 M4 16800/84132, 42.5 bài/s, còn ~26 phút
+08:29:16 M4 20800/84132, 42.2 bài/s, còn ~25 phút
+08:30:55 M4 24800/84132, 42.0 bài/s, còn ~24 phút
+08:32:35 M4 28800/84132, 41.6 bài/s, còn ~22 phút
+08:34:10 M4 32800/84132, 41.7 bài/s, còn ~20 phút
+08:35:41 M4 36800/84132, 41.9 bài/s, còn ~19 phút
+08:37:23 M4 40800/84132, 41.6 bài/s, còn ~17 phút
+08:39:11 M4 44800/84132, 41.2 bài/s, còn ~16 phút
+08:40:49 M4 48800/84132, 41.2 bài/s, còn ~14 phút
+08:42:25 M4 52800/84132, 41.2 bài/s, còn ~13 phút
+08:44:04 M4 56800/84132, 41.2 bài/s, còn ~11 phút
+08:45:48 M4 60800/84132, 41.0 bài/s, còn ~9 phút
+08:47:26 M4 64800/84132, 41.0 bài/s, còn ~8 phút
+08:49:08 M4 68800/84132, 40.9 bài/s, còn ~6 phút
+08:51:00 M4 72800/84132, 40.5 bài/s, còn ~5 phút
+08:52:44 M4 76800/84132, 40.4 bài/s, còn ~3 phút
+08:54:25 M4 80800/84132, 40.4 bài/s, còn ~1 phút
+08:55:46 M4 84132/84132, 40.4 bài/s, còn ~0 phút
+08:55:46 M4 XONG {'model': 'FPTAI/vibert-base-cased', 'label': 'viBERT', 'device': 'mps', 'max_len': 512, 'batch': 16, 'docs': 84132, 'encode_s': 2082.620939016342, 'truncated': 40429, 'truncated_ratio': 0.4805424808634051}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 50797.85it/s]
+[1mElectraModel LOAD REPORT[0m from: FPTAI/velectra-base-discriminator-cased
+Key                                               | Status     |  | 
+--------------------------------------------------+------------+--+-
+discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+08:55:50 M5 vELECTRA còn 84132/84132 bài, max_len 512, batch 16
+08:56:07 M5 800/84132, 48.4 bài/s, còn ~29 phút
+08:57:30 M5 4800/84132, 48.0 bài/s, còn ~28 phút
+08:59:09 M5 8800/84132, 44.4 bài/s, còn ~28 phút
+09:00:42 M5 12800/84132, 43.8 bài/s, còn ~27 phút
+09:02:03 M5 16800/84132, 45.0 bài/s, còn ~25 phút
+09:03:36 M5 20800/84132, 44.7 bài/s, còn ~24 phút
+09:05:10 M5 24800/84132, 44.3 bài/s, còn ~22 phút
+09:06:47 M5 28800/84132, 43.9 bài/s, còn ~21 phút
+09:08:16 M5 32800/84132, 44.0 bài/s, còn ~19 phút
+09:09:43 M5 36800/84132, 44.2 bài/s, còn ~18 phút
+09:11:22 M5 40800/84132, 43.8 bài/s, còn ~16 phút
+09:13:05 M5 44800/84132, 43.3 bài/s, còn ~15 phút
+09:14:39 M5 48800/84132, 43.2 bài/s, còn ~14 phút
+09:16:10 M5 52800/84132, 43.3 bài/s, còn ~12 phút
+09:17:43 M5 56800/84132, 43.3 bài/s, còn ~11 phút
+09:19:22 M5 60800/84132, 43.1 bài/s, còn ~9 phút
+09:20:55 M5 64800/84132, 43.1 bài/s, còn ~7 phút
+09:22:32 M5 68800/84132, 42.9 bài/s, còn ~6 phút
+09:24:21 M5 72800/84132, 42.6 bài/s, còn ~4 phút
+09:26:00 M5 76800/84132, 42.4 bài/s, còn ~3 phút
+09:27:36 M5 80800/84132, 42.4 bài/s, còn ~1 phút
+09:28:54 M5 84132/84132, 42.4 bài/s, còn ~0 phút
+09:28:54 M5 XONG {'model': 'FPTAI/velectra-base-discriminator-cased', 'label': 'vELECTRA', 'device': 'mps', 'max_len': 512, 'batch': 16, 'docs': 84132, 'encode_s': 1984.1221849918365, 'truncated': 35916, 'truncated_ratio': 0.4269005847953216}
+09:29:00 evaluate M0,M1,M2,M3,M4,M5,M7 thiết bị mps torch 2.15.0
+09:29:21 M0 mBERT (BERT gốc) C=100.0 F1=0.8607 (C=1: 0.8474) nDCG@10=0.795 12s
+09:29:38 M1 DistilmBERT C=100.0 F1=0.8425 (C=1: 0.8042) nDCG@10=0.744 11s
+/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/.venv-bert/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+09:29:46 M2 XLM-R base C=100.0 F1=0.8411 (C=1: 0.6090) nDCG@10=0.807 6s
+09:29:58 M3 PhoBERT-base-v2 C=10.0 F1=0.8820 (C=1: 0.8726) nDCG@10=0.820 8s
+09:30:09 M4 viBERT C=10.0 F1=0.8762 (C=1: 0.8662) nDCG@10=0.819 8s
+09:30:30 M5 vELECTRA C=100.0 F1=0.8461 (C=1: 0.7402) nDCG@10=0.615 13s
+09:30:41 M7 BamiBERT (vector E10) C=100.0 F1=0.8790 (C=1: 0.8700) nDCG@10=0.819 7s
+09:31:16 M1 so với M0: {'diff': -0.018162547871335977, 'ci95': [-0.02169174796084996, -0.015123033662896244], 'share_le_0': 1.0}
+09:31:50 M2 so với M0: {'diff': -0.019517383498526275, 'ci95': [-0.022665034031135185, -0.015778766635599392], 'share_le_0': 1.0}
+09:32:24 M3 so với M0: {'diff': 0.021305764924694826, 'ci95': [0.01794101456443243, 0.024519158390891894], 'share_le_0': 0.0}
+09:32:57 M4 so với M0: {'diff': 0.01550880774328256, 'ci95': [0.01237101138259324, 0.018664586176741077], 'share_le_0': 0.0}
+09:33:32 M5 so với M0: {'diff': -0.014529141047850191, 'ci95': [-0.018063403617816453, -0.011125645860026697], 'share_le_0': 1.0}
+09:34:06 M7 so với M0: {'diff': 0.018300392534634558, 'ci95': [0.015096769012492045, 0.02160229794671527], 'share_le_0': 0.0}

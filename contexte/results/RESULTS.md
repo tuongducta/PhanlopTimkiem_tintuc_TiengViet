@@ -406,3 +406,104 @@ Nhận xét:
 - Kết hợp muộn là cấu hình đầu tiên vượt TF-IDF trên VNTC-10 (0,914 so với 0,907), và vượt cả BamiBERT fine-tune (0,886) mà không cần huấn luyện thêm trên GPU. Hai nguồn bổ sung cho nhau: TF-IDF giữ tần suất từ, BamiBERT giữ ngữ cảnh.
 - Kết hợp sớm kém hơn ở test (0,902) dù CV cao: α tốt nhất nằm ở biên lưới (2), và nối 43.777 chiều thưa với 768 chiều dày làm LR khó cân hai phần. Chưa thử α lớn hơn.
 - Hạn chế: một lần chia CV, một tập test; trọng số w và cách gộp được chọn trên xác suất ngoài fold, có thể lạc quan nhẹ (OOF 0,929 so với test 0,914, cùng xu hướng như mọi cấu hình). Chi phí suy luận là tổng của hai mô hình, vẫn cần GPU (hoặc CPU chậm) để trích vector BamiBERT.
+
+
+## 11. E13 — Các biến thể BERT so với BERT gốc, và thử cải tiến (10–12/11/2026)
+
+Kế hoạch: `contexte/plans/KE_HOACH_E13_BERT_VARIANTS.md`. Mã: `src/experiments/run_e13_bert_variants.py` (trích vector, chấm, đầu+đuôi), `run_e13_segment.py` (tách từ cho PhoBERT), `run_e13_improve.py` (kết hợp). Số gốc: `src/experiments/results/e13_bert_variants.json`, `e13_improve.json`. Giao thức như E10: văn bản gốc, mean pooling lớp cuối, chuẩn hóa L2, không fine-tune, fp32 trên GPU M3 Pro (MPS), batch 16. Khác E10: C của LR chọn trong {0,1; 1; 10; 100} bằng 3-fold CV trên train (`random_state=0`). "BERT gốc" là mBERT (`bert-base-multilingual-cased`); BERT tiếng Anh không có từ vựng tiếng Việt.
+
+### 11.1 Từng biến thể so với mBERT (bootstrap ghép cặp 1.000 lần trên test)
+
+| Mô hình | max_len | C | Accuracy | Macro-F1 | so với mBERT [CI 95%] | nDCG@10 | Trích vector (s) | Bài bị cắt |
+|---|---|---|---|---|---|---|---|---|
+| PhoBERT-base-v2 (pyvi trên văn bản gốc) | 256 | 10 | 0,908 | **0,882** | +0,021 [+0,018; +0,025] | 0,820 | — (máy ngủ giữa chừng) | 69,2% |
+| BamiBERT (vector E10) | 512 | 100 | 0,906 | 0,879 | +0,018 [+0,015; +0,022] | 0,820 | 2.035 (E10) | 44,9% |
+| viBERT (FPT) | 512 | 10 | 0,902 | 0,876 | +0,016 [+0,012; +0,019] | 0,819 | 2.083 | 48,1% |
+| **mBERT (BERT gốc)** | 512 | 100 | 0,888 | 0,861 | — | 0,795 | 2.079 | 48,0% |
+| vELECTRA (FPT) | 512 | 100 | 0,874 | 0,846 | −0,015 [−0,018; −0,011] | 0,615 | 1.984 | 42,7% |
+| DistilmBERT | 512 | 100 | 0,870 | 0,843 | −0,018 [−0,022; −0,015] | 0,744 | 1.078 | 48,0% |
+| XLM-R base | 512 | 100 | 0,868 | 0,841 | −0,020 [−0,023; −0,016] | 0,807 | 2.019 | 44,9% |
+| ViDeBERTa-base | — | — | — | không dùng được | — | — | — | — |
+
+- Ba mô hình học riêng cho tiếng Việt hơn mBERT 0,016–0,021; ba mô hình đa ngữ hoặc nén và vELECTRA kém mBERT 0,015–0,020. Mọi CI không chứa 0.
+- XLM-R và vELECTRA rất nhạy với C (C=1: 0,609 và 0,740). Vector trung bình của vELECTRA kém cho tìm kiếm (nDCG@10 0,615).
+- Chưa mô hình đơn nào đạt TF-IDF (0,907).
+- ViDeBERTa: lần đầu nạp fp16 (checkpoint lưu fp16) nên 29 vector NaN; nạp lại fp32 thì Macro-F1 chỉ 0,370. Thử trên mẫu 1.000/1.000 bài: 0,116 (embedding `weight`), 0,095 (`weight + _weight`), trong khi mBERT trên cùng mẫu đạt 0,814. Checkpoint có hai khóa embedding và transformers 5.5.0 chỉ nạp một; không dùng được làm bộ trích đặc trưng trong môi trường này.
+- Thời gian PhoBERT không dùng được vì máy ngủ trong lúc chạy; lần chạy thử đo được 65 bài/s (khoảng 22 phút cho 84.132 bài).
+
+### 11.2 Cải tiến (mọi lựa chọn bằng CV hoặc xác suất ngoài fold trên train; test chỉ để chấm)
+
+| Cách | Cấu hình được chọn | OOF/CV Macro-F1 | Macro-F1 test |
+|---|---|---|---|
+| C1 đầu + đuôi (128 + 382 token; PhoBERT 64 + 190) | PhoBERT | 0,914 | 0,884 (từ 0,882) |
+|  | viBERT | 0,906 | 0,878 (từ 0,876) |
+| C2 TF-IDF + một biến thể (trung bình hình học xác suất) | chọn theo OOF: BamiBERT, w_TF-IDF 0,65 | 0,929 | 0,914 |
+| C3 chọn nhóm tham lam (15 bước, có lặp) | TF-IDF ×6, PhoBERT đầu+đuôi ×4, BamiBERT ×2, PhoBERT, viBERT đầu+đuôi, vELECTRA ×1 | 0,932 | **0,914** (Acc 0,933; P 0,924; R 0,908) |
+
+C2 với từng biến thể (test): mBERT 0,913; DistilmBERT 0,912; XLM-R 0,911; PhoBERT 0,912; viBERT 0,914; vELECTRA 0,913; BamiBERT 0,914; PhoBERT đầu+đuôi 0,913; viBERT đầu+đuôi 0,914.
+
+Bootstrap của C3 (được chọn vì OOF cao nhất):
+- so với biến thể đơn tốt nhất (PhoBERT đầu+đuôi, đứng đầu cả theo CV lẫn test): +0,031 [+0,028; +0,033];
+- so với mBERT: +0,053 [+0,049; +0,056];
+- so với TF-IDF: +0,008 [+0,006; +0,010].
+
+Nhận xét:
+- **Có cải tiến được so với mọi biến thể**, nhưng phần lớn nhờ ghép với TF-IDF: thêm TF-IDF vào bất kỳ biến thể nào (kể cả mBERT) đều đưa Macro-F1 lên 0,911–0,914. Hai nguồn bổ sung cho nhau: TF-IDF giữ tần suất từ, BERT giữ ngữ cảnh.
+- Ghép nhiều biến thể (C3) cao hơn C2 trên OOF (0,932 so với 0,929) nhưng trên test gần như bằng (0,9144 so với 0,9141). Không đáng thêm chi phí chạy 4 mô hình.
+- Lấy đầu + đuôi chỉ thêm khoảng 0,002 cho mô hình đơn; chưa kiểm định riêng.
+- Khoảng cách OOF/CV (0,91–0,93) và test (0,88–0,91) giống mọi mô hình trước, phù hợp với việc train và test của VNTC lệch phân phối.
+- `run_e13_improve.py` (`.venv-exp`) fit lại các mô hình đơn và cho Macro-F1 lệch ≤ 0,002 so với bảng 11.1 (`.venv-bert`, cùng scikit-learn 1.9.1); chưa rõ nguyên nhân. Bảng 11.1 lấy số của bước `evaluate`.
+- Hạn chế: một tập dữ liệu, một lần chia CV, vector cố định (thứ hạng khi fine-tune có thể khác), một seed.
+
+## 12. E14 — Bằng chứng bổ sung cho bài Trans2Vec-CAT theo góp ý rà soát (20–21/11/2026)
+Kế hoạch: `contexte/plans/KE_HOACH_E14_PAPER_CAT_BANG_CHUNG.md`. Mã: `src/experiments/e14_common.py`, `run_e14_ablation.py` (A), `run_e14_protocol.py` (B), `run_e14_explain.py` (C). Kết quả: `src/experiments/results/e14_*.json`. Log có giờ và thông tin môi trường (phiên bản, git HEAD, md5 tập FI `16c3323501071d5184008f0405ac0f95`): `src/experiments/logs/e14_*.log`. Chỉ đọc CSDL; mô hình mới ở `src/system/models/e14/` (ngoài git). Lần lặp 1 dùng đúng vector của bài: CAT 0,8565, khớp Bảng 3.
+
+### 12.1 A — Ablation và đối chứng số chiều (G2), 3 lần lặp
+| Cấu hình | d | Test C=1 | Test C chọn bằng CV | CAT − cấu hình (lần 1) [CI 95%] |
+|---|---|---|---|---|
+| IT / FI / JOI | 128 | 0,8476 / 0,8264 / 0,8494 | 0,8492 / 0,8264 / 0,8517 | +0,0097 / +0,0305 / +0,0077 |
+| IT+FI / IT+JOI / FI+JOI | 256 | 0,8516 / 0,8547 / 0,8525 | 0,8517 / 0,8568 / 0,8533 | +0,0052 / +0,0031 [0,0015; 0,0049] / +0,0043 |
+| **CAT** | 384 | **0,8572 ± 0,0010** | 0,8565 ± 0,0010 | — |
+| JOI d=384 / IT d=384 | 384 | 0,8522 / 0,8510 | **0,8590 / 0,8593** | +0,0032 / +0,0056 |
+| JOI×3 / IT×3 (3 seed) | 384 | **0,8597** / 0,8583 | 0,8587 / 0,8580 | −0,0030 [−0,0050; −0,0009] / −0,0002 |
+
+- CAT hơn mọi tổ hợp con và hơn d=384 ở C=1, cả 3/3 lần. FI thêm +0,003 so với IT+JOI (McNemar 689/555, p=0,0002); với C chọn bằng CV thì CAT ≈ IT+JOI.
+- **Không đặc thù cho ba góc nhìn:** JOI×3 ≥ CAT; d=384 chỉnh C bằng CV > CAT. Nếu chọn cả cấu hình lẫn C bằng CV, JOI d=384 thắng (CV 0,8743 so với 0,8733).
+
+### 12.2 B — Tính tổng quát của giao thức (G1)
+- Nhất quán tốt hơn ở **69/69** phép so sánh (IT, FI, JOI, PV-DBOW toàn văn × d 64/128/256 × 3 seed × LR, LinearSVC, LinearSVC thô; + UIT-ViON).
+- Mức chênh (LR / LinearSVC): Trans2Vec +0,028…+0,041 / +0,062…+0,086; PV-DBOW toàn văn +0,010…+0,015 / +0,009…+0,019; UIT-ViON tiêu đề +0,091 / +0,095.
+- Cơ chế: phân biệt được dv và vector suy luận lại 87–97% (Trans2Vec, tiêu đề) so với 58–65% (toàn văn); cos 0,92–0,94 so với 0,96–0,98.
+- Epoch suy luận (JOI): 5/20/50 → chênh +0,013 / +0,034 / +0,078; PV-DBOW gần như không đổi.
+- Không nhất quán làm CV chọn C=100 (test 0,733, so với 0,815 ở C=1). Transductive JOI (LR) 0,850 ≈ nhất quán 0,849.
+- **PV-DBOW toàn văn, nhất quán: 0,8616 ± 0,0005 (d=128), cao hơn CAT.** Epoch suy luận 5 cho JOI 0,852 và PV-DBOW 0,869 (chỉ seed 1; không dùng để chọn cấu hình vì là số test).
+
+### 12.3 C — Giải thích (G3)
+- Tỉ trọng |đóng góp| theo khối: IT 0,378, FI 0,245, JOI 0,377. FI là khối quyết định ở 4.111 bài (8,2%; CAT đúng 61,9% trong nhóm này).
+- Ví dụ (quy tắc đặt trước, 222 ứng viên): bài 3958 "Tiếp tục phanh phui các sinh viên 'rởm'" (XH). IT+JOI chọn PL; khối FI +3,45 kéo về XH. Các FI đóng góp nhiều nhất đều là FI một từ: {mùa}, {ưu_tiên}, {dễ_dàng}, {thi}.
+- FI theo chuyên mục: rõ ở 8/10 chuyên mục (TT {giải, vô_địch} 99%, PL {vụ, án} 91%, …); yếu ở KH và TG.
+
+### 12.4 Ảnh hưởng tới bài
+Đã đưa câu chữ bản Revised vào `livrables/paper_cat/draft/`, rồi sửa hai lỗi (λ = C; DS không ít mẫu train). Thêm Bảng 4 (ablation), Bảng 5 (giao thức), Bảng 7–8 (giải thích), dòng PV-DBOW toàn văn trong Bảng 3, và tài liệu UIT-ViON (doi 10.3233/FAIA210036, đã xác minh trên Crossref). Đóng góp 1 được viết lại theo đúng kết quả: lợi ích chủ yếu đến từ việc ghép nhiều embedding; ưu điểm riêng của CAT là phân rã được theo khối và theo FI. Bài dài 10 trang (trước đây 5).
+
+## 13. E15 — Sửa bài Trans2Vec-CAT theo góp ý của thầy (25–26/11/2026)
+
+Kế hoạch: `contexte/plans/KE_HOACH_E15_PAPER_CAT_GOP_Y_THAY.md`. Mã: `src/experiments/run_e15_nested_cv.py` (E15-A), `run_e15_seeds.py` (E15-B). Số gốc: `results/e15_nested_cv.json`, `results/e15_seeds.json`. Log: `logs/e15_nested_cv.log` (14 phút), `logs/e15_seeds.log` (2 giờ 8 phút; seed 9 của Trans2Vec gốc mất 1.103 s do máy ngủ, các seed khác ~99 s).
+
+**E15-A — CV học lại theo fold** (cùng `StratifiedKFold(3, shuffle, random_state=0)` với CV cũ; mỗi fold học lại từ vựng, IDF, giao dịch top-50, δ, FI, PV-DBOW seed 1 trên 2/3 train). δ = 0,535% cả 3 fold; 3.645 / 3.697 / 3.642 FI.
+
+| Ứng viên | CV cũ C=1 | CV học lại C=1 | CV học lại, C tốt nhất |
+|---|---|---|---|
+| CAT | 0,8730 | 0,8751 | 0,8796 (C=10) |
+| JOI | 0,8616 | 0,8666 | 0,8726 |
+| IT | 0,8613 | 0,8653 | 0,8740 |
+| IND | 0,8580 | 0,8624 | 0,8668 |
+| FI | 0,8439 | 0,8480 | 0,8503 |
+| JOI-384 | 0,8671 | 0,8672 | 0,8808 (C=100) |
+| JOI×3 | 0,8740 | 0,8773 | 0,8792 |
+
+Thứ hạng ở C=1 giống hệt nhau: JOI×3 > CAT > JOI-384 > JOI > IT > IND > FI.
+
+**E15-B — 10 seed** (12 cấu hình của E14-A + Trans2Vec gốc; lần 1–3 lấy lại từ E14). Test Macro-F1, C=1: CAT 0,8569 ± 0,0012; JOI 0,8490 ± 0,0012; Trans2Vec gốc 0,8227 ± 0,0012. CAT − gốc +0,0342 (10/10); CAT − JOI +0,0079 (10/10); CAT − IT+JOI +0,0023 (10/10) nhưng ở C chọn bằng CV chỉ +0,0007 (7/10, Wilcoxon p = 0,13); CAT − JOI-384: +0,0048 (10/10) ở C=1, −0,0029 (0/10) ở C chọn bằng CV; CAT − JOI×3 −0,0019 (1/10). Kết luận E14 giữ nguyên.
+
+**Sửa khác:** số 0,033 trong tóm tắt (seed 1: 0,8565 − 0,8232 = 0,0333) nay thay bằng trung bình 10 seed 0,034; thêm DOI cho 3 tài liệu và link chính thức cho 3 bài không có DOI (Crossref). Bản tiếng Anh: `livrables/paper_cat_en/` (10 trang); bản tiếng Việt 11 trang.

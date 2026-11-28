@@ -1,0 +1,22 @@
+2026-11-20 15:36:58 [      0s] ====================================================================================================
+2026-11-20 15:36:59 [      0s] BẮT ĐẦU e14_explain {"python": "3.11.15", "platform": "macOS-15.6-arm64-arm-64bit", "machine": "arm64", "cpu": 11, "numpy": "2.2.6", "sklearn": "1.9.1", "gensim": "4.4.0", "git_head": "5bf79f1", "git_dirty_files": 29, "fim_md5": "16c3323501071d5184008f0405ac0f95", "argv": ["run_e14_explain.py"]}
+2026-11-20 15:37:11 [     13s] dữ liệu: train 33759, test 50373, 3586 FI (md5 16c3323501071d5184008f0405ac0f95), toàn văn=False
+2026-11-20 15:37:13 [     14s] CAT (run16_lr.pkl): Macro-F1 0.8565 (bài: 0,857)
+2026-11-20 15:37:14 [     16s] C1 tỉ trọng |đóng góp| trung bình: {'IT': 0.378, 'FI': 0.245, 'JOI': 0.377}
+2026-11-20 15:37:14 [     16s] C1 khối quyết định: {'IT': {'n': 6324, 'share_of_test': 0.1255434458936335, 'accuracy_among': 0.6848513598987982}, 'FI': {'n': 4111, 'share_of_test': 0.08161118059277787, 'accuracy_among': 0.6193140355144734}, 'JOI': {'n': 6863, 'share_of_test': 0.13624362257558612, 'accuracy_among': 0.717179076205741}}
+2026-11-20 15:37:14 [     16s] C1 đặt khối = 0: {'IT': {'right_to_wrong': 5005, 'wrong_to_right': 1454, 'macro_f1': 0.7804406266328111}, 'FI': {'right_to_wrong': 3028, 'wrong_to_right': 1166, 'macro_f1': 0.8076311194680441}, 'JOI': {'right_to_wrong': 5667, 'wrong_to_right': 1398, 'macro_f1': 0.7553294922098065}}
+2026-11-20 15:37:14 [     16s] C1 McNemar CAT vs IT+JOI: {'a_right_b_wrong': 689, 'a_wrong_b_right': 555, 'p_value': 0.00016050767951412078} | IT+JOI F1 0.8534
+2026-11-20 15:37:14 [     16s] C2 ứng viên: 222 bài (CAT đúng, IT+JOI sai, FI quyết định, ≥ 3 FI nhiều từ); chọn [1668, 3957]
+2026-11-20 15:37:15 [     17s] C2 bài 1669 (Test_Full/Chinh tri Xa hoi/XH_TT_T_ (9796).txt) 'Đề nghị cung cấp hồ sơ điện kế điện tử Linkton': đúng XH, CAT XH (p=0.486), IT+JOI PL; đóng góp khối {'IT': -2.219034194946289, 'FI': 3.148125648498535, 'JOI': -1.9793645143508911}; FI kéo về XH: [('khu_vực', 0.308), ('khách_hàng', 0.161), ('tính', 0.159), ('tổ_chức', 0.152), ('tổ_chức vn', 0.131)]
+2026-11-20 15:37:16 [     18s] C2 bài 3958 (Test_Full/Chinh tri Xa hoi/XH_VNE_T_ (3754).txt) 'Tiếp tục phanh phui các sinh viên 'rởm'': đúng XH, CAT XH (p=0.713), IT+JOI PL; đóng góp khối {'IT': -2.003948211669922, 'FI': 3.454195261001587, 'JOI': -1.4869208335876465}; FI kéo về XH: [('mùa', 0.206), ('ưu_tiên', 0.194), ('dễ_dàng', 0.19), ('thi', 0.086), ('công_tác', 0.064)]
+2026-11-20 15:37:16 [     18s] C3 DS: bạn hãy (62%); món ăn (77%); bạn đừng (77%); bạn nhau (73%); hãy đừng (83%)
+2026-11-20 15:37:16 [     18s] C3 KD: doanh_nghiệp đầu_tư (70%); công_ty doanh_nghiệp (57%); công_ty đầu_tư (53%); doanh_nghiệp kinh_doanh (61%); dự_án đầu_tư (37%)
+2026-11-20 15:37:16 [     18s] C3 KH: bạn hãy (8%); bạn ấy (8%); phụ_nữ đàn_ông (26%); bạn đừng (5%); bạn nó (23%)
+2026-11-20 15:37:16 [     18s] C3 PL: vụ án (91%); công_an vụ (94%); công_an điều_tra (93%); án điều_tra (92%); công_an án (94%)
+2026-11-20 15:37:16 [     18s] C3 SK: bệnh thuốc (93%); bệnh điều_trị (94%); dùng thuốc (95%); thuốc uống (92%); bệnh gây (96%)
+2026-11-20 15:37:16 [     18s] C3 TG: vụ điều_tra (9%); cảnh_sát vụ (41%); iraq mỹ (95%); chết vụ (48%); bị_thương vụ (63%)
+2026-11-20 15:37:16 [     18s] C3 TT: giải đội (99%); giải vô_địch (99%); vô_địch đội (99%); thi_đấu đội (99%); giải thi_đấu (97%)
+2026-11-20 15:37:16 [     18s] C3 VH: khán_giả tôi (96%); ca_sĩ hát (96%); hát tôi (95%); hát khán_giả (99%); ca_sĩ tôi (98%)
+2026-11-20 15:37:16 [     18s] C3 VT: dịch_vụ mạng (84%); cung_cấp dịch_vụ (78%); dịch_vụ internet (86%); internet mạng (78%); máy_tính phần_mềm (92%)
+2026-11-20 15:37:16 [     18s] C3 XH: gd đt (96%); thi thí_sinh (61%); thi đh (88%); thi trường (85%); trường đt (97%)
+2026-11-20 15:37:16 [     18s] XONG E14-C

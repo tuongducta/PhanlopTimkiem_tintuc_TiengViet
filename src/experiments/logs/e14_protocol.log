@@ -1,0 +1,84 @@
+2026-11-20 16:25:08 [      0s] ====================================================================================================
+2026-11-20 16:25:09 [      1s] BẮT ĐẦU e14_protocol {"python": "3.11.15", "platform": "macOS-15.6-arm64-arm-64bit", "machine": "arm64", "cpu": 11, "numpy": "2.2.6", "sklearn": "1.9.1", "gensim": "4.4.0", "git_head": "5bf79f1", "git_dirty_files": 32, "fim_md5": "16c3323501071d5184008f0405ac0f95", "argv": ["run_e14_protocol.py"]}
+2026-11-20 16:25:27 [     19s] dữ liệu: train 33759, test 50373, 3586 FI (md5 16c3323501071d5184008f0405ac0f95), toàn văn=True
+2026-11-20 16:25:28 [     20s] it_d128_s1: dùng lại mô hình src/system/models/run2_it.model
+2026-11-20 16:26:25 [     76s] it_d128_s1: suy luận 84132 bài (infer_epochs=20) 56s
+2026-11-20 16:26:33 [     84s] B1 it|d128|s1     LR: 0.8089 → 0.8468 (+0.0379) | SVM: +0.0669 | SVM thô: +0.0695 | cos(dv,inf)=0.933 tách dv/inf=0.974 tách train/test=0.579 (65s)
+2026-11-20 16:26:40 [     92s] B1 it|d128|s2     LR: 0.8077 → 0.8474 (+0.0398) | SVM: +0.0728 | SVM thô: +0.0730 | cos(dv,inf)=0.933 tách dv/inf=0.974 tách train/test=0.573 (8s)
+2026-11-20 16:26:48 [    100s] B1 it|d128|s3     LR: 0.8091 → 0.8486 (+0.0395) | SVM: +0.0735 | SVM thô: +0.0765 | cos(dv,inf)=0.934 tách dv/inf=0.975 tách train/test=0.577 (8s)
+2026-11-20 16:26:49 [    101s] fi_d128_s1: dùng lại mô hình src/system/models/run10_fi.model
+2026-11-20 16:27:22 [    133s] fi_d128_s1: suy luận 84132 bài (infer_epochs=20) 32s
+2026-11-20 16:27:29 [    140s] B1 fi|d128|s1     LR: 0.7974 → 0.8265 (+0.0291) | SVM: +0.0647 | SVM thô: +0.0612 | cos(dv,inf)=0.921 tách dv/inf=0.869 tách train/test=0.566 (41s)
+2026-11-20 16:27:36 [    148s] B1 fi|d128|s2     LR: 0.7968 → 0.8269 (+0.0301) | SVM: +0.0596 | SVM thô: +0.0559 | cos(dv,inf)=0.921 tách dv/inf=0.869 tách train/test=0.563 (7s)
+2026-11-20 16:27:44 [    155s] B1 fi|d128|s3     LR: 0.7979 → 0.8262 (+0.0283) | SVM: +0.0614 | SVM thô: +0.0586 | cos(dv,inf)=0.921 tách dv/inf=0.870 tách train/test=0.569 (7s)
+2026-11-20 16:27:45 [    157s] joi_d128_s1: dùng lại mô hình src/system/models/run4_joi.model
+2026-11-20 16:28:58 [    230s] joi_d128_s1: suy luận 84132 bài (infer_epochs=20) 73s
+2026-11-20 16:29:18 [    249s] B1 joi|d128|s1    LR: 0.8150 → 0.8489 (+0.0339) | SVM: +0.0757 | SVM thô: +0.0676 | cos(dv,inf)=0.938 tách dv/inf=0.943 tách train/test=0.573 (94s)
+2026-11-20 16:29:34 [    266s] B1 joi|d128|s2    LR: 0.8132 → 0.8498 (+0.0367) | SVM: +0.0774 | SVM thô: +0.0725 | cos(dv,inf)=0.938 tách dv/inf=0.944 tách train/test=0.573 (17s)
+2026-11-20 16:29:52 [    283s] B1 joi|d128|s3    LR: 0.8149 → 0.8496 (+0.0347) | SVM: +0.0802 | SVM thô: +0.0713 | cos(dv,inf)=0.938 tách dv/inf=0.944 tách train/test=0.573 (17s)
+2026-11-20 16:30:22 [    313s] pvw_d128_s1: huấn luyện 30s, lưu src/system/models/e14/pvw_d128_s1.model
+2026-11-20 16:34:09 [    541s] pvw_d128_s1: suy luận 84132 bài (infer_epochs=20) 228s
+2026-11-20 16:34:23 [    554s] B1 pvw|d128|s1    LR: 0.8500 → 0.8610 (+0.0110) | SVM: +0.0101 | SVM thô: +0.0104 | cos(dv,inf)=0.977 tách dv/inf=0.601 tách train/test=0.583 (271s)
+2026-11-20 16:35:00 [    591s] pvw_d128_s2: huấn luyện 37s, lưu src/system/models/e14/pvw_d128_s2.model
+2026-11-20 16:38:58 [    830s] pvw_d128_s2: suy luận 84132 bài (infer_epochs=20) 239s
+2026-11-20 16:39:10 [    842s] B1 pvw|d128|s2    LR: 0.8490 → 0.8622 (+0.0132) | SVM: +0.0129 | SVM thô: +0.0138 | cos(dv,inf)=0.977 tách dv/inf=0.601 tách train/test=0.580 (288s)
+2026-11-20 16:39:41 [    872s] pvw_d128_s3: huấn luyện 30s, lưu src/system/models/e14/pvw_d128_s3.model
+2026-11-20 16:43:23 [   1094s] pvw_d128_s3: suy luận 84132 bài (infer_epochs=20) 222s
+2026-11-20 16:43:35 [   1106s] B1 pvw|d128|s3    LR: 0.8504 → 0.8616 (+0.0112) | SVM: +0.0127 | SVM thô: +0.0144 | cos(dv,inf)=0.977 tách dv/inf=0.601 tách train/test=0.583 (264s)
+2026-11-20 16:43:49 [   1121s] joi_d64_s1: huấn luyện 13s, lưu src/system/models/e14/joi_d64_s1.model
+2026-11-20 16:44:46 [   1177s] joi_d64_s1: suy luận 84132 bài (infer_epochs=20) 56s
+2026-11-20 16:44:48 [   1179s] B1 joi|d64|s1     LR: 0.8167 → 0.8450 (+0.0282) | SVM: +0.0648 | cos(dv,inf)=0.945 tách dv/inf=0.926 tách train/test=0.571 (73s)
+2026-11-20 16:45:03 [   1194s] joi_d64_s2: huấn luyện 14s, lưu src/system/models/e14/joi_d64_s2.model
+2026-11-20 16:45:58 [   1250s] joi_d64_s2: suy luận 84132 bài (infer_epochs=20) 56s
+2026-11-20 16:46:01 [   1253s] B1 joi|d64|s2     LR: 0.8164 → 0.8418 (+0.0253) | SVM: +0.0575 | cos(dv,inf)=0.946 tách dv/inf=0.927 tách train/test=0.566 (74s)
+2026-11-20 16:46:19 [   1271s] joi_d64_s3: huấn luyện 14s, lưu src/system/models/e14/joi_d64_s3.model
+2026-11-20 16:47:20 [   1332s] joi_d64_s3: suy luận 84132 bài (infer_epochs=20) 61s
+2026-11-20 16:47:22 [   1334s] B1 joi|d64|s3     LR: 0.8122 → 0.8416 (+0.0293) | SVM: +0.0630 | cos(dv,inf)=0.946 tách dv/inf=0.927 tách train/test=0.567 (81s)
+2026-11-20 16:47:44 [   1356s] joi_d256_s1: huấn luyện 20s, lưu src/system/models/e14/joi_d256_s1.model
+2026-11-20 16:49:28 [   1459s] joi_d256_s1: suy luận 84132 bài (infer_epochs=20) 103s
+2026-11-20 16:49:38 [   1470s] B1 joi|d256|s1    LR: 0.8095 → 0.8521 (+0.0427) | SVM: +0.0860 | cos(dv,inf)=0.935 tách dv/inf=0.950 tách train/test=0.576 (136s)
+2026-11-20 16:49:59 [   1490s] joi_d256_s2: huấn luyện 20s, lưu src/system/models/e14/joi_d256_s2.model
+2026-11-20 16:51:49 [   1600s] joi_d256_s2: suy luận 84132 bài (infer_epochs=20) 110s
+2026-11-20 16:51:59 [   1611s] B1 joi|d256|s2    LR: 0.8102 → 0.8510 (+0.0408) | SVM: +0.0858 | cos(dv,inf)=0.936 tách dv/inf=0.947 tách train/test=0.574 (141s)
+2026-11-20 16:52:21 [   1632s] joi_d256_s3: huấn luyện 20s, lưu src/system/models/e14/joi_d256_s3.model
+2026-11-20 16:54:04 [   1735s] joi_d256_s3: suy luận 84132 bài (infer_epochs=20) 103s
+2026-11-20 16:54:15 [   1747s] B1 joi|d256|s3    LR: 0.8109 → 0.8510 (+0.0401) | SVM: +0.0862 | cos(dv,inf)=0.936 tách dv/inf=0.950 tách train/test=0.572 (136s)
+2026-11-20 16:54:40 [   1772s] pvw_d64_s1: huấn luyện 25s, lưu src/system/models/e14/pvw_d64_s1.model
+2026-11-20 16:58:04 [   1976s] pvw_d64_s1: suy luận 84132 bài (infer_epochs=20) 204s
+2026-11-20 16:58:06 [   1978s] B1 pvw|d64|s1     LR: 0.8467 → 0.8573 (+0.0107) | SVM: +0.0105 | cos(dv,inf)=0.984 tách dv/inf=0.574 tách train/test=0.571 (231s)
+2026-11-20 16:58:34 [   2005s] pvw_d64_s2: huấn luyện 27s, lưu src/system/models/e14/pvw_d64_s2.model
+2026-11-20 17:01:44 [   2196s] pvw_d64_s2: suy luận 84132 bài (infer_epochs=20) 191s
+2026-11-20 17:01:46 [   2198s] B1 pvw|d64|s2     LR: 0.8491 → 0.8593 (+0.0102) | SVM: +0.0078 | cos(dv,inf)=0.984 tách dv/inf=0.573 tách train/test=0.569 (220s)
+2026-11-20 17:02:11 [   2223s] pvw_d64_s3: huấn luyện 25s, lưu src/system/models/e14/pvw_d64_s3.model
+2026-11-20 17:05:23 [   2415s] pvw_d64_s3: suy luận 84132 bài (infer_epochs=20) 192s
+2026-11-20 17:05:25 [   2416s] B1 pvw|d64|s3     LR: 0.8464 → 0.8557 (+0.0092) | SVM: +0.0075 | cos(dv,inf)=0.984 tách dv/inf=0.577 tách train/test=0.569 (219s)
+2026-11-20 17:06:07 [   2458s] pvw_d256_s1: huấn luyện 42s, lưu src/system/models/e14/pvw_d256_s1.model
+2026-11-20 17:11:59 [   2810s] pvw_d256_s1: suy luận 84132 bài (infer_epochs=20) 352s
+2026-11-20 17:12:07 [   2818s] B1 pvw|d256|s1    LR: 0.8481 → 0.8629 (+0.0148) | SVM: +0.0186 | cos(dv,inf)=0.961 tách dv/inf=0.653 tách train/test=0.604 (402s)
+2026-11-20 17:12:49 [   2860s] pvw_d256_s2: huấn luyện 42s, lưu src/system/models/e14/pvw_d256_s2.model
+2026-11-20 17:18:32 [   3204s] pvw_d256_s2: suy luận 84132 bài (infer_epochs=20) 344s
+2026-11-20 17:18:39 [   3211s] B1 pvw|d256|s2    LR: 0.8479 → 0.8643 (+0.0165) | SVM: +0.0190 | cos(dv,inf)=0.961 tách dv/inf=0.648 tách train/test=0.602 (393s)
+2026-11-20 17:19:22 [   3253s] pvw_d256_s3: huấn luyện 42s, lưu src/system/models/e14/pvw_d256_s3.model
+2026-11-20 17:25:19 [   3611s] pvw_d256_s3: suy luận 84132 bài (infer_epochs=20) 357s
+2026-11-20 17:25:26 [   3618s] B1 pvw|d256|s3    LR: 0.8488 → 0.8635 (+0.0147) | SVM: +0.0191 | cos(dv,inf)=0.961 tách dv/inf=0.651 tách train/test=0.606 (407s)
+2026-11-20 17:25:31 [   3622s] joi_d128_s1: dùng lại mô hình src/system/models/run4_joi.model
+2026-11-20 17:25:53 [   3644s] joi_d128_s1: suy luận 84132 bài (infer_epochs=5) 22s
+2026-11-20 17:25:58 [   3649s] B2 joi|d128|s1|e5: LR 0.8390 → 0.8519, cos(dv,inf)=0.981, suy luận 22s
+2026-11-20 17:26:03 [   3654s] B2 joi|d128|s1|e20: LR 0.8150 → 0.8489, cos(dv,inf)=0.938, suy luận 73s
+2026-11-20 17:26:06 [   3657s] joi_d128_s1: dùng lại mô hình src/system/models/run4_joi.model
+2026-11-20 17:29:05 [   3837s] joi_d128_s1: suy luận 84132 bài (infer_epochs=50) 180s
+2026-11-20 17:29:10 [   3841s] B2 joi|d128|s1|e50: LR 0.7656 → 0.8432, cos(dv,inf)=0.847, suy luận 180s
+2026-11-20 17:29:10 [   3842s] pvw_d128_s1: dùng lại mô hình src/system/models/e14/pvw_d128_s1.model
+2026-11-20 17:30:13 [   3904s] pvw_d128_s1: suy luận 84132 bài (infer_epochs=5) 63s
+2026-11-20 17:30:16 [   3908s] B2 pvw|d128|s1|e5: LR 0.8570 → 0.8691, cos(dv,inf)=0.965, suy luận 63s
+2026-11-20 17:30:19 [   3911s] B2 pvw|d128|s1|e20: LR 0.8500 → 0.8610, cos(dv,inf)=0.977, suy luận 228s
+2026-11-20 17:30:19 [   3911s] pvw_d128_s1: dùng lại mô hình src/system/models/e14/pvw_d128_s1.model
+2026-11-20 17:40:04 [   4495s] pvw_d128_s1: suy luận 84132 bài (infer_epochs=50) 584s
+2026-11-20 17:40:07 [   4499s] B2 pvw|d128|s1|e50: LR 0.8434 → 0.8568, cos(dv,inf)=0.967, suy luận 584s
+2026-11-20 17:40:48 [   4539s] transductive JOI: huấn luyện 38s
+2026-11-20 17:40:51 [   4543s] transductive JOI: {'lr': 0.8498, 'svm': 0.8405, 'svm_raw': 0.8407}
+2026-11-20 17:40:53 [   4545s] B3 UIT-ViON: {'train_sampled': 50000, 'train_full': 208000, 'test': 26000, 'classes': 13, 'mean_tokens_train': 7.72434, 'median_tokens_train': 8.0}
+2026-11-20 17:43:41 [   4713s] B3 pvw|d128|s1: LR 0.4031 → 0.4951 (+0.0920) | SVM +0.0908 | SVM thô +0.0559 | cos(dv,inf)=0.936 (168s)
+2026-11-20 17:45:55 [   4847s] B3 pvw|d128|s2: LR 0.4083 → 0.4992 (+0.0910) | SVM +0.0991 | SVM thô +0.0680 | cos(dv,inf)=0.937 (134s)
+2026-11-20 17:48:06 [   4977s] B3 pvw|d128|s3: LR 0.4067 → 0.4958 (+0.0890) | SVM +0.0944 | SVM thô +0.0624 | cos(dv,inf)=0.936 (130s)
+2026-11-20 17:48:06 [   4977s] XONG E14-B

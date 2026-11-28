@@ -1,0 +1,16 @@
+## 1. Introduction
+
+News category classification is a basic task in natural language processing [@sebastiani2002; @li2022]. Deep learning models reach high accuracy on many text classification benchmarks [@minaee2021], but they usually need a GPU to train and serve at reasonable speed, and their decisions are hard to explain: an editor cannot easily see why an article was put in a given category. Small newsrooms and systems that run on CPU only, or that must show editors the evidence behind a label, still need lightweight document representations.
+
+Trans2Vec [@trans2vec] is one such representation. It treats each document as a transaction and each word as an item. It first mines frequent itemsets (FIs) [@agrawal1994; @han2000], then feeds both items and FIs as tokens to PV-DBOW [@le2014] to learn a dense vector per document. FIs are short, readable word groups, so they can serve as evidence for a classification decision. The original paper proposed four variants (TRANS-IT, TRANS-FI, Trans2Vec-IND and Trans2Vec-JOI) and evaluated them on English text and on retail transaction data. It did not test Vietnamese.
+
+Work on Vietnamese news classification with the VNTC corpus has covered representations from bag-of-words to deep neural networks [@hoang2007; @duong2019; @hien2024]. To our knowledge, the Trans2Vec family has not been evaluated systematically on Vietnamese news. While implementing it we ran into two problems:
+
+- **Each variant sees the article from one view only.** IT encodes single words, FI encodes co-occurring word groups, and JOI merges both into one vector. Picking a single variant, as the original paper does, ignores what the views might add to each other.
+- **The usual evaluation protocol is inconsistent.** Many PV-DBOW experiments take training vectors from the trained model but compute test vectors with a separate inference step. The two sets of vectors follow different distributions, and the measured accuracy is lower than what the model can actually deliver.
+
+This paper makes three contributions:
+
+1. **Trans2Vec-CAT.** We concatenate the L2-normalised IT, FI and JOI vectors and let a linear classifier learn a weight for each block. The embeddings do not need retraining. CAT was selected by cross-validation (CV) on the training set against the four original variants, and the ranking holds when CV relearns the whole pipeline inside each fold. An ablation over 12 configurations (seven view combinations, same-dimension controls and multi-model controls, 10 seeds each) separates the part of the gain that comes from FIs from the part that comes from dimensionality and from combining several models.
+2. **A consistent inference protocol for PV-DBOW.** All training vectors are re-inferred with the procedure used for test documents. We show that this helps in every variant, dimension, seed and classifier we tried, explain the mechanism by measuring how far the two kinds of vectors drift apart, and state when the effect is large or small.
+3. **An evaluation on VNTC-10.** We compare Trans2Vec-CAT with the original Trans2Vec, its four variants and plain full-text PV-DBOW, with statistical tests and timing on the same CPU. We also analyse errors per category and show on a real article how FIs contribute to a decision.

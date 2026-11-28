@@ -1,0 +1,53 @@
+09:59:41 extract M6 thiết bị mps torch 2.15.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/.venv-bert/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:21,  8.98it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 587.27it/s]
+[1mDebertaV2Model LOAD REPORT[0m from: Fsoft-AIC/videberta-base
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+mask_predictions.LayerNorm.bias            | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED |  | 
+mask_predictions.classifier.bias           | UNEXPECTED |  | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED |  | 
+mask_predictions.dense.weight              | UNEXPECTED |  | 
+mask_predictions.dense.bias                | UNEXPECTED |  | 
+mask_predictions.classifier.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+09:59:49 M6 ViDeBERTa-base còn 84132/84132 bài, max_len 512, batch 16
+10:01:02 M6 800/84132, 10.9 bài/s, còn ~127 phút
+10:06:58 M6 4800/84132, 11.2 bài/s, còn ~118 phút
+10:14:38 M6 8800/84132, 9.9 bài/s, còn ~127 phút
+10:22:08 M6 12800/84132, 9.6 bài/s, còn ~124 phút
+10:27:58 M6 16800/84132, 9.9 bài/s, còn ~113 phút
+10:34:44 M6 20800/84132, 9.9 bài/s, còn ~106 phút
+10:42:19 M6 24800/84132, 9.7 bài/s, còn ~102 phút
+10:50:50 M6 28800/84132, 9.4 bài/s, còn ~98 phút
+10:57:40 M6 32800/84132, 9.5 bài/s, còn ~91 phút
+11:03:57 M6 36800/84132, 9.6 bài/s, còn ~82 phút
+11:11:16 M6 40800/84132, 9.5 bài/s, còn ~76 phút
+11:19:59 M6 44800/84132, 9.3 bài/s, còn ~70 phút
+11:27:13 M6 48800/84132, 9.3 bài/s, còn ~63 phút
+11:34:22 M6 52800/84132, 9.3 bài/s, còn ~56 phút
+11:41:26 M6 56800/84132, 9.3 bài/s, còn ~49 phút
+11:48:40 M6 60800/84132, 9.3 bài/s, còn ~42 phút
+11:55:14 M6 64800/84132, 9.4 bài/s, còn ~34 phút
+12:02:14 M6 68800/84132, 9.4 bài/s, còn ~27 phút
+12:10:24 M6 72800/84132, 9.3 bài/s, còn ~20 phút
+12:17:46 M6 76800/84132, 9.3 bài/s, còn ~13 phút
+12:24:45 M6 80800/84132, 9.3 bài/s, còn ~6 phút
+12:30:16 M6 84132/84132, 9.3 bài/s, còn ~0 phút
+12:30:16 M6 XONG {'model': 'Fsoft-AIC/videberta-base', 'label': 'ViDeBERTa-base', 'device': 'mps', 'max_len': 512, 'batch': 16, 'docs': 84132, 'encode_s': 9027.306314945221, 'truncated': 37428, 'truncated_ratio': 0.4448723434602767}
+12:30:22 evaluate M6 thiết bị mps torch 2.15.0
+/Users/ductuongta/Documents/Sau_dai_hoc_Hutech/Tri-thuc-du-lieu/TriThucDuLieu_BaiTap2.nosync/.venv-bert/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+12:30:53 M6 ViDeBERTa-base C=100.0 F1=0.3695 (C=1: 0.1738) nDCG@10=0.175 16s
+12:31:25 M1 so với M0: {'diff': -0.018162547871335977, 'ci95': [-0.02169174796084996, -0.015123033662896244], 'share_le_0': 1.0}
+12:31:57 M2 so với M0: {'diff': -0.019517383498526275, 'ci95': [-0.022665034031135185, -0.015778766635599392], 'share_le_0': 1.0}
+12:32:29 M3 so với M0: {'diff': 0.021305764924694826, 'ci95': [0.01794101456443243, 0.024519158390891894], 'share_le_0': 0.0}
+12:33:02 M4 so với M0: {'diff': 0.01550880774328256, 'ci95': [0.01237101138259324, 0.018664586176741077], 'share_le_0': 0.0}
+12:33:34 M5 so với M0: {'diff': -0.014529141047850191, 'ci95': [-0.018063403617816453, -0.011125645860026697], 'share_le_0': 1.0}
+12:34:07 M7 so với M0: {'diff': 0.018300392534634558, 'ci95': [0.015096769012492045, 0.02160229794671527], 'share_le_0': 0.0}
+12:34:40 M6 so với M0: {'diff': -0.49113541641413017, 'ci95': [-0.4963134236752378, -0.4859724708524887], 'share_le_0': 1.0}
